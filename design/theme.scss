@@ -1,0 +1,717 @@
+/**
+ * LokalManager — Angular Material 18 Theme Configuration
+ * Version: 1.0
+ * Date: 2026-03-22
+ *
+ * Requirements:
+ *   - Angular 18 with Angular Material 18
+ *   - Material Design 3 (M3) theming API
+ *   - Inter font loaded via Google Fonts (see index.html)
+ *
+ * Usage in angular.json styles array:
+ *   "styles": [
+ *     "src/styles/theme.scss",
+ *     "src/styles/tokens.css",
+ *     "src/styles/styles.scss"
+ *   ]
+ *
+ * Or import from global styles.scss:
+ *   @use 'theme' as *;
+ */
+
+// ---------------------------------------------------------------------------
+// Import Angular Material M3 theming API
+// ---------------------------------------------------------------------------
+@use '@angular/material' as mat;
+
+// ---------------------------------------------------------------------------
+// Include core styles (required once per application)
+// This emits baseline resets used by Material components.
+// ---------------------------------------------------------------------------
+@include mat.core();
+
+// ===========================================================================
+// TYPOGRAPHY CONFIGURATION
+// ===========================================================================
+
+$lokalmanager-typography: mat.define-typography-config(
+  $font-family: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+
+  // Display styles — large hero headings
+  $display-large: mat.define-typography-level(
+    $font-size: 3rem,          // 48px — stat-value
+    $line-height: 1.2,
+    $font-weight: 700,
+    $letter-spacing: -0.025em
+  ),
+  $display-medium: mat.define-typography-level(
+    $font-size: 2.25rem,       // 36px
+    $line-height: 1.2,
+    $font-weight: 700,
+    $letter-spacing: -0.025em
+  ),
+  $display-small: mat.define-typography-level(
+    $font-size: 1.875rem,      // 30px — heading-1 / heading-2
+    $line-height: 1.2,
+    $font-weight: 700,
+    $letter-spacing: -0.025em
+  ),
+
+  // Headline styles — page/section headings
+  $headline-large: mat.define-typography-level(
+    $font-size: 1.5rem,        // 24px — heading-3
+    $line-height: 1.35,
+    $font-weight: 600,
+    $letter-spacing: 0em
+  ),
+  $headline-medium: mat.define-typography-level(
+    $font-size: 1.25rem,       // 20px — heading-4
+    $line-height: 1.35,
+    $font-weight: 600,
+    $letter-spacing: 0em
+  ),
+  $headline-small: mat.define-typography-level(
+    $font-size: 1.125rem,      // 18px — heading-5
+    $line-height: 1.5,
+    $font-weight: 600,
+    $letter-spacing: 0em
+  ),
+
+  // Title styles — card titles, dialog titles
+  $title-large: mat.define-typography-level(
+    $font-size: 1.125rem,      // 18px
+    $line-height: 1.5,
+    $font-weight: 600,
+    $letter-spacing: 0em
+  ),
+  $title-medium: mat.define-typography-level(
+    $font-size: 1rem,          // 16px
+    $line-height: 1.5,
+    $font-weight: 500,
+    $letter-spacing: 0.015em
+  ),
+  $title-small: mat.define-typography-level(
+    $font-size: 0.875rem,      // 14px — nav-item
+    $line-height: 1.5,
+    $font-weight: 500,
+    $letter-spacing: 0em
+  ),
+
+  // Body styles — content text
+  $body-large: mat.define-typography-level(
+    $font-size: 1rem,          // 16px — body
+    $line-height: 1.5,
+    $font-weight: 400,
+    $letter-spacing: 0em
+  ),
+  $body-medium: mat.define-typography-level(
+    $font-size: 0.875rem,      // 14px — body-sm
+    $line-height: 1.5,
+    $font-weight: 400,
+    $letter-spacing: 0em
+  ),
+  $body-small: mat.define-typography-level(
+    $font-size: 0.75rem,       // 12px — caption
+    $line-height: 1.5,
+    $font-weight: 400,
+    $letter-spacing: 0.025em
+  ),
+
+  // Label styles — form labels, button text, overlines
+  $label-large: mat.define-typography-level(
+    $font-size: 0.875rem,      // 14px — button, label
+    $line-height: 1.0,
+    $font-weight: 600,
+    $letter-spacing: 0.025em
+  ),
+  $label-medium: mat.define-typography-level(
+    $font-size: 0.75rem,       // 12px — button-sm
+    $line-height: 1.0,
+    $font-weight: 600,
+    $letter-spacing: 0.05em
+  ),
+  $label-small: mat.define-typography-level(
+    $font-size: 0.75rem,       // 12px — overline
+    $line-height: 1.5,
+    $font-weight: 600,
+    $letter-spacing: 0.1em
+  ),
+);
+
+// ===========================================================================
+// COLOR PALETTE DEFINITIONS
+// ===========================================================================
+
+// ---------------------------------------------------------------------------
+// Primary palette — Deep Blue (Blue-600 family)
+// Maps to Material M3 primary role.
+// ---------------------------------------------------------------------------
+$lokalmanager-primary-palette: (
+  0:    #000000,
+  10:   #001A44,
+  20:   #002966,
+  25:   #003480,
+  30:   #003F9A,
+  35:   #0A4CB4,
+  40:   #1D5AC8,   // approximate M3 tone-40
+  50:   #3B82F6,   // --color-primary-500
+  60:   #6AABFF,
+  70:   #9CC6FF,
+  80:   #C8DFFF,
+  90:   #E3EEFF,
+  95:   #EFF6FF,   // --color-primary-50
+  98:   #F8FBFF,
+  99:   #FDFEFF,
+  100:  #FFFFFF,
+  // Key tones used by M3 component roles
+  primary:       #2563EB,   // --color-primary-600
+  on-primary:    #FFFFFF,
+  container:     #DBEAFE,   // --color-primary-100
+  on-container:  #1E3A8A,   // --color-primary-900
+);
+
+// ---------------------------------------------------------------------------
+// Secondary palette — Slate (M3 secondary role)
+// ---------------------------------------------------------------------------
+$lokalmanager-secondary-palette: (
+  0:    #000000,
+  10:   #0D1B2A,
+  20:   #1E293B,   // --color-secondary-800
+  25:   #253142,
+  30:   #334155,   // --color-secondary-700
+  35:   #3D4F66,
+  40:   #475569,   // --color-secondary-600
+  50:   #64748B,   // --color-secondary-500
+  60:   #8697AD,
+  70:   #94A3B8,   // --color-secondary-400
+  80:   #B9C8D8,
+  90:   #CBD5E1,   // --color-secondary-300
+  95:   #E2E8F0,   // --color-secondary-200
+  98:   #F1F5F9,   // --color-secondary-100
+  99:   #F8FAFC,   // --color-secondary-50
+  100:  #FFFFFF,
+  primary:       #475569,
+  on-primary:    #FFFFFF,
+  container:     #E2E8F0,
+  on-container:  #0F172A,
+);
+
+// ---------------------------------------------------------------------------
+// Tertiary / Warning palette — Amber (M3 tertiary role)
+// ---------------------------------------------------------------------------
+$lokalmanager-warning-palette: (
+  0:    #000000,
+  10:   #2D1500,
+  20:   #4A2300,
+  25:   #5B2C00,
+  30:   #6D3500,
+  35:   #804000,
+  40:   #924A00,
+  50:   #B45309,   // --color-warning-700
+  60:   #D97706,   // --color-warning-600
+  70:   #F59E0B,   // --color-warning-500
+  80:   #FCD34D,
+  90:   #FDE68A,   // --color-warning-200
+  95:   #FEF3C7,   // --color-warning-100
+  98:   #FFFBEB,   // --color-warning-50
+  99:   #FFFDF5,
+  100:  #FFFFFF,
+  primary:       #D97706,
+  on-primary:    #FFFFFF,
+  container:     #FEF3C7,
+  on-container:  #2D1500,
+);
+
+// ---------------------------------------------------------------------------
+// Error palette — Red (M3 error role)
+// ---------------------------------------------------------------------------
+$lokalmanager-error-palette: (
+  0:    #000000,
+  10:   #410002,
+  20:   #690005,
+  25:   #7E0007,
+  30:   #93000A,
+  35:   #A80710,
+  40:   #BA1A1A,
+  50:   #B91C1C,   // --color-error-700
+  60:   #DC2626,   // --color-error-600
+  70:   #EF4444,   // --color-error-500
+  80:   #FCA5A5,
+  90:   #FECACA,   // --color-error-200
+  95:   #FEE2E2,   // --color-error-100
+  98:   #FEF2F2,   // --color-error-50
+  99:   #FFFBFB,
+  100:  #FFFFFF,
+  primary:       #DC2626,
+  on-primary:    #FFFFFF,
+  container:     #FEE2E2,
+  on-container:  #410002,
+);
+
+// ---------------------------------------------------------------------------
+// Neutral palette — used for backgrounds, surfaces, outlines
+// ---------------------------------------------------------------------------
+$lokalmanager-neutral-palette: (
+  0:    #000000,
+  4:    #090E15,
+  6:    #0C1420,
+  10:   #0F172A,   // --color-neutral-900
+  12:   #141D2E,
+  17:   #1C2535,
+  20:   #1E293B,   // --color-neutral-800
+  22:   #222E3D,
+  24:   #263242,
+  25:   #293546,
+  30:   #334155,   // --color-neutral-700
+  35:   #3C4D62,
+  40:   #475569,   // --color-neutral-600
+  50:   #64748B,   // --color-neutral-500
+  60:   #8697AD,
+  70:   #94A3B8,   // --color-neutral-400
+  80:   #CBD5E1,   // --color-neutral-300
+  87:   #D9E1EA,
+  90:   #E2E8F0,   // --color-neutral-200
+  92:   #E8EDF4,
+  94:   #EDF1F7,
+  95:   #F1F5F9,   // --color-neutral-100
+  96:   #F3F6FA,
+  98:   #F8FAFC,   // --color-neutral-50
+  99:   #FAFBFC,
+  100:  #FFFFFF,
+);
+
+// ===========================================================================
+// LIGHT THEME DEFINITION
+// ===========================================================================
+
+$lokalmanager-light-theme: mat.define-theme((
+  color: (
+    theme-type: light,
+    primary:   $lokalmanager-primary-palette,
+    tertiary:  $lokalmanager-warning-palette,
+  ),
+  typography: $lokalmanager-typography,
+  density: (
+    scale: 0,   // Component density: 0 = default Material M3 sizing
+  ),
+));
+
+// ===========================================================================
+// DARK THEME DEFINITION
+// ===========================================================================
+
+$lokalmanager-dark-theme: mat.define-theme((
+  color: (
+    theme-type: dark,
+    primary:   $lokalmanager-primary-palette,
+    tertiary:  $lokalmanager-warning-palette,
+  ),
+  typography: $lokalmanager-typography,
+  density: (
+    scale: 0,
+  ),
+));
+
+// ===========================================================================
+// APPLY LIGHT THEME — Default (no selector needed)
+// ===========================================================================
+
+html {
+  // Apply the full theme (colors + typography + density) globally
+  @include mat.all-component-themes($lokalmanager-light-theme);
+
+  // Custom CSS variable bridge — sync Material tokens with our design tokens
+  // This allows Angular Material components to respect our token system.
+
+  // MatButton
+  --mdc-filled-button-container-color:        #2563EB;
+  --mdc-filled-button-label-text-color:       #FFFFFF;
+  --mdc-filled-button-container-shape:        6px;
+
+  --mdc-outlined-button-label-text-color:     #2563EB;
+  --mdc-outlined-button-outline-color:        #2563EB;
+  --mdc-outlined-button-container-shape:      6px;
+
+  --mdc-text-button-label-text-color:         #2563EB;
+
+  // MatFormField
+  --mdc-outlined-text-field-outline-color:        #CBD5E1;
+  --mdc-outlined-text-field-focus-outline-color:  #2563EB;
+  --mdc-outlined-text-field-error-outline-color:  #EF4444;
+  --mdc-outlined-text-field-container-shape:      6px;
+  --mat-form-field-container-height:              44px;
+
+  // MatCard
+  --mdc-elevated-card-container-color:   #FFFFFF;
+  --mdc-elevated-card-container-shape:   12px;
+  --mdc-outlined-card-container-color:   #FFFFFF;
+  --mdc-outlined-card-container-shape:   12px;
+  --mdc-outlined-card-outline-color:     #E2E8F0;
+
+  // MatChip
+  --mdc-chip-container-shape-radius:     4px;
+  --mdc-chip-label-text-size:            0.75rem;
+  --mdc-chip-label-text-weight:          600;
+
+  // MatTable
+  --mat-table-background-color:          #FFFFFF;
+  --mat-table-header-headline-size:      0.75rem;
+  --mat-table-header-headline-weight:    600;
+  --mat-table-row-item-label-text-size:  0.875rem;
+
+  // MatDialogContainer
+  --mdc-dialog-container-color:          #FFFFFF;
+  --mdc-dialog-container-shape:          16px;
+
+  // MatSnackbar
+  --mdc-snackbar-container-color:        #1E293B;
+  --mdc-snackbar-supporting-text-color:  #F1F5F9;
+  --mdc-snackbar-container-shape:        8px;
+
+  // MatTooltip
+  --mdc-plain-tooltip-container-color:   #1E293B;
+  --mdc-plain-tooltip-supporting-text-color: #F1F5F9;
+  --mdc-plain-tooltip-container-shape:   4px;
+
+  // MatSidenav / Drawer
+  --mat-sidenav-container-background-color: #1E293B;
+  --mat-sidenav-container-shape:            0px;
+
+  // MatProgressBar
+  --mdc-linear-progress-active-indicator-color: #2563EB;
+  --mdc-linear-progress-track-color:            #DBEAFE;
+
+  // MatProgressSpinner
+  --mdc-circular-progress-active-indicator-color: #2563EB;
+
+  // MatCheckbox
+  --mdc-checkbox-selected-checkmark-color:     #FFFFFF;
+  --mdc-checkbox-selected-focus-icon-color:    #2563EB;
+  --mdc-checkbox-selected-hover-icon-color:    #1D4ED8;
+  --mdc-checkbox-selected-icon-color:          #2563EB;
+  --mdc-checkbox-selected-pressed-icon-color:  #1E40AF;
+  --mdc-checkbox-unselected-icon-color:        #CBD5E1;
+  --mdc-checkbox-state-layer-size:             40px;
+
+  // MatRadioButton
+  --mdc-radio-selected-icon-color:       #2563EB;
+  --mdc-radio-selected-focus-icon-color: #2563EB;
+  --mdc-radio-selected-hover-icon-color: #1D4ED8;
+  --mdc-radio-unselected-icon-color:     #CBD5E1;
+
+  // MatSlider
+  --mdc-slider-active-track-color:       #2563EB;
+  --mdc-slider-inactive-track-color:     #DBEAFE;
+  --mdc-slider-handle-color:             #2563EB;
+
+  // MatSelect
+  --mat-select-trigger-text-size:        1rem;
+  --mat-select-enabled-trigger-text-color: #0F172A;
+  --mat-select-focused-arrow-color:      #2563EB;
+
+  // MatDatepicker
+  --mat-datepicker-calendar-container-background-color: #FFFFFF;
+  --mat-datepicker-calendar-container-elevation-shadow: 0px 4px 6px -1px rgba(15, 23, 42, 0.10);
+  --mat-datepicker-calendar-container-shape:            12px;
+
+  // MatTabGroup
+  --mdc-tab-indicator-active-indicator-color: #2563EB;
+  --mat-tab-header-active-label-text-color:   #2563EB;
+  --mat-tab-header-active-ripple-color:       rgba(37, 99, 235, 0.12);
+  --mat-tab-header-inactive-label-text-color: #475569;
+
+  // MatPaginator
+  --mat-paginator-container-text-color:     #475569;
+  --mat-paginator-select-trigger-text-size: 0.875rem;
+
+  // MatBadge
+  --mat-badge-background-color:  #DC2626;
+  --mat-badge-text-color:        #FFFFFF;
+  --mat-badge-small-size-text-size: 0.625rem;
+}
+
+// ===========================================================================
+// APPLY DARK THEME — .dark-theme class on <html> or <body>
+// ===========================================================================
+
+.dark-theme {
+  @include mat.all-component-colors($lokalmanager-dark-theme);
+
+  // Override Material CSS variables for dark mode
+  --mdc-filled-button-container-color:        #3B82F6;
+
+  --mdc-elevated-card-container-color:        #1E293B;
+  --mdc-outlined-card-container-color:        #1E293B;
+  --mdc-outlined-card-outline-color:          #334155;
+
+  --mat-table-background-color:               #1E293B;
+  --mat-table-header-headline-color:          #94A3B8;
+  --mat-table-row-item-label-text-color:      #F1F5F9;
+
+  --mdc-outlined-text-field-outline-color:     #475569;
+  --mdc-outlined-text-field-focus-outline-color: #60A5FA;
+  --mdc-outlined-text-field-input-text-color:  #F1F5F9;
+  --mdc-outlined-text-field-label-text-color:  #94A3B8;
+
+  --mdc-dialog-container-color:               #1E293B;
+
+  --mdc-snackbar-container-color:             #0F172A;
+
+  --mat-sidenav-container-background-color:   #0F172A;
+
+  --mdc-linear-progress-active-indicator-color: #3B82F6;
+  --mdc-linear-progress-track-color:            #1E3A8A;
+
+  --mdc-circular-progress-active-indicator-color: #3B82F6;
+
+  --mdc-checkbox-selected-icon-color:          #3B82F6;
+  --mdc-checkbox-selected-focus-icon-color:    #3B82F6;
+  --mdc-checkbox-selected-hover-icon-color:    #60A5FA;
+  --mdc-checkbox-unselected-icon-color:        #475569;
+
+  --mdc-radio-selected-icon-color:             #3B82F6;
+  --mdc-radio-selected-hover-icon-color:       #60A5FA;
+  --mdc-radio-unselected-icon-color:           #475569;
+
+  --mdc-slider-active-track-color:             #3B82F6;
+  --mdc-slider-inactive-track-color:           #1E3A8A;
+  --mdc-slider-handle-color:                   #3B82F6;
+
+  --mat-select-enabled-trigger-text-color:     #F1F5F9;
+  --mat-select-focused-arrow-color:            #60A5FA;
+
+  --mat-datepicker-calendar-container-background-color: #1E293B;
+
+  --mdc-tab-indicator-active-indicator-color:  #3B82F6;
+  --mat-tab-header-active-label-text-color:    #60A5FA;
+  --mat-tab-header-inactive-label-text-color:  #94A3B8;
+
+  --mat-paginator-container-text-color:        #94A3B8;
+}
+
+// ===========================================================================
+// APPLY DARK THEME — @media prefers-color-scheme: dark
+// Only when no explicit data-theme attribute is set.
+// ===========================================================================
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    @include mat.all-component-colors($lokalmanager-dark-theme);
+
+    --mdc-filled-button-container-color:        #3B82F6;
+
+    --mdc-elevated-card-container-color:        #1E293B;
+    --mdc-outlined-card-container-color:        #1E293B;
+    --mdc-outlined-card-outline-color:          #334155;
+
+    --mat-table-background-color:               #1E293B;
+    --mat-table-header-headline-color:          #94A3B8;
+    --mat-table-row-item-label-text-color:      #F1F5F9;
+
+    --mdc-outlined-text-field-outline-color:     #475569;
+    --mdc-outlined-text-field-focus-outline-color: #60A5FA;
+    --mdc-outlined-text-field-input-text-color:  #F1F5F9;
+    --mdc-outlined-text-field-label-text-color:  #94A3B8;
+
+    --mdc-dialog-container-color:               #1E293B;
+
+    --mdc-circular-progress-active-indicator-color: #3B82F6;
+
+    --mat-sidenav-container-background-color:   #0F172A;
+  }
+}
+
+// ===========================================================================
+// GLOBAL BASE STYLES
+// Applied after theme to establish defaults that match our design tokens.
+// ===========================================================================
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;              // Establishes 1rem = 16px baseline
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Respect reduced motion preferences
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+// Focus visible styles — applied only for keyboard navigation
+:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus-primary);
+  border-radius: var(--radius-sm);
+}
+
+// Remove focus for mouse/touch interactions
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+// Links
+a {
+  color: var(--color-text-link);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-text-link-hover);
+    text-decoration: underline;
+  }
+}
+
+// Headings reset — typography controlled via tokens, not browser defaults
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family-base);
+  line-height: var(--line-height-tight);
+}
+
+// Paragraph reset
+p {
+  margin: 0;
+  padding: 0;
+}
+
+// Images
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+// Code elements
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+}
+
+// ===========================================================================
+// UTILITY TYPOGRAPHY CLASSES
+// Mirrors the typography roles table from ux-architecture-output.md §2.2
+// ===========================================================================
+
+.text-heading-1 {
+  font-size: var(--font-size-2xl);    // 30px (maps to heading-1 in spec)
+  line-height: var(--line-height-tight);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.text-heading-2 {
+  font-size: var(--font-size-2xl);    // 30px
+  line-height: var(--line-height-tight);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.text-heading-3 {
+  font-size: var(--font-size-xl);     // 24px
+  line-height: var(--line-height-snug);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-normal);
+}
+
+.text-heading-4 {
+  font-size: var(--font-size-lg);     // 20px
+  line-height: var(--line-height-snug);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-normal);
+}
+
+.text-heading-5 {
+  font-size: var(--font-size-md);     // 18px
+  line-height: var(--line-height-normal);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-normal);
+}
+
+.text-body-lg {
+  font-size: var(--font-size-md);     // 18px
+  line-height: var(--line-height-relaxed);
+  font-weight: var(--font-weight-regular);
+}
+
+.text-body {
+  font-size: var(--font-size-base);   // 16px
+  line-height: var(--line-height-normal);
+  font-weight: var(--font-weight-regular);
+}
+
+.text-body-sm {
+  font-size: var(--font-size-sm);     // 14px
+  line-height: var(--line-height-normal);
+  font-weight: var(--font-weight-regular);
+}
+
+.text-caption {
+  font-size: var(--font-size-xs);     // 12px
+  line-height: var(--line-height-normal);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.text-label {
+  font-size: var(--font-size-sm);     // 14px
+  line-height: var(--line-height-normal);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.text-overline {
+  font-size: var(--font-size-xs);     // 12px
+  line-height: var(--line-height-normal);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-widest);
+  text-transform: uppercase;
+}
+
+.text-stat-value {
+  font-size: var(--font-size-4xl);    // 48px
+  line-height: var(--line-height-tight);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.text-nav-item {
+  font-size: var(--font-size-sm);     // 14px
+  line-height: var(--line-height-normal);
+  font-weight: var(--font-weight-medium);
+}
+
+.text-code {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+  font-weight: var(--font-weight-regular);
+}

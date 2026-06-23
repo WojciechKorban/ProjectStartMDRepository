@@ -1,0 +1,540 @@
+/**
+ * LokalManager Design Tokens
+ * Version: 1.0
+ * Date: 2026-03-22
+ *
+ * Source of truth for all design decisions.
+ * Generated from: ux-architecture-output.md — Section 2 (Design System Foundations)
+ *
+ * Usage:
+ *   Import in your global stylesheet: @import 'tokens.css';
+ *   Or in Angular: add to styles array in angular.json
+ *
+ * Structure:
+ *   1. Primitive palette tokens (never change with theme)
+ *   2. Semantic tokens — light theme (reference primitives)
+ *   3. Dark theme overrides (.dark-theme class)
+ *   4. Dark theme overrides (@media prefers-color-scheme: dark)
+ *   5. Typography tokens
+ *   6. Spacing tokens
+ *   7. Border radius tokens
+ *   8. Shadow tokens
+ *   9. Z-index tokens
+ *  10. Breakpoint reference tokens (read-only — use in JS, not media queries)
+ *  11. Grid tokens
+ *  12. Motion/transition tokens
+ */
+
+/* ==========================================================================
+   1. PRIMITIVE PALETTE TOKENS
+   These never change between light and dark themes.
+   ========================================================================== */
+
+:root {
+
+  /* -----------------------------------------------------------------------
+     Primary Palette — Deep Blue (Professional, Trustworthy)
+     ----------------------------------------------------------------------- */
+  --color-primary-50:  #EFF6FF;
+  --color-primary-100: #DBEAFE;
+  --color-primary-200: #BFDBFE;
+  --color-primary-300: #93C5FD;
+  --color-primary-400: #60A5FA;
+  --color-primary-500: #3B82F6;
+  --color-primary-600: #2563EB;
+  --color-primary-700: #1D4ED8;
+  --color-primary-800: #1E40AF;
+  --color-primary-900: #1E3A8A;
+
+  /* -----------------------------------------------------------------------
+     Secondary Palette — Slate (Data tables, secondary UI)
+     ----------------------------------------------------------------------- */
+  --color-secondary-50:  #F8FAFC;
+  --color-secondary-100: #F1F5F9;
+  --color-secondary-200: #E2E8F0;
+  --color-secondary-300: #CBD5E1;
+  --color-secondary-400: #94A3B8;
+  --color-secondary-500: #64748B;
+  --color-secondary-600: #475569;
+  --color-secondary-700: #334155;
+  --color-secondary-800: #1E293B;
+  --color-secondary-900: #0F172A;
+
+  /* -----------------------------------------------------------------------
+     Neutral Palette
+     ----------------------------------------------------------------------- */
+  --color-neutral-0:   #FFFFFF;
+  --color-neutral-50:  #F8FAFC;
+  --color-neutral-100: #F1F5F9;
+  --color-neutral-200: #E2E8F0;
+  --color-neutral-300: #CBD5E1;
+  --color-neutral-400: #94A3B8;
+  --color-neutral-500: #64748B;
+  --color-neutral-600: #475569;
+  --color-neutral-700: #334155;
+  --color-neutral-800: #1E293B;
+  --color-neutral-900: #0F172A;
+
+  /* -----------------------------------------------------------------------
+     Success Palette — Green
+     ----------------------------------------------------------------------- */
+  --color-success-50:  #F0FDF4;
+  --color-success-100: #DCFCE7;
+  --color-success-200: #BBF7D0;
+  --color-success-500: #22C55E;
+  --color-success-600: #16A34A;
+  --color-success-700: #15803D;
+
+  /* -----------------------------------------------------------------------
+     Warning Palette — Amber
+     ----------------------------------------------------------------------- */
+  --color-warning-50:  #FFFBEB;
+  --color-warning-100: #FEF3C7;
+  --color-warning-200: #FDE68A;
+  --color-warning-500: #F59E0B;
+  --color-warning-600: #D97706;
+  --color-warning-700: #B45309;
+
+  /* -----------------------------------------------------------------------
+     Error Palette — Red
+     ----------------------------------------------------------------------- */
+  --color-error-50:  #FEF2F2;
+  --color-error-100: #FEE2E2;
+  --color-error-200: #FECACA;
+  --color-error-500: #EF4444;
+  --color-error-600: #DC2626;
+  --color-error-700: #B91C1C;
+
+  /* -----------------------------------------------------------------------
+     Info Palette — Cyan
+     ----------------------------------------------------------------------- */
+  --color-info-50:  #ECFEFF;
+  --color-info-100: #CFFAFE;
+  --color-info-200: #A5F3FC;
+  --color-info-500: #06B6D4;
+  --color-info-600: #0891B2;
+  --color-info-700: #0E7490;
+
+  /* -----------------------------------------------------------------------
+     Utility Type Tokens — Color-code each utility for meter/reading views
+     ----------------------------------------------------------------------- */
+  --color-utility-electricity: #F59E0B;   /* Amber — energetic, electric */
+  --color-utility-gas:         #F97316;   /* Orange */
+  --color-utility-water:       #3B82F6;   /* Blue */
+  --color-utility-heat:        #F87171;   /* Red-light */
+  --color-utility-cold-water:  #60A5FA;   /* Light blue */
+  --color-utility-hot-water:   #FB923C;   /* Orange-light */
+  --color-utility-other:       #A78BFA;   /* Purple */
+
+  /* ==========================================================================
+     2. SEMANTIC TOKENS — LIGHT THEME
+     These reference primitives and change in dark mode.
+     ========================================================================== */
+
+  /* -----------------------------------------------------------------------
+     Backgrounds
+     ----------------------------------------------------------------------- */
+  --color-bg-canvas:          #F8FAFC;   /* Page canvas / outermost background */
+  --color-bg-surface:         #FFFFFF;   /* Cards, panels, primary surfaces */
+  --color-bg-surface-raised:  #FFFFFF;   /* Elevated surfaces (dropdowns, popovers) */
+  --color-bg-overlay:         #FFFFFF;   /* Modal / dialog background */
+  --color-bg-sidebar:         #1E293B;   /* Sidebar background */
+  --color-bg-sidebar-hover:   #334155;   /* Sidebar item hover state */
+  --color-bg-sidebar-active:  #2563EB;   /* Sidebar active/selected item */
+  --color-bg-input:           #FFFFFF;   /* Form input background */
+  --color-bg-input-disabled:  #F1F5F9;   /* Disabled input background */
+  --color-bg-skeleton:        #E2E8F0;   /* Skeleton loader base color */
+
+  /* -----------------------------------------------------------------------
+     Text
+     ----------------------------------------------------------------------- */
+  --color-text-primary:         #0F172A;  /* Main body text — highest contrast */
+  --color-text-secondary:       #475569;  /* Supporting text, labels */
+  --color-text-muted:           #94A3B8;  /* Placeholder, helper text */
+  --color-text-disabled:        #CBD5E1;  /* Disabled state text */
+  --color-text-inverse:         #FFFFFF;  /* Text on dark backgrounds */
+  --color-text-on-primary:      #FFFFFF;  /* Text on primary color backgrounds */
+  --color-text-link:            #2563EB;  /* Hyperlinks */
+  --color-text-link-hover:      #1D4ED8;  /* Hovered hyperlinks */
+  --color-text-sidebar:         #CBD5E1;  /* Sidebar nav labels (default) */
+  --color-text-sidebar-active:  #FFFFFF;  /* Sidebar nav active/hover labels */
+
+  /* -----------------------------------------------------------------------
+     Borders
+     ----------------------------------------------------------------------- */
+  --color-border-default:  #E2E8F0;   /* Default dividers and card borders */
+  --color-border-strong:   #CBD5E1;   /* Stronger separation (table, form fields) */
+  --color-border-focus:    #3B82F6;   /* Keyboard focus ring color */
+  --color-border-error:    #EF4444;   /* Error-state border */
+  --color-border-input:    #CBD5E1;   /* Input field border (default) */
+
+  /* -----------------------------------------------------------------------
+     Interactive
+     ----------------------------------------------------------------------- */
+  --color-interactive-primary:          #2563EB;  /* Primary button, links */
+  --color-interactive-primary-hover:    #1D4ED8;  /* Primary hover state */
+  --color-interactive-primary-active:   #1E40AF;  /* Primary pressed state */
+  --color-interactive-primary-disabled: #BFDBFE;  /* Primary disabled state */
+  --color-interactive-danger:           #DC2626;  /* Destructive actions */
+  --color-interactive-danger-hover:     #B91C1C;  /* Destructive hover */
+
+  /* -----------------------------------------------------------------------
+     Status
+     ----------------------------------------------------------------------- */
+  --color-status-profit:       #16A34A;  /* Positive financial result */
+  --color-status-profit-bg:    #F0FDF4;  /* Background behind profit value */
+  --color-status-loss:         #DC2626;  /* Negative financial result */
+  --color-status-loss-bg:      #FEF2F2;  /* Background behind loss value */
+  --color-status-neutral:      #475569;  /* No change / unknown */
+  --color-status-neutral-bg:   #F1F5F9;  /* Background behind neutral value */
+  --color-status-warning:      #D97706;  /* Warning / attention */
+  --color-status-warning-bg:   #FFFBEB;  /* Background behind warning */
+  --color-status-active:       #16A34A;  /* Active entity / contract */
+  --color-status-inactive:     #94A3B8;  /* Inactive / paused entity */
+  --color-status-expired:      #DC2626;  /* Expired contract / overdue */
+  --color-status-pending:      #D97706;  /* Pending / awaiting action */
+
+  /* ==========================================================================
+     5. TYPOGRAPHY TOKENS
+     ========================================================================== */
+
+  --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-family-mono: 'Roboto Mono', 'Courier New', monospace;
+
+  /* Font Size Scale */
+  --font-size-xs:   0.75rem;    /* 12px */
+  --font-size-sm:   0.875rem;   /* 14px */
+  --font-size-base: 1rem;       /* 16px */
+  --font-size-md:   1.125rem;   /* 18px */
+  --font-size-lg:   1.25rem;    /* 20px */
+  --font-size-xl:   1.5rem;     /* 24px */
+  --font-size-2xl:  1.875rem;   /* 30px */
+  --font-size-3xl:  2.25rem;    /* 36px */
+  --font-size-4xl:  3rem;       /* 48px */
+
+  /* Line Heights */
+  --line-height-tight:   1.2;
+  --line-height-snug:    1.35;
+  --line-height-normal:  1.5;
+  --line-height-relaxed: 1.625;
+  --line-height-loose:   2.0;
+
+  /* Font Weights */
+  --font-weight-regular:  400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+
+  /* Letter Spacing */
+  --letter-spacing-tight:   -0.025em;
+  --letter-spacing-normal:   0em;
+  --letter-spacing-wide:     0.025em;
+  --letter-spacing-wider:    0.05em;
+  --letter-spacing-widest:   0.1em;
+
+  /* ==========================================================================
+     6. SPACING TOKENS — 4px base unit, 8px grid
+     ========================================================================== */
+
+  --space-0:  0px;
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-7:  28px;
+  --space-8:  32px;
+  --space-9:  36px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-18: 72px;
+  --space-20: 80px;
+
+  /* ==========================================================================
+     7. BORDER RADIUS TOKENS
+     ========================================================================== */
+
+  --radius-none: 0px;
+  --radius-sm:   4px;    /* Badges, chips, tooltips, small buttons */
+  --radius-md:   6px;    /* Input fields, default buttons, selects */
+  --radius-lg:   8px;    /* Cards (default), dialogs, panels */
+  --radius-xl:   12px;   /* Large cards, stat cards, modals */
+  --radius-2xl:  16px;   /* Drawer panels, feature cards */
+  --radius-3xl:  24px;   /* Hero cards, large profile avatars */
+  --radius-full: 9999px; /* Pill buttons, status dots, small avatars */
+
+  /* ==========================================================================
+     8. SHADOW TOKENS
+     ========================================================================== */
+
+  --shadow-none: none;
+
+  /* Subtle card elevation on canvas background */
+  --shadow-xs: 0px 1px 2px 0px rgba(15, 23, 42, 0.05);
+
+  /* Default card in surface context */
+  --shadow-sm:
+    0px 1px 3px 0px rgba(15, 23, 42, 0.10),
+    0px 1px 2px -1px rgba(15, 23, 42, 0.10);
+
+  /* Dropdown menus, popovers, date pickers */
+  --shadow-md:
+    0px 4px 6px -1px rgba(15, 23, 42, 0.10),
+    0px 2px 4px -2px rgba(15, 23, 42, 0.10);
+
+  /* Modal dialogs, drawer panels */
+  --shadow-lg:
+    0px 10px 15px -3px rgba(15, 23, 42, 0.10),
+    0px 4px 6px -4px rgba(15, 23, 42, 0.10);
+
+  /* High-elevation overlays */
+  --shadow-xl:
+    0px 20px 25px -5px rgba(15, 23, 42, 0.10),
+    0px 8px 10px -6px rgba(15, 23, 42, 0.10);
+
+  /* Maximum elevation */
+  --shadow-2xl: 0px 25px 50px -12px rgba(15, 23, 42, 0.25);
+
+  /* Inset shadow for pressed states, input wells */
+  --shadow-inner: inset 0px 2px 4px 0px rgba(15, 23, 42, 0.06);
+
+  /* Keyboard focus rings — replace outline for better aesthetics */
+  --shadow-focus-primary: 0px 0px 0px 3px rgba(59, 130, 246, 0.40);
+  --shadow-focus-error:   0px 0px 0px 3px rgba(239, 68, 68, 0.40);
+
+  /* ==========================================================================
+     9. Z-INDEX TOKENS
+     ========================================================================== */
+
+  --z-base:     0;    /* Default stacking for page content */
+  --z-raised:   10;   /* Sticky table headers, slightly elevated cards */
+  --z-dropdown: 100;  /* MatMenu panels, autocomplete, select options */
+  --z-sticky:   200;  /* Sticky sidebar, sticky page header on scroll */
+  --z-overlay:  300;  /* Backdrop overlay behind dialogs */
+  --z-modal:    400;  /* MatDialog panels, confirmation dialogs */
+  --z-toast:    500;  /* MatSnackBar toasts — always topmost */
+
+  /* ==========================================================================
+     10. BREAKPOINT REFERENCE TOKENS
+     For use in JavaScript (window.getComputedStyle). Use named media queries in CSS.
+     ========================================================================== */
+
+  --breakpoint-xs: 0px;
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 960px;
+  --breakpoint-lg: 1280px;
+  --breakpoint-xl: 1920px;
+
+  /* ==========================================================================
+     11. GRID TOKENS
+     ========================================================================== */
+
+  --grid-columns-desktop: 12;
+  --grid-columns-tablet:   8;
+  --grid-columns-mobile:   4;
+  --grid-gutter-desktop:  24px;
+  --grid-gutter-tablet:   16px;
+  --grid-gutter-mobile:   16px;
+
+  /* ==========================================================================
+     12. MOTION / TRANSITION TOKENS
+     ========================================================================== */
+
+  --duration-instant:  0ms;
+  --duration-fast:     100ms;
+  --duration-normal:   200ms;
+  --duration-slow:     300ms;
+  --duration-slower:   400ms;
+  --duration-slowest:  500ms;
+
+  --easing-standard:    cubic-bezier(0.4, 0.0, 0.2, 1);   /* Material standard */
+  --easing-decelerate:  cubic-bezier(0.0, 0.0, 0.2, 1);   /* Entering elements */
+  --easing-accelerate:  cubic-bezier(0.4, 0.0, 1.0, 1);   /* Exiting elements */
+  --easing-sharp:       cubic-bezier(0.4, 0.0, 0.6, 1);   /* Quick reversals */
+  --easing-spring:      cubic-bezier(0.34, 1.56, 0.64, 1); /* Springy entrance */
+
+  --transition-fast:    var(--duration-fast) var(--easing-standard);
+  --transition-normal:  var(--duration-normal) var(--easing-standard);
+  --transition-slow:    var(--duration-slow) var(--easing-standard);
+  --transition-enter:   var(--duration-slow) var(--easing-decelerate);
+  --transition-exit:    var(--duration-normal) var(--easing-accelerate);
+
+}
+
+
+/* ==========================================================================
+   3. DARK THEME OVERRIDES — .dark-theme class
+   Only semantic tokens are overridden. Primitive palette tokens remain constant.
+   Apply <html class="dark-theme"> or <body class="dark-theme">
+   ========================================================================== */
+
+.dark-theme {
+
+  /* Backgrounds */
+  --color-bg-canvas:          #0F172A;
+  --color-bg-surface:         #1E293B;
+  --color-bg-surface-raised:  #253148;
+  --color-bg-overlay:         #1E293B;
+  --color-bg-sidebar:         #0F172A;
+  --color-bg-sidebar-hover:   #1E293B;
+  --color-bg-sidebar-active:  #2563EB;
+  --color-bg-input:           #1E293B;
+  --color-bg-input-disabled:  #253148;
+  --color-bg-skeleton:        #334155;
+
+  /* Text */
+  --color-text-primary:         #F1F5F9;
+  --color-text-secondary:       #94A3B8;
+  --color-text-muted:           #64748B;
+  --color-text-disabled:        #475569;
+  --color-text-inverse:         #0F172A;
+  --color-text-on-primary:      #FFFFFF;
+  --color-text-link:            #60A5FA;
+  --color-text-link-hover:      #93C5FD;
+  --color-text-sidebar:         #94A3B8;
+  --color-text-sidebar-active:  #FFFFFF;
+
+  /* Borders */
+  --color-border-default:  #334155;
+  --color-border-strong:   #475569;
+  --color-border-focus:    #60A5FA;
+  --color-border-error:    #F87171;
+  --color-border-input:    #475569;
+
+  /* Interactive */
+  --color-interactive-primary:          #3B82F6;
+  --color-interactive-primary-hover:    #60A5FA;
+  --color-interactive-primary-active:   #93C5FD;
+  --color-interactive-primary-disabled: #1E3A8A;
+  --color-interactive-danger:           #F87171;
+  --color-interactive-danger-hover:     #FCA5A5;
+
+  /* Status */
+  --color-status-profit:       #22C55E;
+  --color-status-profit-bg:    #052E16;
+  --color-status-loss:         #F87171;
+  --color-status-loss-bg:      #3B0000;
+  --color-status-neutral:      #94A3B8;
+  --color-status-neutral-bg:   #1E293B;
+  --color-status-warning:      #FCD34D;
+  --color-status-warning-bg:   #2D1F00;
+  --color-status-active:       #22C55E;
+  --color-status-inactive:     #64748B;
+  --color-status-expired:      #F87171;
+  --color-status-pending:      #FCD34D;
+
+  /* Shadows — reduced opacity for dark backgrounds */
+  --shadow-xs:   0px 1px 2px 0px rgba(0, 0, 0, 0.20);
+
+  --shadow-sm:
+    0px 1px 3px 0px rgba(0, 0, 0, 0.30),
+    0px 1px 2px -1px rgba(0, 0, 0, 0.30);
+
+  --shadow-md:
+    0px 4px 6px -1px rgba(0, 0, 0, 0.30),
+    0px 2px 4px -2px rgba(0, 0, 0, 0.30);
+
+  --shadow-lg:
+    0px 10px 15px -3px rgba(0, 0, 0, 0.30),
+    0px 4px 6px -4px rgba(0, 0, 0, 0.30);
+
+  --shadow-xl:
+    0px 20px 25px -5px rgba(0, 0, 0, 0.30),
+    0px 8px 10px -6px rgba(0, 0, 0, 0.30);
+
+  --shadow-2xl: 0px 25px 50px -12px rgba(0, 0, 0, 0.60);
+
+  --shadow-inner: inset 0px 2px 4px 0px rgba(0, 0, 0, 0.20);
+
+}
+
+
+/* ==========================================================================
+   4. DARK THEME OVERRIDES — @media (prefers-color-scheme: dark)
+   Respects OS-level preference. Can be overridden by explicit [data-theme="light"].
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+
+    /* Backgrounds */
+    --color-bg-canvas:          #0F172A;
+    --color-bg-surface:         #1E293B;
+    --color-bg-surface-raised:  #253148;
+    --color-bg-overlay:         #1E293B;
+    --color-bg-sidebar:         #0F172A;
+    --color-bg-sidebar-hover:   #1E293B;
+    --color-bg-sidebar-active:  #2563EB;
+    --color-bg-input:           #1E293B;
+    --color-bg-input-disabled:  #253148;
+    --color-bg-skeleton:        #334155;
+
+    /* Text */
+    --color-text-primary:         #F1F5F9;
+    --color-text-secondary:       #94A3B8;
+    --color-text-muted:           #64748B;
+    --color-text-disabled:        #475569;
+    --color-text-inverse:         #0F172A;
+    --color-text-on-primary:      #FFFFFF;
+    --color-text-link:            #60A5FA;
+    --color-text-link-hover:      #93C5FD;
+    --color-text-sidebar:         #94A3B8;
+    --color-text-sidebar-active:  #FFFFFF;
+
+    /* Borders */
+    --color-border-default:  #334155;
+    --color-border-strong:   #475569;
+    --color-border-focus:    #60A5FA;
+    --color-border-error:    #F87171;
+    --color-border-input:    #475569;
+
+    /* Interactive */
+    --color-interactive-primary:          #3B82F6;
+    --color-interactive-primary-hover:    #60A5FA;
+    --color-interactive-primary-active:   #93C5FD;
+    --color-interactive-primary-disabled: #1E3A8A;
+    --color-interactive-danger:           #F87171;
+    --color-interactive-danger-hover:     #FCA5A5;
+
+    /* Status */
+    --color-status-profit:       #22C55E;
+    --color-status-profit-bg:    #052E16;
+    --color-status-loss:         #F87171;
+    --color-status-loss-bg:      #3B0000;
+    --color-status-neutral:      #94A3B8;
+    --color-status-neutral-bg:   #1E293B;
+    --color-status-warning:      #FCD34D;
+    --color-status-warning-bg:   #2D1F00;
+    --color-status-active:       #22C55E;
+    --color-status-inactive:     #64748B;
+    --color-status-expired:      #F87171;
+    --color-status-pending:      #FCD34D;
+
+    /* Shadows */
+    --shadow-xs:   0px 1px 2px 0px rgba(0, 0, 0, 0.20);
+
+    --shadow-sm:
+      0px 1px 3px 0px rgba(0, 0, 0, 0.30),
+      0px 1px 2px -1px rgba(0, 0, 0, 0.30);
+
+    --shadow-md:
+      0px 4px 6px -1px rgba(0, 0, 0, 0.30),
+      0px 2px 4px -2px rgba(0, 0, 0, 0.30);
+
+    --shadow-lg:
+      0px 10px 15px -3px rgba(0, 0, 0, 0.30),
+      0px 4px 6px -4px rgba(0, 0, 0, 0.30);
+
+    --shadow-xl:
+      0px 20px 25px -5px rgba(0, 0, 0, 0.30),
+      0px 8px 10px -6px rgba(0, 0, 0, 0.30);
+
+    --shadow-2xl: 0px 25px 50px -12px rgba(0, 0, 0, 0.60);
+
+    --shadow-inner: inset 0px 2px 4px 0px rgba(0, 0, 0, 0.20);
+
+  }
+}

@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LokalManager — Logowanie</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    /* =========================================================
+       DESIGN TOKENS
+       ========================================================= */
+    :root {
+      --color-primary-50:  #EFF6FF;
+      --color-primary-100: #DBEAFE;
+      --color-primary-500: #3B82F6;
+      --color-primary-600: #2563EB;
+      --color-primary-700: #1D4ED8;
+      --color-primary-800: #1E40AF;
+      --color-primary-900: #1E3A8A;
+      --color-error-500:   #EF4444;
+      --color-secondary-900: #0F172A;
+
+      --color-bg-canvas:          #F8FAFC;
+      --color-bg-surface:         #FFFFFF;
+      --color-text-primary:       #0F172A;
+      --color-text-secondary:     #475569;
+      --color-text-muted:         #94A3B8;
+      --color-border-default:     #E2E8F0;
+      --color-border-input:       #CBD5E1;
+      --color-border-focus:       #3B82F6;
+      --color-interactive-primary: #2563EB;
+      --color-interactive-primary-hover: #1D4ED8;
+
+      --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-10: 40px;
+
+      --radius-md:   6px;
+      --radius-lg:   8px;
+      --radius-xl:   12px;
+      --radius-2xl:  16px;
+      --radius-full: 9999px;
+
+      --shadow-sm:
+        0px 1px 3px 0px rgba(15,23,42,0.10),
+        0px 1px 2px -1px rgba(15,23,42,0.10);
+      --shadow-md:
+        0px 4px 6px -1px rgba(15,23,42,0.10),
+        0px 2px 4px -2px rgba(15,23,42,0.10);
+      --shadow-lg:
+        0px 10px 15px -3px rgba(15,23,42,0.10),
+        0px 4px 6px -4px rgba(15,23,42,0.10);
+      --shadow-xl:
+        0px 20px 25px -5px rgba(15,23,42,0.10),
+        0px 8px 10px -6px rgba(15,23,42,0.10);
+      --shadow-focus-primary: 0px 0px 0px 3px rgba(59,130,246,0.40);
+      --shadow-focus-error:   0px 0px 0px 3px rgba(239,68,68,0.40);
+
+      --transition-normal: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* =========================================================
+       RESET & BASE
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      font-size: 16px;
+      height: 100%;
+    }
+
+    body {
+      font-family: var(--font-family-base);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      /* Background will be added via ::before pseudo */
+      position: relative;
+    }
+
+    /* =========================================================
+       GEOMETRIC BACKGROUND
+       ========================================================= */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        /* Deep gradient base */
+        linear-gradient(135deg,
+          #0F172A 0%,
+          #1E293B 40%,
+          #1E3A8A 75%,
+          #1D4ED8 100%
+        );
+    }
+
+    /* Geometric pattern overlay via SVG data URI */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.12;
+      background-image:
+        /* Grid pattern using repeating gradients */
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 59px,
+          rgba(255,255,255,0.15) 59px,
+          rgba(255,255,255,0.15) 60px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 59px,
+          rgba(255,255,255,0.15) 59px,
+          rgba(255,255,255,0.15) 60px
+        );
+    }
+
+    /* Floating geometric shapes */
+    .bg-shape {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.15;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatShape 8s ease-in-out infinite;
+    }
+
+    .bg-shape-1 {
+      width: 400px;
+      height: 400px;
+      background: #3B82F6;
+      top: -100px;
+      right: -100px;
+      animation-delay: 0s;
+    }
+
+    .bg-shape-2 {
+      width: 300px;
+      height: 300px;
+      background: #1E40AF;
+      bottom: -50px;
+      left: -80px;
+      animation-delay: -3s;
+    }
+
+    .bg-shape-3 {
+      width: 200px;
+      height: 200px;
+      background: #60A5FA;
+      top: 40%;
+      left: 10%;
+      animation-delay: -5s;
+    }
+
+    @keyframes floatShape {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-20px) scale(1.05); }
+    }
+
+    /* =========================================================
+       PAGE WRAPPER
+       ========================================================= */
+    .page-wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-6);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* =========================================================
+       LANGUAGE SWITCHER (top-right)
+       ========================================================= */
+    .page-lang {
+      position: fixed;
+      top: var(--space-5);
+      right: var(--space-5);
+      z-index: 100;
+    }
+
+    .page-lang-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      font-family: var(--font-family-base);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.85);
+      transition: all var(--transition-normal);
+    }
+
+    .page-lang-btn:hover {
+      background: rgba(255,255,255,0.15);
+      border-color: rgba(255,255,255,0.35);
+    }
+
+    .page-lang-btn .material-icons { font-size: 14px; }
+
+    /* =========================================================
+       AUTH CARD
+       ========================================================= */
+    .auth-card {
+      width: 100%;
+      max-width: 464px;
+      background: var(--color-bg-surface);
+      border-radius: var(--radius-2xl);
+      box-shadow: var(--shadow-xl),
+                  0 0 0 1px rgba(255,255,255,0.08),
+                  0 0 40px rgba(37,99,235,0.15);
+      overflow: hidden;
+      animation: cardEntrance 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    @keyframes cardEntrance {
+      from {
+        opacity: 0;
+        transform: translateY(32px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Card top accent bar */
+    .card-accent-bar {
+      height: 4px;
+      background: linear-gradient(90deg, #2563EB 0%, #3B82F6 50%, #60A5FA 100%);
+    }
+
+    .card-body {
+      padding: var(--space-8);
+    }
+
+    /* =========================================================
+       LOGO SECTION
+       ========================================================= */
+    .logo-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: var(--space-8);
+      animation: fadeSlideUp 0.4s cubic-bezier(0,0,0.2,1) 0.15s both;
+    }
+
+    .logo-mark {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, #2563EB, #3B82F6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-4);
+      box-shadow: 0 4px 16px rgba(37,99,235,0.4);
+    }
+
+    .logo-mark .material-icons { font-size: 28px; color: #FFFFFF; }
+
+    .logo-wordmark {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-text-primary);
+      letter-spacing: -0.025em;
+      line-height: 1;
+      margin-bottom: var(--space-1);
+    }
+
+    .logo-tagline {
+      font-size: 0.875rem;
+      color: var(--color-text-secondary);
+    }
+
+    /* =========================================================
+       FORM
+       ========================================================= */
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+      animation: fadeSlideUp 0.4s cubic-bezier(0,0,0.2,1) 0.2s both;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .form-label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      letter-spacing: 0.01em;
+    }
+
+    .form-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-input-icon {
+      position: absolute;
+      left: var(--space-4);
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+      z-index: 1;
+      transition: color var(--transition-normal);
+    }
+
+    .form-input-icon .material-icons { font-size: 20px; }
+
+    .form-input {
+      width: 100%;
+      height: 52px;
+      padding: 0 var(--space-4) 0 50px;
+      font-family: var(--font-family-base);
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--color-text-primary);
+      background: var(--color-bg-canvas);
+      border: 2px solid var(--color-border-default);
+      border-radius: var(--radius-lg);
+      outline: none;
+      transition: border-color var(--transition-normal), box-shadow var(--transition-normal), background var(--transition-normal);
+    }
+
+    .form-input::placeholder { color: var(--color-text-muted); }
+
+    .form-input:hover { border-color: var(--color-border-input); }
+
+    .form-input:focus {
+      border-color: var(--color-border-focus);
+      box-shadow: var(--shadow-focus-primary);
+      background: var(--color-bg-surface);
+    }
+
+    .form-input:focus + .form-input-icon,
+    .form-input-wrapper:focus-within .form-input-icon {
+      color: var(--color-interactive-primary);
+    }
+
+    .form-input.has-error {
+      border-color: var(--color-error-500);
+      box-shadow: var(--shadow-focus-error);
+    }
+
+    .form-input-suffix {
+      position: absolute;
+      right: var(--space-3);
+      display: flex;
+      align-items: center;
+    }
+
+    .show-password-btn {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-muted);
+      border-radius: var(--radius-md);
+      transition: color var(--transition-normal), background var(--transition-normal);
+    }
+
+    .show-password-btn:hover {
+      color: var(--color-text-secondary);
+      background: var(--color-border-default);
+    }
+
+    .show-password-btn .material-icons { font-size: 18px; }
+
+    /* Error message */
+    .form-error {
+      display: none;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: 0.75rem;
+      color: var(--color-error-500);
+    }
+
+    .form-error.visible { display: flex; }
+    .form-error .material-icons { font-size: 14px; }
+
+    /* Forgot password row */
+    .forgot-row {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .forgot-link {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--color-interactive-primary);
+      text-decoration: none;
+      transition: color var(--transition-normal);
+    }
+
+    .forgot-link:hover {
+      color: var(--color-interactive-primary-hover, #1D4ED8);
+      text-decoration: underline;
+    }
+
+    /* =========================================================
+       SUBMIT BUTTON
+       ========================================================= */
+    .submit-btn {
+      width: 100%;
+      height: 52px;
+      border: none;
+      border-radius: var(--radius-lg);
+      background: var(--color-interactive-primary);
+      color: #FFFFFF;
+      font-family: var(--font-family-base);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.025em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      transition: background var(--transition-normal), transform 0.1s ease, box-shadow var(--transition-normal);
+      box-shadow: 0 2px 8px rgba(37,99,235,0.35);
+      margin-top: var(--space-2);
+      animation: fadeSlideUp 0.4s cubic-bezier(0,0,0.2,1) 0.25s both;
+    }
+
+    .submit-btn:hover {
+      background: var(--color-interactive-primary-hover, #1D4ED8);
+      box-shadow: 0 4px 16px rgba(37,99,235,0.45);
+      transform: translateY(-1px);
+    }
+
+    .submit-btn:active { transform: scale(0.98) translateY(0); }
+
+    .submit-btn .material-icons { font-size: 20px; }
+
+    /* Loading state */
+    .submit-btn.loading { pointer-events: none; opacity: 0.85; }
+
+    .spinner {
+      display: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #FFFFFF;
+      border-radius: var(--radius-full);
+      animation: spin 0.7s linear infinite;
+    }
+
+    .submit-btn.loading .spinner { display: block; }
+    .submit-btn.loading .btn-text { display: none; }
+    .submit-btn.loading .btn-icon { display: none; }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* =========================================================
+       DIVIDER
+       ========================================================= */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      margin: var(--space-2) 0;
+      animation: fadeSlideUp 0.4s cubic-bezier(0,0,0.2,1) 0.3s both;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: var(--color-border-default);
+    }
+
+    .divider-text {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      white-space: nowrap;
+    }
+
+    /* =========================================================
+       REGISTER LINK
+       ========================================================= */
+    .register-row {
+      text-align: center;
+      animation: fadeSlideUp 0.4s cubic-bezier(0,0,0.2,1) 0.35s both;
+    }
+
+    .register-text {
+      font-size: 0.875rem;
+      color: var(--color-text-secondary);
+    }
+
+    .register-link {
+      color: var(--color-interactive-primary);
+      font-weight: 600;
+      text-decoration: none;
+      transition: color var(--transition-normal);
+    }
+
+    .register-link:hover {
+      color: var(--color-interactive-primary-hover, #1D4ED8);
+      text-decoration: underline;
+    }
+
+    /* =========================================================
+       FOOTER
+       ========================================================= */
+    .auth-footer {
+      text-align: center;
+      margin-top: var(--space-6);
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+      animation: fadeIn 0.5s ease 0.6s both;
+    }
+
+    .auth-footer a {
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+    }
+
+    .auth-footer a:hover { color: rgba(255,255,255,0.8); text-decoration: underline; }
+
+    /* =========================================================
+       GLOBAL ERROR BANNER
+       ========================================================= */
+    .auth-error-banner {
+      display: none;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-3) var(--space-4);
+      background: #FEF2F2;
+      border: 1px solid rgba(239,68,68,0.25);
+      border-radius: var(--radius-lg);
+      margin-bottom: var(--space-5);
+      animation: shakeError 0.4s ease;
+    }
+
+    .auth-error-banner.visible { display: flex; }
+    .auth-error-banner .material-icons { color: var(--color-error-500); font-size: 18px; flex-shrink: 0; }
+    .auth-error-banner-text { font-size: 0.875rem; color: #991B1B; }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    /* =========================================================
+       ANIMATIONS
+       ========================================================= */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* =========================================================
+       RESPONSIVE
+       ========================================================= */
+    @media (max-width: 520px) {
+      .card-body { padding: var(--space-6); }
+      .page-lang { top: var(--space-3); right: var(--space-3); }
+      .auth-card { border-radius: var(--radius-xl); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Background shapes -->
+<div class="bg-shape bg-shape-1"></div>
+<div class="bg-shape bg-shape-2"></div>
+<div class="bg-shape bg-shape-3"></div>
+
+<!-- Language switcher -->
+<div class="page-lang">
+  <button class="page-lang-btn" aria-label="Zmień język">
+    <span>🇵🇱</span>
+    <span>PL</span>
+    <span class="material-icons">expand_more</span>
+  </button>
+</div>
+
+<!-- Page wrapper -->
+<div class="page-wrapper">
+
+  <!-- Auth card -->
+  <div class="auth-card">
+    <div class="card-accent-bar"></div>
+    <div class="card-body">
+
+      <!-- Logo -->
+      <div class="logo-section">
+        <div class="logo-mark">
+          <span class="material-icons">apartment</span>
+        </div>
+        <div class="logo-wordmark">LokalManager</div>
+        <div class="logo-tagline">Zarządzanie nieruchomościami</div>
+      </div>
+
+      <!-- Error banner (hidden by default) -->
+      <div class="auth-error-banner" id="errorBanner" role="alert">
+        <span class="material-icons">error_outline</span>
+        <span class="auth-error-banner-text">Nieprawidłowy adres e-mail lub hasło. Spróbuj ponownie.</span>
+      </div>
+
+      <!-- Login form -->
+      <form class="form" id="loginForm" onsubmit="handleLogin(event)" novalidate>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label class="form-label" for="email">Adres e-mail</label>
+          <div class="form-input-wrapper">
+            <div class="form-input-icon">
+              <span class="material-icons">mail_outline</span>
+            </div>
+            <input
+              type="email"
+              id="email"
+              class="form-input"
+              placeholder="twoj@email.pl"
+              autocomplete="email"
+              aria-required="true"
+              aria-describedby="emailError"
+              oninput="clearFieldError('email', 'emailError')"
+            >
+          </div>
+          <div class="form-error" id="emailError" role="alert">
+            <span class="material-icons">error_outline</span>
+            <span>Wprowadź prawidłowy adres e-mail</span>
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label class="form-label" for="password">Hasło</label>
+          <div class="form-input-wrapper">
+            <div class="form-input-icon">
+              <span class="material-icons">lock_outline</span>
+            </div>
+            <input
+              type="password"
+              id="password"
+              class="form-input"
+              placeholder="Wprowadź hasło"
+              autocomplete="current-password"
+              aria-required="true"
+              aria-describedby="passwordError"
+              oninput="clearFieldError('password', 'passwordError')"
+            >
+            <div class="form-input-suffix">
+              <button
+                type="button"
+                class="show-password-btn"
+                id="togglePassword"
+                onclick="togglePasswordVisibility()"
+                aria-label="Pokaż hasło"
+              >
+                <span class="material-icons" id="togglePasswordIcon">visibility</span>
+              </button>
+            </div>
+          </div>
+          <div class="form-error" id="passwordError" role="alert">
+            <span class="material-icons">error_outline</span>
+            <span>Hasło jest wymagane</span>
+          </div>
+        </div>
+
+        <!-- Forgot password -->
+        <div class="forgot-row">
+          <a href="#" class="forgot-link">Zapomniałeś hasła?</a>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <div class="spinner"></div>
+          <span class="material-icons btn-icon">login</span>
+          <span class="btn-text">Zaloguj się</span>
+        </button>
+
+      </form>
+
+      <!-- Divider -->
+      <div class="divider">
+        <div class="divider-line"></div>
+        <span class="divider-text">Nie masz konta?</span>
+        <div class="divider-line"></div>
+      </div>
+
+      <!-- Register link -->
+      <div class="register-row">
+        <span class="register-text">
+          <a href="#" class="register-link">Zarejestruj się bezpłatnie</a>
+        </span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="auth-footer">
+    &copy; 2026 LokalManager &middot;
+    <a href="#">Polityka prywatności</a>
+    &middot;
+    <a href="#">Regulamin</a>
+  </div>
+
+</div>
+
+<script>
+  // Password visibility toggle
+  function togglePasswordVisibility() {
+    const input = document.getElementById('password');
+    const icon = document.getElementById('togglePasswordIcon');
+    const btn = document.getElementById('togglePassword');
+
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.textContent = 'visibility_off';
+      btn.setAttribute('aria-label', 'Ukryj hasło');
+    } else {
+      input.type = 'password';
+      icon.textContent = 'visibility';
+      btn.setAttribute('aria-label', 'Pokaż hasło');
+    }
+  }
+
+  // Clear field error on input
+  function clearFieldError(inputId, errorId) {
+    const input = document.getElementById(inputId);
+    const error = document.getElementById(errorId);
+    input.classList.remove('has-error');
+    error.classList.remove('visible');
+    document.getElementById('errorBanner').classList.remove('visible');
+  }
+
+  // Validate email
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  // Handle login form submit
+  function handleLogin(event) {
+    event.preventDefault();
+
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    let hasError = false;
+
+    // Validate email
+    if (!email || !isValidEmail(email)) {
+      document.getElementById('email').classList.add('has-error');
+      document.getElementById('emailError').classList.add('visible');
+      hasError = true;
+    }
+
+    // Validate password
+    if (!password) {
+      document.getElementById('password').classList.add('has-error');
+      document.getElementById('passwordError').classList.add('visible');
+      hasError = true;
+    }
+
+    if (hasError) return;
+
+    // Show loading state
+    const btn = document.getElementById('submitBtn');
+    btn.classList.add('loading');
+
+    // Simulate API call
+    setTimeout(() => {
+      btn.classList.remove('loading');
+
+      // Demo: show error for wrong credentials (in real app: handle API response)
+      if (email !== 'demo@lokalmanager.pl') {
+        document.getElementById('errorBanner').classList.add('visible');
+        document.getElementById('email').classList.add('has-error');
+        document.getElementById('password').classList.add('has-error');
+      } else {
+        // Successful login — redirect to dashboard
+        window.location.href = 'dashboard.html';
+      }
+    }, 1500);
+  }
+</script>
+</body>
+</html>

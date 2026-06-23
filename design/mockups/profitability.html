@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LokalManager — Rentowność</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <style>
+    /* =========================================================
+       DESIGN TOKENS
+       ========================================================= */
+    :root {
+      --color-primary-50:  #EFF6FF;
+      --color-primary-100: #DBEAFE;
+      --color-primary-500: #3B82F6;
+      --color-primary-600: #2563EB;
+      --color-primary-700: #1D4ED8;
+      --color-success-50:  #F0FDF4;
+      --color-success-100: #DCFCE7;
+      --color-success-500: #22C55E;
+      --color-success-600: #16A34A;
+      --color-error-500:   #EF4444;
+      --color-error-600:   #DC2626;
+      --color-warning-500: #F59E0B;
+      --color-warning-600: #D97706;
+      --color-info-500:    #06B6D4;
+
+      --color-utility-electricity: #F59E0B;
+      --color-utility-gas:         #F97316;
+      --color-utility-water:       #3B82F6;
+      --color-utility-heat:        #F87171;
+
+      --color-bg-canvas:          #F8FAFC;
+      --color-bg-surface:         #FFFFFF;
+      --color-text-primary:       #0F172A;
+      --color-text-secondary:     #475569;
+      --color-text-muted:         #94A3B8;
+      --color-border-default:     #E2E8F0;
+      --color-border-input:       #CBD5E1;
+      --color-interactive-primary: #2563EB;
+      --color-status-profit:      #16A34A;
+      --color-status-profit-bg:   #F0FDF4;
+      --color-status-loss:        #DC2626;
+      --color-status-loss-bg:     #FEF2F2;
+      --color-status-warning:     #D97706;
+      --color-status-warning-bg:  #FFFBEB;
+
+      --font-family-base: 'Inter', -apple-system, sans-serif;
+      --font-family-mono: 'Roboto Mono', monospace;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+
+      --radius-sm:   4px;
+      --radius-md:   6px;
+      --radius-lg:   8px;
+      --radius-xl:   12px;
+      --radius-2xl:  16px;
+      --radius-full: 9999px;
+
+      --shadow-sm:
+        0px 1px 3px 0px rgba(15,23,42,0.10),
+        0px 1px 2px -1px rgba(15,23,42,0.10);
+      --shadow-md:
+        0px 4px 6px -1px rgba(15,23,42,0.10),
+        0px 2px 4px -2px rgba(15,23,42,0.10);
+
+      --transition-normal: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --color-bg-canvas:          #0F172A;
+      --color-bg-surface:         #1E293B;
+      --color-text-primary:       #F1F5F9;
+      --color-text-secondary:     #94A3B8;
+      --color-text-muted:         #64748B;
+      --color-border-default:     #334155;
+      --color-border-input:       #475569;
+      --color-status-profit:      #22C55E;
+      --color-status-profit-bg:   #052E16;
+    }
+
+    /* =========================================================
+       RESET & BASE
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100vh;
+      font-family: var(--font-family-base);
+      font-size: 16px;
+      background: var(--color-bg-canvas);
+      color: var(--color-text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       PAGE LAYOUT
+       ========================================================= */
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: var(--space-8) var(--space-6);
+    }
+
+    /* =========================================================
+       PAGE HEADER
+       ========================================================= */
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+      flex-wrap: wrap;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-3);
+    }
+
+    .breadcrumb a { color: var(--color-interactive-primary); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb .material-icons { font-size: 14px; }
+
+    .page-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--color-text-primary);
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+
+    .page-subtitle {
+      font-size: 0.875rem;
+      color: var(--color-text-secondary);
+      margin-top: var(--space-1);
+    }
+
+    .page-header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      flex-shrink: 0;
+    }
+
+    /* Status badge */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-full);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+
+    .status-badge.complete {
+      background: var(--color-success-100);
+      color: var(--color-success-600);
+      border: 1px solid rgba(22,163,74,0.2);
+    }
+
+    .status-badge.complete .material-icons { font-size: 15px; }
+
+    .status-badge.partial {
+      background: var(--color-status-warning-bg);
+      color: var(--color-status-warning);
+      border: 1px solid rgba(217,119,6,0.2);
+    }
+
+    /* =========================================================
+       PERIOD SELECTOR
+       ========================================================= */
+    .period-selector {
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-xl);
+      padding: var(--space-4) var(--space-5);
+      margin-bottom: var(--space-6);
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+      animation: fadeSlideUp 0.3s cubic-bezier(0,0,0.2,1) 0.05s both;
+    }
+
+    .period-chips {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .period-chip {
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-full);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--color-border-default);
+      background: transparent;
+      color: var(--color-text-secondary);
+      transition: all var(--transition-normal);
+      white-space: nowrap;
+    }
+
+    .period-chip:hover {
+      border-color: var(--color-interactive-primary);
+      color: var(--color-interactive-primary);
+    }
+
+    .period-chip.active {
+      background: var(--color-interactive-primary);
+      border-color: var(--color-interactive-primary);
+      color: #FFFFFF;
+    }
+
+    .period-divider {
+      width: 1px;
+      height: 28px;
+      background: var(--color-border-default);
+      flex-shrink: 0;
+    }
+
+    .date-range-inputs {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .date-range-input {
+      height: 36px;
+      padding: 0 var(--space-3);
+      font-family: var(--font-family-base);
+      font-size: 0.8125rem;
+      color: var(--color-text-primary);
+      background: var(--color-bg-canvas);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-md);
+      outline: none;
+      cursor: pointer;
+      transition: border-color var(--transition-normal);
+    }
+
+    .date-range-input:focus { border-color: var(--color-interactive-primary); }
+
+    .date-range-separator {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+    }
+
+    /* =========================================================
+       STAT CARDS
+       ========================================================= */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-5);
+      margin-bottom: var(--space-6);
+    }
+
+    .stat-card {
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-xl);
+      padding: var(--space-5) var(--space-6);
+      box-shadow: var(--shadow-sm);
+      opacity: 0;
+      animation: fadeSlideUp 0.4s cubic-bezier(0,0,0.2,1) forwards;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .stat-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+    .stat-card:nth-child(1) { animation-delay: 0.1s; }
+    .stat-card:nth-child(2) { animation-delay: 0.17s; }
+    .stat-card:nth-child(3) { animation-delay: 0.24s; }
+    .stat-card:nth-child(4) { animation-delay: 0.31s; }
+
+    .stat-card.profit { border-top: 3px solid var(--color-success-500); }
+
+    .stat-card-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-3);
+    }
+
+    .stat-card-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--color-text-primary);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      font-family: var(--font-family-mono);
+    }
+
+    .stat-card.profit .stat-card-value {
+      color: var(--color-status-profit);
+    }
+
+    /* Zysk glow animation */
+    .stat-card.profit {
+      animation: fadeSlideUp 0.4s cubic-bezier(0,0,0.2,1) 0.31s both,
+                 profitGlow 2s ease-in-out 0.8s 3;
+    }
+
+    @keyframes profitGlow {
+      0%, 100% { box-shadow: var(--shadow-sm); }
+      50% { box-shadow: 0 0 0 3px rgba(22,163,74,0.25), var(--shadow-md); }
+    }
+
+    .stat-card-trend {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      margin-top: var(--space-2);
+    }
+
+    .stat-card-trend.up { background: #DCFCE7; color: var(--color-success-700); }
+    .stat-card-trend.down { background: #FEE2E2; color: #B91C1C; }
+    .stat-card-trend .material-icons { font-size: 12px; }
+
+    /* =========================================================
+       CARDS
+       ========================================================= */
+    .card {
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      margin-bottom: var(--space-5);
+      opacity: 0;
+      animation: fadeSlideUp 0.4s cubic-bezier(0,0,0.2,1) forwards;
+    }
+
+    .card:nth-of-type(1) { animation-delay: 0.4s; }
+    .card:nth-of-type(2) { animation-delay: 0.48s; }
+    .card:nth-of-type(3) { animation-delay: 0.56s; }
+    .card:nth-of-type(4) { animation-delay: 0.64s; }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-5) var(--space-6);
+      border-bottom: 1px solid var(--color-border-default);
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+
+    .card-body { padding: var(--space-6); }
+
+    /* =========================================================
+       CHART
+       ========================================================= */
+    #profit-chart {
+      width: 100%;
+      height: 280px;
+    }
+
+    /* =========================================================
+       TABLES
+       ========================================================= */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .data-table th {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      padding: var(--space-3) var(--space-4);
+      text-align: left;
+      border-bottom: 2px solid var(--color-border-default);
+      background: var(--color-bg-canvas);
+    }
+
+    .data-table th.right { text-align: right; }
+
+    .data-table td {
+      font-size: 0.875rem;
+      color: var(--color-text-primary);
+      padding: var(--space-4);
+      border-bottom: 1px solid var(--color-border-default);
+      vertical-align: middle;
+    }
+
+    .data-table td.right { text-align: right; font-family: var(--font-family-mono); font-weight: 500; }
+    .data-table td.muted { color: var(--color-text-secondary); }
+
+    .data-table tr:last-child td { border-bottom: none; }
+
+    .data-table tr:hover td { background: var(--color-bg-canvas); }
+
+    .data-table tfoot td {
+      font-weight: 700;
+      background: var(--color-bg-canvas);
+      border-top: 2px solid var(--color-border-default);
+      border-bottom: none;
+    }
+
+    .utility-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-1) var(--space-3);
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .utility-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: var(--radius-full);
+    }
+
+    .util-electricity { background: #FEF3C7; color: #92400E; }
+    .util-electricity .dot { background: var(--color-utility-electricity); }
+
+    .util-gas { background: #FFF7ED; color: #9A3412; }
+    .util-gas .dot { background: var(--color-utility-gas); }
+
+    .util-water { background: var(--color-primary-50); color: var(--color-primary-700); }
+    .util-water .dot { background: var(--color-utility-water); }
+
+    .util-heat { background: #FEF2F2; color: #991B1B; }
+    .util-heat .dot { background: var(--color-utility-heat); }
+
+    /* =========================================================
+       EXPORT BUTTONS
+       ========================================================= */
+    .export-section {
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-xl);
+      padding: var(--space-5) var(--space-6);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      opacity: 0;
+      animation: fadeSlideUp 0.4s cubic-bezier(0,0,0.2,1) 0.72s both;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+
+    .export-label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+    }
+
+    .export-label strong {
+      font-weight: 600;
+      color: var(--color-text-primary);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .export-btns { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+
+    .export-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      height: 40px;
+      padding: 0 var(--space-5);
+      border-radius: var(--radius-md);
+      font-family: var(--font-family-base);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-normal);
+    }
+
+    .export-btn .material-icons { font-size: 18px; }
+
+    .export-btn-primary {
+      background: var(--color-interactive-primary);
+      color: #FFFFFF;
+      border: 2px solid var(--color-interactive-primary);
+    }
+
+    .export-btn-primary:hover {
+      background: var(--color-primary-700);
+      border-color: var(--color-primary-700);
+      box-shadow: 0 2px 8px rgba(37,99,235,0.3);
+    }
+
+    .export-btn-secondary {
+      background: transparent;
+      color: var(--color-interactive-primary);
+      border: 2px solid var(--color-interactive-primary);
+    }
+
+    .export-btn-secondary:hover {
+      background: var(--color-primary-50);
+    }
+
+    /* =========================================================
+       ANIMATIONS
+       ========================================================= */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       RESPONSIVE
+       ========================================================= */
+    @media (max-width: 900px) {
+      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .page { padding: var(--space-4); }
+      .stat-grid { grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+      .page-header { flex-direction: column; }
+      .period-selector { flex-direction: column; align-items: flex-start; }
+      .date-range-inputs { width: 100%; }
+      .date-range-input { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<main class="page">
+
+  <!-- ======================================================
+       PAGE HEADER
+       ====================================================== -->
+  <div class="page-header">
+    <div>
+      <div class="breadcrumb">
+        <a href="#">Nieruchomości</a>
+        <span class="material-icons">chevron_right</span>
+        <a href="#">ul. Marszałkowska 15</a>
+        <span class="material-icons">chevron_right</span>
+        <span>Rentowność</span>
+      </div>
+      <h1 class="page-title">Rentowność</h1>
+      <p class="page-subtitle">ul. Marszałkowska 15, m. 3 · Luty 2026</p>
+    </div>
+    <div class="page-header-actions">
+      <div class="status-badge complete">
+        <span class="material-icons">check_circle</span>
+        KOMPLETNE
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================
+       PERIOD SELECTOR
+       ====================================================== -->
+  <div class="period-selector">
+    <div class="period-chips">
+      <button class="period-chip" onclick="selectPeriod(this)">Ten miesiąc</button>
+      <button class="period-chip active" onclick="selectPeriod(this)">Poprzedni miesiąc</button>
+      <button class="period-chip" onclick="selectPeriod(this)">Ostatni kwartał</button>
+      <button class="period-chip" onclick="selectPeriod(this)">Ostatni rok</button>
+    </div>
+    <div class="period-divider"></div>
+    <div class="date-range-inputs">
+      <span style="font-size:0.75rem;color:var(--color-text-muted)">Od</span>
+      <input type="date" class="date-range-input" value="2026-02-01" aria-label="Data od">
+      <span class="date-range-separator">—</span>
+      <span style="font-size:0.75rem;color:var(--color-text-muted)">Do</span>
+      <input type="date" class="date-range-input" value="2026-02-28" aria-label="Data do">
+    </div>
+  </div>
+
+  <!-- ======================================================
+       STAT CARDS
+       ====================================================== -->
+  <div class="stat-grid">
+
+    <div class="stat-card">
+      <div class="stat-card-label">Przychód z najmu</div>
+      <div class="stat-card-value">2 500,00 zł</div>
+      <div class="stat-card-trend up">
+        <span class="material-icons">arrow_upward</span>
+        +0% vs. poprzedni
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-card-label">Koszty użytkowe</div>
+      <div class="stat-card-value">890,20 zł</div>
+      <div class="stat-card-trend down">
+        <span class="material-icons">arrow_upward</span>
+        +12% vs. poprzedni
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-card-label">Koszty stałe</div>
+      <div class="stat-card-value">450,00 zł</div>
+      <div class="stat-card-trend up">
+        <span class="material-icons">arrow_downward</span>
+        -5% vs. poprzedni
+      </div>
+    </div>
+
+    <div class="stat-card profit">
+      <div class="stat-card-label">Zysk brutto</div>
+      <div class="stat-card-value">1 159,80 zł</div>
+      <div class="stat-card-trend up">
+        <span class="material-icons">arrow_upward</span>
+        +8% vs. poprzedni
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ======================================================
+       CHART CARD
+       ====================================================== -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Przychody, koszty i zysk — ostatnie 6 miesięcy</div>
+      <div style="font-size:0.75rem;color:var(--color-text-muted)">ul. Marszałkowska 15, m. 3</div>
+    </div>
+    <div class="card-body" style="padding-bottom: var(--space-4)">
+      <div id="profit-chart"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================
+       CONSUMPTION BREAKDOWN TABLE
+       ====================================================== -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Zestawienie zużycia</div>
+      <div style="font-size:0.75rem;color:var(--color-text-muted)">Luty 2026</div>
+    </div>
+    <div style="overflow-x: auto">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Rodzaj mediów</th>
+            <th class="right">Zużycie</th>
+            <th class="right">Jednostka</th>
+            <th class="right">Taryfa (netto)</th>
+            <th class="right">Koszt</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="utility-pill util-electricity">
+                <span class="dot"></span>
+                Energia elektryczna
+              </div>
+            </td>
+            <td class="right">320,50</td>
+            <td class="right muted">kWh</td>
+            <td class="right muted">0,72 zł/kWh</td>
+            <td class="right">230,76 zł</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="utility-pill util-gas">
+                <span class="dot"></span>
+                Gaz ziemny
+              </div>
+            </td>
+            <td class="right">48,20</td>
+            <td class="right muted">m³</td>
+            <td class="right muted">2,95 zł/m³</td>
+            <td class="right">142,19 zł</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="utility-pill util-water">
+                <span class="dot"></span>
+                Zimna woda
+              </div>
+            </td>
+            <td class="right">8,40</td>
+            <td class="right muted">m³</td>
+            <td class="right muted">6,10 zł/m³</td>
+            <td class="right">51,24 zł</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="utility-pill util-water">
+                <span class="dot"></span>
+                Ciepła woda
+              </div>
+            </td>
+            <td class="right">3,80</td>
+            <td class="right muted">m³</td>
+            <td class="right muted">18,50 zł/m³</td>
+            <td class="right">70,30 zł</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="utility-pill util-heat">
+                <span class="dot"></span>
+                Centralne ogrzewanie
+              </div>
+            </td>
+            <td class="right">4,32</td>
+            <td class="right muted">GJ</td>
+            <td class="right muted">90,50 zł/GJ</td>
+            <td class="right">390,96 zł</td>
+          </tr>
+          <tr>
+            <td>
+              <div class="utility-pill util-water">
+                <span class="dot"></span>
+                Podgrzanie wody (CO)
+              </div>
+            </td>
+            <td class="right">0,85</td>
+            <td class="right muted">GJ</td>
+            <td class="right muted">56,00 zł/GJ</td>
+            <td class="right">47,60 zł</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4" style="font-size:0.875rem">Suma kosztów użytkowych</td>
+            <td class="right" style="color:var(--color-status-loss);font-family:var(--font-family-mono)">933,05 zł</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <!-- ======================================================
+       FIXED COSTS TABLE
+       ====================================================== -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Koszty stałe</div>
+      <div style="font-size:0.75rem;color:var(--color-text-muted)">Luty 2026</div>
+    </div>
+    <div style="overflow-x: auto">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Opis</th>
+            <th>Kategoria</th>
+            <th class="right">Kwota</th>
+            <th class="right">Uwagi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:500">Czynsz administracyjny</td>
+            <td class="muted">Administracja</td>
+            <td class="right">280,00 zł</td>
+            <td class="right muted">Opłata miesięczna</td>
+          </tr>
+          <tr>
+            <td style="font-weight:500">Ubezpieczenie mieszkania</td>
+            <td class="muted">Ubezpieczenie</td>
+            <td class="right">58,33 zł</td>
+            <td class="right muted">700 zł/rok ÷ 12</td>
+          </tr>
+          <tr>
+            <td style="font-weight:500">Fundusz remontowy</td>
+            <td class="muted">Utrzymanie</td>
+            <td class="right">80,00 zł</td>
+            <td class="right muted">Naliczenie stałe</td>
+          </tr>
+          <tr>
+            <td style="font-weight:500">Opłata za Internet</td>
+            <td class="muted">Media</td>
+            <td class="right">49,00 zł</td>
+            <td class="right muted">Umowa z dostawcą</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2" style="font-size:0.875rem">Suma kosztów stałych</td>
+            <td class="right" colspan="2" style="color:var(--color-status-loss);font-family:var(--font-family-mono)">467,33 zł</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <!-- ======================================================
+       EXPORT
+       ====================================================== -->
+  <div class="export-section">
+    <div class="export-label">
+      <strong>Eksportuj dane</strong>
+      Raport za luty 2026 · ul. Marszałkowska 15, m. 3
+    </div>
+    <div class="export-btns">
+      <button class="export-btn export-btn-primary">
+        <span class="material-icons">picture_as_pdf</span>
+        Eksportuj PDF
+      </button>
+      <button class="export-btn export-btn-secondary">
+        <span class="material-icons">table_chart</span>
+        Eksportuj CSV
+      </button>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  // Period chip selection
+  function selectPeriod(el) {
+    document.querySelectorAll('.period-chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // ECharts profitability chart
+  const chartDom = document.getElementById('profit-chart');
+  const chart = echarts.init(chartDom, null, { renderer: 'svg' });
+
+  const option = {
+    backgroundColor: 'transparent',
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { type: 'shadow' },
+      backgroundColor: '#FFFFFF',
+      borderColor: '#E2E8F0',
+      borderWidth: 1,
+      textStyle: { color: '#0F172A', fontSize: 12, fontFamily: 'Inter, sans-serif' },
+      formatter: function(params) {
+        let result = `<div style="font-weight:600;margin-bottom:8px">${params[0].axisValue}</div>`;
+        params.forEach(p => {
+          result += `<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+            <span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${p.color}"></span>
+            <span>${p.seriesName}:</span>
+            <strong>${p.value.toLocaleString('pl-PL', {minimumFractionDigits:2})} zł</strong>
+          </div>`;
+        });
+        return result;
+      }
+    },
+    legend: {
+      data: ['Przychód', 'Koszty użytkowe', 'Koszty stałe', 'Zysk'],
+      bottom: 0,
+      itemHeight: 10,
+      itemWidth: 16,
+      itemGap: 20,
+      textStyle: { color: '#475569', fontSize: 11, fontFamily: 'Inter, sans-serif' },
+      icon: 'roundRect'
+    },
+    grid: { left: 0, right: 0, top: 10, bottom: 45, containLabel: true },
+    xAxis: {
+      type: 'category',
+      data: ['Październik', 'Listopad', 'Grudzień', 'Styczeń', 'Luty', 'Marzec'],
+      axisTick: { show: false },
+      axisLine: { lineStyle: { color: '#E2E8F0' } },
+      axisLabel: { color: '#475569', fontSize: 11, fontFamily: 'Inter, sans-serif' }
+    },
+    yAxis: {
+      type: 'value',
+      splitLine: { lineStyle: { color: '#E2E8F0', type: 'dashed' } },
+      axisLabel: {
+        color: '#475569',
+        fontSize: 11,
+        fontFamily: 'Inter, sans-serif',
+        formatter: v => v.toLocaleString('pl-PL') + ' zł'
+      }
+    },
+    series: [
+      {
+        name: 'Przychód',
+        type: 'bar',
+        barWidth: '15%',
+        data: [2500, 2500, 2500, 2500, 2500, 2500],
+        itemStyle: { color: '#2563EB', borderRadius: [3,3,0,0] }
+      },
+      {
+        name: 'Koszty użytkowe',
+        type: 'bar',
+        barWidth: '15%',
+        data: [780, 920, 1050, 810, 933, 890],
+        itemStyle: { color: '#EF4444', borderRadius: [3,3,0,0] }
+      },
+      {
+        name: 'Koszty stałe',
+        type: 'bar',
+        barWidth: '15%',
+        data: [467, 467, 467, 467, 467, 467],
+        itemStyle: { color: '#F59E0B', borderRadius: [3,3,0,0] }
+      },
+      {
+        name: 'Zysk',
+        type: 'bar',
+        barWidth: '15%',
+        data: [1253, 1113, 983, 1223, 1100, 1143],
+        itemStyle: { color: '#16A34A', borderRadius: [3,3,0,0] }
+      }
+    ]
+  };
+
+  chart.setOption(option);
+  window.addEventListener('resize', () => chart.resize());
+</script>
+</body>
+</html>

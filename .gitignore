@@ -1,0 +1,5 @@
+.DS_Store
+.clang-module-cache/
+node_modules/
+dist/
+.angular/cache/

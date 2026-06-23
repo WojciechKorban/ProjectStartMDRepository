@@ -1,0 +1,1426 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 22 /Kids [27 0 R 28 0 R 29 0 R 30 0 R 31 0 R 32 0 R 33 0 R 34 0 R 35 0 R 36 0 R 37 0 R 38 0 R 39 0 R 40 0 R 41 0 R 42 0 R 43 0 R 44 0 R 45 0 R 46 0 R 47 0 R 48 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique >>
+endobj
+5 0 obj
+<< /Length 1772 >>
+stream
+0.960 0.970 0.980 rg 0.00 0.00 595.00 842.00 re f
+0.000 0.460 0.620 rg 0.00 622.00 595.00 220.00 re f
+0.080 0.140 0.240 rg 0.00 0.00 595.00 56.00 re f
+BT /F2 15.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.00 733.00 Tm (Property Management System) Tj ET
+BT /F2 28.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.00 672.00 Tm (Business Requirements) Tj ET
+BT /F2 28.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.00 639.80 Tm (Prospectus) Tj ET
+BT /F1 13.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.00 637.00 Tm (Property Management System / Discovery and functional baseline) Tj ET
+BT /F2 14.00 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 536.00 Tm (Executive Summary) Tj ET
+BT /F1 12.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 54.00 507.50 Tm (This document translates the raw analysis into a client-facing) Tj ET
+BT /F1 12.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 54.00 490.62 Tm (requirements baseline. It clarifies the operating model, user roles,) Tj ET
+BT /F1 12.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 54.00 473.75 Tm (business processes, and the scope that will drive implementation and) Tj ET
+BT /F1 12.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 54.00 456.88 Tm (commercial estimation.) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 1.00 w 54.00 108.00 487.00 112.00 re B
+BT /F2 10.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 72.00 185.50 Tm (Prepared by) Tj ET
+BT /F1 13.00 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 163.00 Tm (Corporate IT Delivery Office) Tj ET
+BT /F2 10.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 304.00 185.50 Tm (Document purpose) Tj ET
+BT /F1 13.00 Tf 0.140 0.160 0.200 rg 1 0 0 1 304.00 163.00 Tm (Client-facing decision and) Tj ET
+BT /F1 13.00 Tf 0.140 0.160 0.200 rg 1 0 0 1 304.00 145.45 Tm (implementation prospectus) Tj ET
+BT /F1 9.50 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.00 24.50 Tm (Confidential client material) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Length 5118 >>
+stream
+0.080 0.140 0.240 rg 0.00 804.00 595.00 38.00 re f
+BT /F2 10.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.00 806.00 Tm (Client Prospectus) Tj ET
+BT /F2 20.00 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 766.00 Tm (Business Requirements Prospectus) Tj ET
+BT /F1 9.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 425.00 774.50 Tm (Prepared on 2026-03-12) Tj ET
+0.840 0.870 0.910 RG 0.80 w 54.00 28.00 m 541.00 28.00 l S
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 54.00 14.50 Tm (Prepared for client review) Tj ET
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 500.00 14.50 Tm (Page 1) Tj ET
+BT /F2 22.00 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 722.00 Tm (PMS Phase 1 ? Problem Analyst Output) Tj ET
+0.840 0.870 0.910 RG 1.00 w 54.00 705.60 m 541.00 705.60 l S
+BT /F2 16.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 653.60 Tm (Application Goal) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 54.00 630.90 Tm (The Property Management System \(PMS\) enables individual landlords and property) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 54.00 615.38 Tm (managers to track their rental properties end-to-end: recording tenant occupancy,) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 54.00 599.85 Tm (utility meter readings, fixed costs, and lease contracts in order to calculate) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 54.00 584.33 Tm (accurate historical profitability per property. The primary beneficiary is the) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 54.00 568.80 Tm (property owner \(USER\) who needs a single source of truth for whether each) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 54.00 553.27 Tm (property is generating profit or loss at any point in time, even as tariffs,) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 54.00 537.75 Tm (tenants, and meters change over time.) Tj ET
+0.840 0.870 0.910 RG 1.00 w 54.00 525.73 m 541.00 525.73 l S
+BT /F2 16.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 473.73 Tm (Domain Glossary / Ubiquitous Language) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 420.97 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 444.93 Tm (Property) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 444.93 Tm (A physical rental unit \(apartment, house, commercial) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 430.62 Tm (space\) owned and managed by a USER) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 377.41 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 401.37 Tm (Owner) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 401.37 Tm (The USER who created a Property and has exclusive access) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 387.06 Tm (to it) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 347.62 487.00 27.78 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 357.81 Tm (Tenant) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 357.81 Tm (A person occupying a Property under a Contract) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 304.06 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 328.02 Tm (Occupancy) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 328.02 Tm (The time interval during which a Tenant is assigned to a) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 313.72 Tm (Property \(has a start date and optional end date\)) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 260.51 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 284.47 Tm (Meter) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 284.47 Tm (A physical utility measuring device installed at a) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 270.16 Tm (Property \(electricity, gas, water, heat, etc.\)) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 216.95 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 240.91 Tm (Meter Reading) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 240.91 Tm (A recorded measurement value taken from a Meter at a) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 226.60 Tm (specific point in time, optionally with a photo) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 173.39 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 197.35 Tm (Consumption) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 197.35 Tm (The difference between two consecutive Meter Readings on) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 183.04 Tm (the same logical meter chain) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 116.05 487.00 55.34 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 153.79 Tm (Meter Replacement) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 153.79 Tm (The act of retiring one physical Meter and installing a) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 139.48 Tm (new one at the same logical measurement point, preserving) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 125.17 Tm (continuity for consumption calculation) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Length 6223 >>
+stream
+0.080 0.140 0.240 rg 0.00 804.00 595.00 38.00 re f
+BT /F2 10.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.00 806.00 Tm (Client Prospectus) Tj ET
+BT /F2 20.00 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 766.00 Tm (Business Requirements Prospectus) Tj ET
+BT /F1 9.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 425.00 774.50 Tm (Prepared on 2026-03-12) Tj ET
+0.840 0.870 0.910 RG 0.80 w 54.00 28.00 m 541.00 28.00 l S
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 54.00 14.50 Tm (Prepared for client review) Tj ET
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 500.00 14.50 Tm (Page 2) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 708.66 487.00 55.34 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 746.40 Tm (Meter Chain) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 746.40 Tm (The ordered sequence of physical Meters covering the same) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 732.09 Tm (measurement point over time \(used for historical) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 717.78 Tm (consumption rollup\)) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 665.10 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 689.06 Tm (Utility Type) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 689.06 Tm (The category of resource measured by a Meter \(electricity,) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 674.75 Tm (gas, cold water, hot water, heat, other\)) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 621.54 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 645.50 Tm (Tariff) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 645.50 Tm (The price per unit of a Utility Type, valid for a specific) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 631.19 Tm (date range) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 577.98 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 601.94 Tm (Tariff Period) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 601.94 Tm (A time interval during which a specific unit price) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 587.63 Tm (applies; closed by the start of the next Tariff Period) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 520.64 487.00 55.34 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 558.38 Tm (Fixed Cost) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 558.38 Tm (A recurring charge associated with a Property \(maintenance) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 544.07 Tm (fee, insurance, property tax, building management fee,) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 529.76 Tm (etc.\) that does not depend on meter consumption) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 477.08 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 501.04 Tm (Fixed Cost Period) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 501.04 Tm (The date range during which a specific Fixed Cost amount) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 486.73 Tm (is in effect) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 433.52 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 457.48 Tm (Contract) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 457.48 Tm (A formal agreement between an Owner and one or more) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 443.17 Tm (Tenants defining occupancy dates and financial terms) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 389.96 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 413.92 Tm (Contract Income) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 413.92 Tm (The monetary amount the Owner receives from Tenants as) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 399.61 Tm (defined in the Contract for a given period) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 332.62 487.00 55.34 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 370.36 Tm (Equipment) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 370.36 Tm (A physical asset \(appliance, fixture, installation\)) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 356.05 Tm (belonging to a Property, tracked for inventory and) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 341.74 Tm (maintenance purposes) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 289.06 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 313.02 Tm (Profitability) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 313.02 Tm (Net result per Property per period = Contract Income minus) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 298.71 Tm (Utility Costs minus Fixed Costs) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 245.50 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 269.46 Tm (Utility Cost) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 269.46 Tm (Cost of consumption for a given Meter over a period,) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 255.15 Tm (computed using time-weighted Tariff application) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 201.94 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 225.90 Tm (Billing Period) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 225.90 Tm (The user-defined or calendar interval used as the unit of) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 211.59 Tm (profitability calculation) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 144.60 487.00 55.34 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 182.34 Tm (Modular Monolith) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 182.34 Tm (The target V1 architecture: all modules deployed as one) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 168.03 Tm (process but with strict bounded-context boundaries) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 153.72 Tm (enabling future extraction to microservices) Tj ET
+0.840 0.870 0.910 RG 1.00 w 54.00 136.60 m 541.00 136.60 l S
+endstream
+endobj
+8 0 obj
+<< /Length 4514 >>
+stream
+0.080 0.140 0.240 rg 0.00 804.00 595.00 38.00 re f
+BT /F2 10.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.00 806.00 Tm (Client Prospectus) Tj ET
+BT /F2 20.00 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 766.00 Tm (Business Requirements Prospectus) Tj ET
+BT /F1 9.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 425.00 774.50 Tm (Prepared on 2026-03-12) Tj ET
+0.840 0.870 0.910 RG 0.80 w 54.00 28.00 m 541.00 28.00 l S
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 54.00 14.50 Tm (Prepared for client review) Tj ET
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 500.00 14.50 Tm (Page 3) Tj ET
+BT /F2 16.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 730.00 Tm (User Roles) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 54.00 707.30 Tm (Role / Can Do / Cannot Do) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 683.27 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 683.77 Tm (Guest | Register, log in, request password reset | Access any property data) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 661.75 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 662.25 Tm (USER \(authenticated owner\) | Create properties; manage all data belonging to) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 646.73 Tm (their own properties \(meters, readings, tenants, contracts, fixed costs,) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 631.20 Tm (equipment\); view profitability reports for their own properties | Access any) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 615.67 Tm (property not created by them; manage other users; access admin functions) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 593.65 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 594.15 Tm (ADMIN | Read and write all properties across all users; manage user accounts |) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 578.62 Tm (Assumption: Cannot impersonate users; audit log is read-only for ADMIN) Tj ET
+0.960 0.970 0.980 rg 54.00 510.36 487.00 52.24 re f
+0.000 0.460 0.620 rg 54.00 510.36 6.00 52.24 re f
+BT /F1 11.20 Tf 0.140 0.160 0.200 rg 1 0 0 1 70.00 541.40 Tm (Assumption: There is no "property manager" sub-role in MVP. A USER is always) Tj ET
+BT /F1 11.20 Tf 0.140 0.160 0.200 rg 1 0 0 1 70.00 526.28 Tm (the owner.) Tj ET
+0.960 0.970 0.980 rg 54.00 465.24 487.00 37.12 re f
+0.000 0.460 0.620 rg 54.00 465.24 6.00 37.12 re f
+BT /F1 11.20 Tf 0.140 0.160 0.200 rg 1 0 0 1 70.00 481.16 Tm () Tj ET
+0.960 0.970 0.980 rg 54.00 405.00 487.00 52.24 re f
+0.000 0.460 0.620 rg 54.00 405.00 6.00 52.24 re f
+BT /F1 11.20 Tf 0.140 0.160 0.200 rg 1 0 0 1 70.00 436.04 Tm (Assumption: A property can only have one owner \(the creating USER\). Shared) Tj ET
+BT /F1 11.20 Tf 0.140 0.160 0.200 rg 1 0 0 1 70.00 420.92 Tm (ownership or delegation is post-MVP.) Tj ET
+0.840 0.870 0.910 RG 1.00 w 54.00 397.00 m 541.00 397.00 l S
+BT /F2 16.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 345.00 Tm (Business Capabilities) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 321.80 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 322.30 Tm (Identity and Access Management \(IAM\)) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 300.27 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 300.77 Tm (Property Management) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 278.75 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 279.25 Tm (Meter and Reading Management) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 257.23 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 257.73 Tm (Tariff Management) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 235.70 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 236.20 Tm (Fixed Cost Management) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 214.18 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 214.68 Tm (Tenant and Occupancy Management) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 192.65 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 193.15 Tm (Contract Management) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 171.13 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 171.63 Tm (Equipment Management) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 149.60 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 150.10 Tm (Profitability Calculation) Tj ET
+0.840 0.870 0.910 RG 1.00 w 54.00 140.08 m 541.00 140.08 l S
+endstream
+endobj
+9 0 obj
+<< /Length 4931 >>
+stream
+0.080 0.140 0.240 rg 0.00 804.00 595.00 38.00 re f
+BT /F2 10.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.00 806.00 Tm (Client Prospectus) Tj ET
+BT /F2 20.00 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 766.00 Tm (Business Requirements Prospectus) Tj ET
+BT /F1 9.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 425.00 774.50 Tm (Prepared on 2026-03-12) Tj ET
+0.840 0.870 0.910 RG 0.80 w 54.00 28.00 m 541.00 28.00 l S
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 54.00 14.50 Tm (Prepared for client review) Tj ET
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 500.00 14.50 Tm (Page 4) Tj ET
+BT /F2 16.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 730.00 Tm (Business Processes) Tj ET
+BT /F2 12.50 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 692.30 Tm (BP-01: User Registration and Authentication) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 669.80 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 670.30 Tm (GUEST submits email and password.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 648.27 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 648.77 Tm (System validates email uniqueness and password strength.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 626.75 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 627.25 Tm (System creates unverified account and sends verification email with token.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 605.23 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 605.73 Tm (GUEST clicks verification link; System marks account as verified.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 583.70 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 584.20 Tm (GUEST logs in with email and password.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 562.17 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 562.67 Tm (System issues JWT access token \(short-lived\) and refresh token \(long-lived\).) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 540.65 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 541.15 Tm (All subsequent requests carry JWT in Authorization header.) Tj ET
+BT /F2 12.50 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 504.62 Tm (BP-02: Password Reset) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 482.13 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 482.63 Tm (USER submits email on forgot-password form.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 460.60 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 461.10 Tm (System generates a one-time reset token \(short TTL\) and sends email.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 439.08 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 439.58 Tm (USER clicks link and submits new password.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 417.55 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 418.05 Tm (System validates token validity and expiry, updates password, invalidates) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 402.53 Tm (token.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 380.50 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 381.00 Tm (System invalidates all existing sessions for that user.) Tj ET
+BT /F2 12.50 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 344.48 Tm (BP-03: Add Property) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 321.98 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 322.48 Tm (USER provides property name, address, and optional description.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 300.45 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 300.95 Tm (System creates Property record linked to USER as owner.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 278.93 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 279.43 Tm (System emits PropertyCreated event.) Tj ET
+BT /F2 12.50 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 242.90 Tm (BP-04: Remove Property) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 220.40 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 220.90 Tm (USER requests property deletion.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 198.88 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 199.38 Tm (System checks for active Tenants, open Contracts, and active Meters.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 177.35 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 177.85 Tm (Ambiguity: see Risks] System soft-deletes or hard-deletes the property.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 155.83 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 156.33 Tm (System emits PropertyRemoved event.) Tj ET
+BT /F2 12.50 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 119.80 Tm (BP-05: Add Meter to Property) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Length 5602 >>
+stream
+0.080 0.140 0.240 rg 0.00 804.00 595.00 38.00 re f
+BT /F2 10.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.00 806.00 Tm (Client Prospectus) Tj ET
+BT /F2 20.00 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 766.00 Tm (Business Requirements Prospectus) Tj ET
+BT /F1 9.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 425.00 774.50 Tm (Prepared on 2026-03-12) Tj ET
+0.840 0.870 0.910 RG 0.80 w 54.00 28.00 m 541.00 28.00 l S
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 54.00 14.50 Tm (Prepared for client review) Tj ET
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 500.00 14.50 Tm (Page 5) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 752.00 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 752.50 Tm (USER selects Property and provides: Utility Type, serial number, installation) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 736.98 Tm (date, initial reading value, initial reading date, and unit of measure.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 714.95 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 715.45 Tm (System validates serial number uniqueness within the USER's scope.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 693.42 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 693.92 Tm (System creates Meter in active state, creates the first MeterReading from the) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 678.40 Tm (initial reading.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 656.38 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 656.88 Tm (System emits MeterAdded event.) Tj ET
+BT /F2 12.50 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 620.35 Tm (BP-06: Replace Meter) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 597.85 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 598.35 Tm (USER selects the active Meter to be retired and provides: retirement date,) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 582.83 Tm (final reading value of the old meter, serial number of new meter, initial) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 567.30 Tm (reading value of new meter, and installation date of new meter.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 545.27 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 545.77 Tm (System validates retirement date >= last reading date on old meter.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 523.75 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 524.25 Tm (System marks old Meter as retired \(with retirement date and final reading\).) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 502.23 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 502.73 Tm (System creates new Meter linked to the same logical measurement point \(Meter) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 487.20 Tm (Chain\), with status active.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 465.18 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 465.68 Tm (System emits MeterReplaced event carrying both old and new meter IDs.) Tj ET
+BT /F2 12.50 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 429.15 Tm (BP-07: Record Meter Reading) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 406.65 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 407.15 Tm (USER selects Meter and provides: reading date, reading value, and optional) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 391.63 Tm (photo upload.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 369.60 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 370.10 Tm (System validates reading value >= previous reading value for the same meter) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 354.58 Tm (\(unless meter was replaced ? handled by BP-06\).) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 332.55 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 333.05 Tm (System validates reading date > previous reading date.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 311.02 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 311.52 Tm (System stores reading and photo reference.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 289.50 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 290.00 Tm (System emits MeterReadingRecorded event.) Tj ET
+BT /F2 12.50 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 253.48 Tm (BP-08: Manage Tariffs) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 230.98 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 231.48 Tm (USER creates a Tariff entry for a Utility Type on a Property: unit price,) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 215.95 Tm (currency, effective from date.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 193.93 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 194.43 Tm (System closes the previous open Tariff for that Utility Type at \(effective) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 178.90 Tm (from date - 1 day\).) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 156.88 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 157.38 Tm (System stores new Tariff with open end date.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 135.35 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 135.85 Tm (System emits TariffChanged event.) Tj ET
+BT /F2 12.50 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 99.33 Tm (BP-09: Calculate Consumption for a Period) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Length 5108 >>
+stream
+0.080 0.140 0.240 rg 0.00 804.00 595.00 38.00 re f
+BT /F2 10.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.00 806.00 Tm (Client Prospectus) Tj ET
+BT /F2 20.00 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 766.00 Tm (Business Requirements Prospectus) Tj ET
+BT /F1 9.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 425.00 774.50 Tm (Prepared on 2026-03-12) Tj ET
+0.840 0.870 0.910 RG 0.80 w 54.00 28.00 m 541.00 28.00 l S
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 54.00 14.50 Tm (Prepared for client review) Tj ET
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 500.00 14.50 Tm (Page 6) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 752.00 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 752.50 Tm (System receives request: Property, Meter Chain, start date, end date.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 730.48 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 730.98 Tm (System retrieves all Readings within and adjacent to the requested period for) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 715.45 Tm (all Meters in the chain.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 693.42 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 693.92 Tm (System computes consumption segments, accounting for meter replacement) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 678.40 Tm (boundaries.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 656.38 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 656.88 Tm (System applies time-weighted Tariff pricing to each consumption segment.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 634.85 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 635.35 Tm (System returns itemized consumption and cost per segment, rolled up to total) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 619.83 Tm (cost.) Tj ET
+BT /F2 12.50 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 583.30 Tm (BP-10: Manage Fixed Costs) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 560.80 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 561.30 Tm (USER creates a Fixed Cost entry on a Property: name, category, amount,) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 545.78 Tm (currency, effective from date.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 523.75 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 524.25 Tm (System records a new Fixed Cost Period, closing the previous period for the) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 508.73 Tm (same cost item.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 486.70 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 487.20 Tm (To end a fixed cost entirely, USER sets an explicit end date \(or marks as) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 471.68 Tm (inactive\).) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 449.65 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 450.15 Tm (System emits FixedCostChanged event.) Tj ET
+BT /F2 12.50 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 413.62 Tm (BP-11: Assign Tenant to Property) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 391.12 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 391.62 Tm (USER selects Property and provides: Tenant name, contact details, occupancy) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 376.10 Tm (start date.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 354.07 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 354.57 Tm (System validates no overlapping Occupancy for the same Tenant on the same) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 339.05 Tm (Property.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 317.02 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 317.52 Tm (System creates Tenant \(if new\) and creates Occupancy record.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 295.50 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 296.00 Tm (System emits TenantAssigned event.) Tj ET
+BT /F2 12.50 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 259.48 Tm (BP-12: Remove Tenant from Property) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 236.98 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 237.48 Tm (USER records Tenant departure by setting occupancy end date.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 215.45 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 215.95 Tm (System validates end date >= occupancy start date.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 193.93 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 194.43 Tm (System closes Occupancy record; Tenant entity is preserved \(not deleted\).) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 172.40 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 172.90 Tm (System emits TenantDeparted event.) Tj ET
+BT /F2 12.50 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 136.38 Tm (BP-13: Manage Contracts) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Length 5242 >>
+stream
+0.080 0.140 0.240 rg 0.00 804.00 595.00 38.00 re f
+BT /F2 10.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.00 806.00 Tm (Client Prospectus) Tj ET
+BT /F2 20.00 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 766.00 Tm (Business Requirements Prospectus) Tj ET
+BT /F1 9.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 425.00 774.50 Tm (Prepared on 2026-03-12) Tj ET
+0.840 0.870 0.910 RG 0.80 w 54.00 28.00 m 541.00 28.00 l S
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 54.00 14.50 Tm (Prepared for client review) Tj ET
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 500.00 14.50 Tm (Page 7) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 752.00 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 752.50 Tm (USER creates a Contract on a Property: associated Tenant\(s\), start date, end) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 736.98 Tm (date \(optional for open-ended\), monthly \(or periodic\) income amount, currency,) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 721.45 Tm (and uploads a contract document file.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 699.42 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 699.92 Tm (System stores the file in object storage and records the reference.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 677.90 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 678.40 Tm (System validates Contract start date <= Contract end date \(if end date) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 662.88 Tm (provided\).) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 640.85 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 641.35 Tm (System emits ContractCreated event.) Tj ET
+BT /F2 12.50 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 604.83 Tm (BP-14: Calculate Property Profitability) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 582.33 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 582.83 Tm (USER requests profitability report for a Property over a date range.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 560.80 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 561.30 Tm (System aggregates Contract Income for the period \(pro-rated if contract spans) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 545.78 Tm (outside the range\).) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 523.75 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 524.25 Tm (System aggregates all Utility Costs across all Meter Chains using) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 508.73 Tm (time-weighted tariffs.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 486.70 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 487.20 Tm (System aggregates all Fixed Costs using their effective periods.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 465.18 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 465.68 Tm (System returns: income, total utility cost, total fixed cost, net profit,) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 450.15 Tm (margin percentage.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 428.12 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 428.62 Tm (All figures are reproducible; changing a tariff retroactively updates) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 413.10 Tm (historical calculations.) Tj ET
+BT /F2 12.50 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 376.57 Tm (BP-15: Manage Equipment) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 354.07 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 354.57 Tm (USER adds Equipment to a Property: name, category, purchase date, purchase) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 339.05 Tm (price, serial number \(optional\), notes.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 317.02 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 317.52 Tm (USER can update or soft-delete Equipment records.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 295.50 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 296.00 Tm (Equipment records are preserved for history.) Tj ET
+0.840 0.870 0.910 RG 1.00 w 54.00 285.98 m 541.00 285.98 l S
+BT /F2 16.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 233.98 Tm (Functional Requirements) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 54.00 211.27 Tm (ID / Capability / Description / Acceptance Criteria) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 187.25 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 187.75 Tm (FR-001 | IAM | GUEST can register with email and password | Account created in) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 172.23 Tm (unverified state; verification email sent; duplicate email rejected with 409) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 150.20 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 150.70 Tm (FR-002 | IAM | GUEST can verify email via token link | Token valid for 24) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 135.18 Tm (hours; after verification account state = verified; token cannot be reused) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Length 6473 >>
+stream
+0.080 0.140 0.240 rg 0.00 804.00 595.00 38.00 re f
+BT /F2 10.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.00 806.00 Tm (Client Prospectus) Tj ET
+BT /F2 20.00 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 766.00 Tm (Business Requirements Prospectus) Tj ET
+BT /F1 9.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 425.00 774.50 Tm (Prepared on 2026-03-12) Tj ET
+0.840 0.870 0.910 RG 0.80 w 54.00 28.00 m 541.00 28.00 l S
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 54.00 14.50 Tm (Prepared for client review) Tj ET
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 500.00 14.50 Tm (Page 8) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 752.00 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 752.50 Tm (FR-003 | IAM | USER can log in with email and password | Returns JWT access) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 736.98 Tm (token \(15-min TTL\) and refresh token \(7-day TTL\); unverified account cannot) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 721.45 Tm (log in) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 699.42 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 699.92 Tm (FR-004 | IAM | USER can refresh JWT using refresh token | New access token) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 684.40 Tm (issued; refresh token rotated; old refresh token invalidated) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 662.38 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 662.88 Tm (FR-005 | IAM | USER can request password reset | Reset email sent if email) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 647.35 Tm (exists \(no user enumeration\); token TTL = 1 hour) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 625.33 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 625.83 Tm (FR-006 | IAM | USER can reset password via token | Password updated; reset) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 610.30 Tm (token invalidated; all sessions invalidated) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 588.27 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 588.77 Tm (FR-007 | IAM | ADMIN can list all users | Paginated list with email, role,) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 573.25 Tm (created date, verified status) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 551.22 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 551.72 Tm (FR-008 | Property | USER can create a property | Property linked to USER as) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 536.20 Tm (owner; name and address required; description optional) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 514.17 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 514.67 Tm (FR-009 | Property | USER can update property details | Name, address,) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 499.15 Tm (description editable; owner cannot be changed) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 477.12 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 477.62 Tm (FR-010 | Property | USER can soft-delete a property | Property marked deleted;) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 462.10 Tm (not returned in default lists; historical data preserved) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 440.07 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 440.57 Tm (FR-011 | Property | USER can list their own properties | Paginated; includes) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 425.05 Tm (only active \(non-deleted\) properties by default; filter for deleted optional) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 403.02 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 403.52 Tm (FR-012 | Property | ADMIN can list all properties across all users |) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 388.00 Tm (Paginated; includes owner USER id) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 365.97 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 366.47 Tm (FR-013 | Meter | USER can add a meter to a property they own | Requires:) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 350.95 Tm (utility type, serial number, installation date, initial reading value, initial) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 335.42 Tm (reading date, unit of measure) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 313.40 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 313.90 Tm (FR-014 | Meter | USER can view all meters for a property | Includes active and) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 298.37 Tm (retired meters; status and dates visible) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 276.35 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 276.85 Tm (FR-015 | Meter | USER can replace a meter | Old meter retired with final) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 261.32 Tm (reading; new meter created in same meter chain; both readings recorded) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 245.80 Tm (atomically) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 223.77 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 224.27 Tm (FR-016 | Meter | USER can record a meter reading | Requires: meter ID, reading) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 208.75 Tm (date, value; photo is optional; value must be >= last reading value) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 186.72 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 187.22 Tm (FR-017 | Meter | USER can attach a photo to a meter reading | Photo stored in) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 171.70 Tm (object storage; reference stored in reading record; supported formats: JPEG,) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 156.17 Tm (PNG, HEIC; max size 10MB) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 134.15 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 134.65 Tm (FR-018 | Meter | System calculates consumption between two readings |) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 119.12 Tm (Consumption = reading_B.value - reading_A.value; handles meter chain) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 103.60 Tm (boundaries) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Length 6260 >>
+stream
+0.080 0.140 0.240 rg 0.00 804.00 595.00 38.00 re f
+BT /F2 10.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.00 806.00 Tm (Client Prospectus) Tj ET
+BT /F2 20.00 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 766.00 Tm (Business Requirements Prospectus) Tj ET
+BT /F1 9.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 425.00 774.50 Tm (Prepared on 2026-03-12) Tj ET
+0.840 0.870 0.910 RG 0.80 w 54.00 28.00 m 541.00 28.00 l S
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 54.00 14.50 Tm (Prepared for client review) Tj ET
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 500.00 14.50 Tm (Page 9) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 752.00 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 752.50 Tm (FR-019 | Tariff | USER can create a tariff for a utility type on a property |) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 736.98 Tm (Requires: utility type, price per unit, currency, effective from date) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 714.95 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 715.45 Tm (FR-020 | Tariff | System applies correct tariff for any date in history | When) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 699.92 Tm (multiple tariffs exist, system selects tariff whose period covers the target) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 684.40 Tm (date) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 662.38 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 662.88 Tm (FR-021 | Tariff | USER can view tariff history for a utility type on a) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 647.35 Tm (property | All tariff periods shown in chronological order with amounts and) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 631.83 Tm (date ranges) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 609.80 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 610.30 Tm (FR-022 | Fixed Cost | USER can add a fixed cost to a property | Requires:) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 594.77 Tm (name, category, amount, currency, effective from date) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 572.75 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 573.25 Tm (FR-023 | Fixed Cost | USER can update a fixed cost amount \(creating a new) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 557.73 Tm (period\) | New period starts from specified date; previous period closed; old) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 542.20 Tm (amount preserved in history) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 520.17 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 520.67 Tm (FR-024 | Fixed Cost | USER can deactivate a fixed cost | Fixed cost marked) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 505.15 Tm (inactive with an end date; no longer included in future calculations) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 483.12 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 483.62 Tm (FR-025 | Fixed Cost | USER can view fixed cost history | All periods per cost) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 468.10 Tm (item visible with amounts and date ranges) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 446.07 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 446.57 Tm (FR-026 | Tenant | USER can create a tenant | Requires: first name, last name;) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 431.05 Tm (optional: email, phone) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 409.02 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 409.52 Tm (FR-027 | Tenant | USER can assign a tenant to a property with an occupancy) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 394.00 Tm (start date | Tenant can be assigned to only one property at a time) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 378.47 Tm ([ASSUMPTION]) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 356.45 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 356.95 Tm (FR-028 | Tenant | USER can record tenant departure by setting occupancy end) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 341.43 Tm (date | Occupancy closed; tenant record preserved; prior history intact) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 319.40 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 319.90 Tm (FR-029 | Tenant | USER can view occupancy history for a property | All past) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 304.38 Tm (and current occupancies listed with tenant details and dates) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 282.35 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 282.85 Tm (FR-030 | Contract | USER can create a contract for a property | Requires:) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 267.33 Tm (tenant\(s\), start date, income amount, currency; end date optional; file upload) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 251.80 Tm (optional) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 229.77 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 230.27 Tm (FR-031 | Contract | USER can upload a contract document | File stored in) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 214.75 Tm (object storage; formats: PDF, DOCX, JPG, PNG; max 25MB) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 192.73 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 193.23 Tm (FR-032 | Contract | USER can view all contracts for a property | List includes) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 177.70 Tm (active and expired contracts) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 155.68 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 156.18 Tm (FR-033 | Contract | USER can update contract details | Editable fields: end) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 140.65 Tm (date, income amount, notes; start date and tenant cannot be changed) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 125.13 Tm (post-creation [ASSUMPTION]) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Length 5908 >>
+stream
+0.080 0.140 0.240 rg 0.00 804.00 595.00 38.00 re f
+BT /F2 10.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.00 806.00 Tm (Client Prospectus) Tj ET
+BT /F2 20.00 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 766.00 Tm (Business Requirements Prospectus) Tj ET
+BT /F1 9.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 425.00 774.50 Tm (Prepared on 2026-03-12) Tj ET
+0.840 0.870 0.910 RG 0.80 w 54.00 28.00 m 541.00 28.00 l S
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 54.00 14.50 Tm (Prepared for client review) Tj ET
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 500.00 14.50 Tm (Page 10) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 752.00 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 752.50 Tm (FR-034 | Profitability | USER can view profitability report for a property) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 736.98 Tm (over a date range | Returns: income, utility costs \(per meter chain\), fixed) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 721.45 Tm (costs \(per item\), net profit, margin) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 699.42 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 699.92 Tm (FR-035 | Profitability | Profitability calculation uses time-weighted tariffs) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 684.40 Tm (| Consumption in each tariff period priced at that period's rate; no blended) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 668.88 Tm (averaging) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 646.85 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 647.35 Tm (FR-036 | Profitability | Profitability calculation uses historical fixed cost) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 631.83 Tm (periods | Fixed cost amount applied only for the dates that period was active) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 609.80 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 610.30 Tm (FR-037 | Profitability | Profitability calculation pro-rates contract income |) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 594.77 Tm (If contract starts or ends within the reporting period, only the active) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 579.25 Tm (portion is counted) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 557.23 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 557.73 Tm (FR-038 | Equipment | USER can add equipment to a property | Requires: name;) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 542.20 Tm (optional: category, purchase date, purchase price, serial number, notes) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 520.17 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 520.67 Tm (FR-039 | Equipment | USER can update equipment details | All fields editable) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 498.65 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 499.15 Tm (FR-040 | Equipment | USER can soft-delete equipment | Equipment marked) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 483.63 Tm (deleted; history preserved) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 461.60 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 462.10 Tm (FR-041 | Access Control | USER cannot access properties, meters, readings,) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 446.58 Tm (contracts, tenants, or equipment of another USER | All data queries filtered) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 431.05 Tm (by owner; 404 returned \(not 403\) to avoid data enumeration) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 409.03 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 409.53 Tm (FR-042 | Access Control | ADMIN can access all properties and associated data) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 394.00 Tm (| No ownership filter applied for ADMIN role) Tj ET
+0.840 0.870 0.910 RG 1.00 w 54.00 377.98 m 541.00 377.98 l S
+BT /F2 16.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 325.98 Tm (Non-Functional Requirements) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 54.00 303.27 Tm (ID / Category / Requirement) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 279.25 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 279.75 Tm (NFR-001 | Performance | Profitability calculation for a single property over) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 264.23 Tm (12 months must return in < 2 seconds with up to 10 meters and 365 readings per) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 248.70 Tm (meter) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 226.67 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 227.17 Tm (NFR-002 | Performance | List endpoints must respond in < 500ms at p95 for) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 211.65 Tm (datasets up to 10,000 records) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 189.62 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 190.12 Tm (NFR-003 | Security | Passwords stored using bcrypt or Argon2 with minimum cost) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 174.60 Tm (factor 12) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 152.58 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 153.08 Tm (NFR-004 | Security | JWT signed with RS256 \(asymmetric\); private key never) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 137.55 Tm (leaves the auth module) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 115.53 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 116.03 Tm (NFR-005 | Security | Refresh tokens stored as hashed values in the database) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 100.50 Tm (\(not plaintext\)) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Length 5607 >>
+stream
+0.080 0.140 0.240 rg 0.00 804.00 595.00 38.00 re f
+BT /F2 10.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.00 806.00 Tm (Client Prospectus) Tj ET
+BT /F2 20.00 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 766.00 Tm (Business Requirements Prospectus) Tj ET
+BT /F1 9.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 425.00 774.50 Tm (Prepared on 2026-03-12) Tj ET
+0.840 0.870 0.910 RG 0.80 w 54.00 28.00 m 541.00 28.00 l S
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 54.00 14.50 Tm (Prepared for client review) Tj ET
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 500.00 14.50 Tm (Page 11) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 752.00 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 752.50 Tm (NFR-006 | Security | All file uploads scanned for MIME type mismatch;) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 736.98 Tm (content-type header not trusted) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 714.95 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 715.45 Tm (NFR-007 | Security | Rate limiting on auth endpoints: max 10 attempts per) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 699.92 Tm (email per 15 minutes) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 677.90 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 678.40 Tm (NFR-008 | Availability | System targets 99.5% uptime in V1 \(single-region) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 662.88 Tm (deployment acceptable\)) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 640.85 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 641.35 Tm (NFR-009 | Data Retention | Soft-deleted properties and their data retained for) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 625.83 Tm (minimum 2 years) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 603.80 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 604.30 Tm (NFR-010 | Audit | All mutations to financial data \(tariffs, fixed costs,) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 588.77 Tm (contract amounts\) recorded in an append-only audit log with: user ID,) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 573.25 Tm (timestamp, before value, after value) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 551.23 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 551.73 Tm (NFR-011 | File Storage | Meter reading photos: max 10MB per file; Contract) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 536.20 Tm (documents: max 25MB per file; total storage quota per USER not specified ?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 520.67 Tm ([MISSING REQUIREMENT]) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 498.65 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 499.15 Tm (NFR-012 | Scalability | Modular monolith architecture must enforce module) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 483.63 Tm (boundaries such that any module can be extracted to a separate service without) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 468.10 Tm (cross-module database joins) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 446.08 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 446.58 Tm (NFR-013 | Scalability | No direct cross-module foreign keys in the database;) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 431.05 Tm (cross-module references use IDs only and are resolved through service) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 415.53 Tm (interfaces) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 393.50 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 394.00 Tm (NFR-014 | Internationalization | All monetary amounts stored with explicit) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 378.48 Tm (currency code \(ISO 4217\); no implicit currency conversion in V1) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 356.45 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 356.95 Tm (NFR-015 | Data Integrity | All profitability calculations are deterministic) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 341.43 Tm (and reproducible: given the same input data, the same result is always) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 325.90 Tm (returned) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 303.88 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 304.38 Tm (NFR-016 | Observability | Structured JSON logging on all requests; correlation) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 288.85 Tm (ID propagated across module calls) Tj ET
+0.840 0.870 0.910 RG 1.00 w 54.00 272.83 m 541.00 272.83 l S
+BT /F2 16.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 220.83 Tm (Business Rules) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 168.06 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 192.03 Tm (BR-001) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 192.03 Tm (A Property must have exactly one owner \(USER\). Ownership) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 177.72 Tm (cannot be transferred in V1.) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 124.51 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 148.47 Tm (BR-002) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 148.47 Tm (A Meter must belong to exactly one Property and cannot be) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 134.16 Tm (moved between properties.) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Length 6594 >>
+stream
+0.080 0.140 0.240 rg 0.00 804.00 595.00 38.00 re f
+BT /F2 10.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.00 806.00 Tm (Client Prospectus) Tj ET
+BT /F2 20.00 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 766.00 Tm (Business Requirements Prospectus) Tj ET
+BT /F1 9.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 425.00 774.50 Tm (Prepared on 2026-03-12) Tj ET
+0.840 0.870 0.910 RG 0.80 w 54.00 28.00 m 541.00 28.00 l S
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 54.00 14.50 Tm (Prepared for client review) Tj ET
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 500.00 14.50 Tm (Page 12) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 708.66 487.00 55.34 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 746.40 Tm (BR-003) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 746.40 Tm (A Meter serial number must be unique within the scope of) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 732.09 Tm (one USER's properties. [ASSUMPTION: global uniqueness not) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 717.78 Tm (required]) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 651.32 487.00 55.34 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 689.06 Tm (BR-004) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 689.06 Tm (A Meter Reading value must be greater than or equal to the) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 674.75 Tm (previous Reading value on the same physical Meter. The) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 660.44 Tm (only exception is Meter Replacement, handled via BP-06.) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 607.76 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 631.72 Tm (BR-005) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 631.72 Tm (A Meter Reading date must be strictly greater than the) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 617.41 Tm (previous Reading date on the same physical Meter.) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 564.20 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 588.16 Tm (BR-006) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 588.16 Tm (A Meter can only be in one of two states: Active or) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 573.85 Tm (Retired. A Retired Meter cannot receive new readings.) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 520.64 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 544.60 Tm (BR-007) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 544.60 Tm (At most one Meter per Meter Chain may be in Active state) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 530.29 Tm (at any time.) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 477.08 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 501.04 Tm (BR-008) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 501.04 Tm (A Meter Chain must have at least one Meter at all times) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 486.73 Tm (once created.) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 419.74 487.00 55.34 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 457.48 Tm (BR-009) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 457.48 Tm (The retirement date of a Meter must be >= the date of its) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 443.17 Tm (last recorded reading and <= the installation date of the) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 428.86 Tm (replacement Meter.) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 348.62 487.00 69.12 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 400.14 Tm (BR-010) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 400.14 Tm (Consumption between the last reading of an old Meter and) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 385.83 Tm (the first reading of a new Meter in a Meter Chain is zero) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 371.52 Tm (\(the new Meter starts from its own zero baseline, not the) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 357.21 Tm (old meter's cumulative total\).) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 291.28 487.00 55.34 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 329.02 Tm (BR-011) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 329.02 Tm (A Tariff is defined per \(Property, Utility Type\) pair. A) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 314.71 Tm (new Tariff entry for the same pair closes the previous) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 300.40 Tm (open-ended Tariff on \(new effective date - 1 day\).) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 247.72 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 271.68 Tm (BR-012) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 271.68 Tm (Tariff periods for the same \(Property, Utility Type\) pair) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 257.37 Tm (must not overlap.) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 204.16 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 228.12 Tm (BR-013) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 228.12 Tm (A Tariff unit price must be >= 0. A price of 0 is valid) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 213.81 Tm (\(e.g., included utilities\).) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 119.26 487.00 82.90 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 184.56 Tm (BR-014) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 184.56 Tm (Utility cost for a consumption segment spanning multiple) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 170.25 Tm (Tariff periods is calculated as the sum of) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 155.94 Tm (\(consumption_in_sub_period * tariff_price_for_sub_period\)) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 141.63 Tm (for each sub-period. Consumption within a sub-period is) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 127.32 Tm (interpolated linearly between adjacent readings.) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 89.48 487.00 27.78 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 99.66 Tm (BR-015) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 99.66 Tm (A Fixed Cost belongs to exactly one Property.) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Length 6379 >>
+stream
+0.080 0.140 0.240 rg 0.00 804.00 595.00 38.00 re f
+BT /F2 10.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.00 806.00 Tm (Client Prospectus) Tj ET
+BT /F2 20.00 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 766.00 Tm (Business Requirements Prospectus) Tj ET
+BT /F1 9.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 425.00 774.50 Tm (Prepared on 2026-03-12) Tj ET
+0.840 0.870 0.910 RG 0.80 w 54.00 28.00 m 541.00 28.00 l S
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 54.00 14.50 Tm (Prepared for client review) Tj ET
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 500.00 14.50 Tm (Page 13) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 736.22 487.00 27.78 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 746.40 Tm (BR-016) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 746.40 Tm (A Fixed Cost amount must be >= 0.) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 692.66 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 716.62 Tm (BR-017) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 716.62 Tm (Fixed Cost Periods for the same cost item must not) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 702.31 Tm (overlap.) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 635.32 487.00 55.34 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 673.06 Tm (BR-018) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 673.06 Tm (A new Fixed Cost Period amount for an existing item is) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 658.75 Tm (created by starting a new period; the old period is not) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 644.44 Tm (modified \(immutable history\).) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 591.76 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 615.72 Tm (BR-019) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 615.72 Tm (A Tenant entity is never hard-deleted. Removal from a) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 601.41 Tm (property = closing the Occupancy record with an end date.) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 534.42 487.00 55.34 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 572.16 Tm (BR-020) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 572.16 Tm (A Tenant may have at most one active Occupancy at any) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 557.85 Tm (point in time. [ASSUMPTION: a tenant cannot occupy two) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 543.54 Tm (properties simultaneously]) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 490.86 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 514.82 Tm (BR-021) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 514.82 Tm (Occupancy periods for the same \(Tenant, Property\) pair) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 500.51 Tm (must not overlap.) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 461.08 487.00 27.78 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 471.26 Tm (BR-022) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 471.26 Tm (An Occupancy end date must be >= its start date.) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 417.52 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 441.48 Tm (BR-023) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 441.48 Tm (A Contract must have a start date. End date is optional) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 427.17 Tm (\(open-ended contracts are valid\).) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 373.96 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 397.92 Tm (BR-024) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 397.92 Tm (A Contract end date, if provided, must be >= the Contract) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 383.61 Tm (start date.) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 330.40 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 354.36 Tm (BR-025) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 354.36 Tm (Contract income amount must be >= 0. An amount of 0 is) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 340.05 Tm (valid \(e.g., family arrangements\).) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 286.84 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 310.80 Tm (BR-026) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 310.80 Tm (A Contract must be associated with at least one Tenant and) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 296.49 Tm (exactly one Property.) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 201.94 487.00 82.90 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 267.24 Tm (BR-027) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 267.24 Tm (For profitability calculation, Contract Income for a) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 252.93 Tm (period is pro-rated: daily_rate = monthly_amount /) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 238.62 Tm (days_in_month; total = sum of daily_rate *) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 224.31 Tm (active_days_in_period. Ambiguity: see Risks ? exact) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 210.00 Tm (pro-ration method not specified]) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 144.60 487.00 55.34 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 182.34 Tm (BR-028) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 182.34 Tm (Profitability = Contract Income - Utility Costs - Fixed) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 168.03 Tm (Costs for the requested period. Positive = profit;) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 153.72 Tm (negative = loss.) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 101.04 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 125.00 Tm (BR-029) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 125.00 Tm (A property with no Contract in a given period has income =) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 110.69 Tm (0 for that period \(not an error\).) Tj ET
+endstream
+endobj
+19 0 obj
+<< /Length 6121 >>
+stream
+0.080 0.140 0.240 rg 0.00 804.00 595.00 38.00 re f
+BT /F2 10.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.00 806.00 Tm (Client Prospectus) Tj ET
+BT /F2 20.00 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 766.00 Tm (Business Requirements Prospectus) Tj ET
+BT /F1 9.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 425.00 774.50 Tm (Prepared on 2026-03-12) Tj ET
+0.840 0.870 0.910 RG 0.80 w 54.00 28.00 m 541.00 28.00 l S
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 54.00 14.50 Tm (Prepared for client review) Tj ET
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 500.00 14.50 Tm (Page 14) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 694.88 487.00 69.12 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 746.40 Tm (BR-030) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 746.40 Tm (Changing a Tariff, Fixed Cost amount, or Contract amount) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 732.09 Tm (retroactively must cause the profitability calculation to) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 717.78 Tm (reflect the change immediately \(no cached stale results in) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 703.47 Tm (V1\).) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 651.32 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 675.28 Tm (BR-031) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 675.28 Tm (A USER can only see, create, modify, or delete data scoped) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 660.97 Tm (to Properties they own.) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 593.98 487.00 55.34 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 631.72 Tm (BR-032) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 631.72 Tm (Soft-deleted Properties remain in the database and) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 617.41 Tm (maintain referential integrity but are excluded from) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 603.10 Tm (default queries.) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 550.42 487.00 41.56 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 574.38 Tm (BR-033) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 574.38 Tm (Equipment records belong to exactly one Property and) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 560.07 Tm (cannot be moved between properties.) Tj ET
+1.000 1.000 1.000 rg 0.840 0.870 0.910 RG 0.80 w 54.00 493.08 487.00 55.34 re B
+BT /F2 10.60 Tf 0.080 0.140 0.240 rg 1 0 0 1 64.00 530.82 Tm (BR-034) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 530.82 Tm (All monetary storage uses decimal precision of at least 2) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 516.51 Tm (decimal places; calculation intermediaries use at least 6) Tj ET
+BT /F1 10.60 Tf 0.140 0.160 0.200 rg 1 0 0 1 212.00 502.20 Tm (decimal places to avoid rounding accumulation.) Tj ET
+0.840 0.870 0.910 RG 1.00 w 54.00 485.08 m 541.00 485.08 l S
+BT /F2 16.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 433.08 Tm (Edge Cases) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 409.88 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 410.38 Tm (Meter replaced on the same day a reading was recorded. Which reading is the) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 394.86 Tm (final reading of the old meter and which is the first reading of the new) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 379.33 Tm (meter? Rule: the final reading of the old meter must be entered first \(BP-06) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 363.81 Tm (captures it as part of the replacement transaction\); the new meter's initial) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 348.28 Tm (reading is the starting point of the new chain segment.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 326.25 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 326.75 Tm (Tariff changes on the same day as a Meter Reading. The reading date boundary) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 311.23 Tm (must consistently map to either the old or new tariff. Rule: [ASSUMPTION] the) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 295.71 Tm (new tariff applies from the start of its effective date, so a reading on the) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 280.18 Tm (effective date falls in the new tariff period.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 258.15 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 258.65 Tm (Two Meter Readings on the same date for the same meter. BR-005 disallows this.) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 243.13 Tm (System must reject with a descriptive error \(not a generic 400\).) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 221.11 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 221.61 Tm (Meter has only one reading \(the initial one\) ? consumption requested.) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 206.08 Tm (Consumption is 0 or undefined. System must return 0 consumption and 0 cost,) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 190.56 Tm (not an error.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 168.53 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 169.03 Tm (Reporting period requested before any readings exist for a meter. System) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 153.50 Tm (returns 0 for that meter; does not error.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 131.48 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 131.98 Tm (Tariff gap: no tariff defined for a period when consumption occurred. System) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 116.46 Tm (must surface this explicitly as a data gap warning rather than silently) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 100.93 Tm (returning 0 or erroring. [MISSING REQUIREMENT: how to handle tariff gaps]) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Length 6328 >>
+stream
+0.080 0.140 0.240 rg 0.00 804.00 595.00 38.00 re f
+BT /F2 10.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.00 806.00 Tm (Client Prospectus) Tj ET
+BT /F2 20.00 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 766.00 Tm (Business Requirements Prospectus) Tj ET
+BT /F1 9.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 425.00 774.50 Tm (Prepared on 2026-03-12) Tj ET
+0.840 0.870 0.910 RG 0.80 w 54.00 28.00 m 541.00 28.00 l S
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 54.00 14.50 Tm (Prepared for client review) Tj ET
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 500.00 14.50 Tm (Page 15) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 752.00 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 752.50 Tm (Fixed cost with no end date ? how is it included in future periods? Open-ended) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 736.98 Tm (Fixed Cost Periods are included in all calculations from their start date) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 721.45 Tm (forward until explicitly ended. This must be clearly documented.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 699.42 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 699.92 Tm (Tenant departs mid-month; new tenant arrives same day. Both Occupancy records) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 684.40 Tm (are valid. Profitability calculation accumulates income from both contracts) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 668.88 Tm (proportionally for that month.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 646.85 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 647.35 Tm (Contract with no end date ? property sold or use case changes. USER must) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 631.83 Tm (manually close the contract with an end date. No automatic closure.) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 616.30 Tm ([ASSUMPTION]) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 594.28 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 594.78 Tm (Multiple Contracts active simultaneously on the same property. No business) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 579.25 Tm (rule prevents this \(e.g., multiple tenants on separate contracts\). Income is) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 563.73 Tm (summed for profitability. [ASSUMPTION: this is valid and intended]) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 541.70 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 542.20 Tm (Meter reading photo upload succeeds but reading record save fails. Orphaned) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 526.68 Tm (file in object storage. System must use a transactional outbox or compensating) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 511.15 Tm (delete to clean up orphaned files.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 489.13 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 489.63 Tm (Contract document replaced/updated. Does the old document get deleted from) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 474.10 Tm (storage? [MISSING REQUIREMENT: document versioning policy]) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 452.08 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 452.58 Tm (USER account deleted \(post-MVP\). What happens to their properties and data?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 437.05 Tm (Cascade-delete or transfer? [MISSING REQUIREMENT for V1 since user deletion is) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 421.53 Tm (not in scope, but must be designed for]) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 399.50 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 400.00 Tm (Retroactive Meter Reading inserted between two existing readings. If user) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 384.48 Tm (enters a reading dated between two already-recorded readings, consumption) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 368.95 Tm (calculations for the existing adjacent readings change. System must) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 353.43 Tm (recalculate. Validation: the retroactive reading value must be between the) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 337.90 Tm (surrounding readings' values. Ambiguity: is retroactive insertion allowed?]) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 315.88 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 316.38 Tm (Reporting period spans a Meter Replacement. System must split consumption) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 300.85 Tm (calculation at the replacement date: old meter contributes from period start) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 285.33 Tm (to retirement date; new meter contributes from installation date to period) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 269.80 Tm (end. If there is a gap between retirement and installation, that gap has zero) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 254.27 Tm (consumption.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 232.25 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 232.75 Tm (Meter with readings in a currency for which a tariff no longer exists. If a) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 217.23 Tm (tariff is deleted \(not just ended\), historical calculations referencing it) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 201.70 Tm (break. Rule: Tariff records must be immutable once created; only closure \(end) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 186.17 Tm (date\) is allowed, not deletion.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 164.15 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 164.65 Tm (USER enters a meter reading value lower than the previous reading) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 149.12 Tm (\(non-replacement scenario\). System must reject with a specific error message) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 133.60 Tm (indicating the minimum acceptable value.) Tj ET
+endstream
+endobj
+21 0 obj
+<< /Length 5788 >>
+stream
+0.080 0.140 0.240 rg 0.00 804.00 595.00 38.00 re f
+BT /F2 10.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.00 806.00 Tm (Client Prospectus) Tj ET
+BT /F2 20.00 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 766.00 Tm (Business Requirements Prospectus) Tj ET
+BT /F1 9.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 425.00 774.50 Tm (Prepared on 2026-03-12) Tj ET
+0.840 0.870 0.910 RG 0.80 w 54.00 28.00 m 541.00 28.00 l S
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 54.00 14.50 Tm (Prepared for client review) Tj ET
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 500.00 14.50 Tm (Page 16) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 752.00 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 752.50 Tm (Profitability requested for a single day. Pro-rating must work correctly for a) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 736.98 Tm (1-day window. Fixed costs that are monthly amounts must be divided by) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 721.45 Tm (days-in-month and multiplied by 1.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 699.42 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 699.92 Tm (Two tariff entries submitted for the same \(Property, Utility Type\) with the) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 684.40 Tm (same effective date. System must reject the second one as a conflict \(BR-012,) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 668.88 Tm (overlapping periods\).) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 646.85 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 647.35 Tm (Property soft-deleted while tenants have active occupancy. System must either) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 631.83 Tm (prevent deletion or automatically close all active occupancies with the) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 616.30 Tm (deletion date. Ambiguity: policy not specified]) Tj ET
+0.840 0.870 0.910 RG 1.00 w 54.00 606.28 m 541.00 606.28 l S
+BT /F2 16.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 554.28 Tm (Risks and Ambiguities) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 54.00 531.58 Tm (# / Ambiguity / Impact if Wrong / Clarification Needed) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 507.55 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 508.05 Tm (A-01 | Property deletion: hard delete vs. soft delete | Hard delete destroys) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 492.53 Tm (billing history, which breaks audit requirements. Soft delete is assumed. |) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 477.00 Tm (Confirm: is property data retained after owner-initiated deletion? For how) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 461.48 Tm (long?) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 439.45 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 439.95 Tm (A-02 | Pro-ration method for contract income | If monthly income is not evenly) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 424.43 Tm (divisible by days, different methods yield different totals. Using) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 408.90 Tm (calendar-day pro-ration vs. 30-day month vs. actual days-in-month affects) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 393.38 Tm (financial accuracy. | Specify exact pro-ration formula. Recommended: actual) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 377.85 Tm (calendar days in period / actual days in month.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 355.83 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 356.33 Tm (A-03 | Tariff gap handling \(no tariff defined for a date\) | Silently returning) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 340.80 Tm (0 cost makes properties look more profitable than they are. Raising an error) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 325.28 Tm (blocks reporting. | Should the system block report generation or produce a) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 309.75 Tm (warning + partial result when a tariff gap exists?) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 287.73 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 288.23 Tm (A-04 | Retroactive meter reading insertion | Allowing it changes historical) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 272.70 Tm (consumption silently; blocking it reduces data correction capability. | Is) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 257.18 Tm (retroactive reading insertion allowed? If yes, what validation applies?) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 235.15 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 235.65 Tm (A-05 | Tenant uniqueness scope | Is a Tenant entity scoped to one USER) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 220.12 Tm (\(private\) or global \(a tenant could appear in multiple users' properties\)? |) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 204.60 Tm (Confirm tenant entity ownership model. Recommended: tenant is scoped to the) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 189.07 Tm (owning USER.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 167.05 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 167.55 Tm (A-06 | Multiple active contracts on same property | The requirements do not) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 152.02 Tm (prohibit this. Allowing it is complex for profitability \(income stacking\). |) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 136.50 Tm (Can a property have multiple simultaneously active contracts?) Tj ET
+endstream
+endobj
+22 0 obj
+<< /Length 6180 >>
+stream
+0.080 0.140 0.240 rg 0.00 804.00 595.00 38.00 re f
+BT /F2 10.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.00 806.00 Tm (Client Prospectus) Tj ET
+BT /F2 20.00 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 766.00 Tm (Business Requirements Prospectus) Tj ET
+BT /F1 9.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 425.00 774.50 Tm (Prepared on 2026-03-12) Tj ET
+0.840 0.870 0.910 RG 0.80 w 54.00 28.00 m 541.00 28.00 l S
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 54.00 14.50 Tm (Prepared for client review) Tj ET
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 500.00 14.50 Tm (Page 17) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 752.00 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 752.50 Tm (A-07 | Contract income periodicity | Requirements say "contract financial) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 736.98 Tm (amounts" without specifying if income is monthly, weekly, lump sum, or) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 721.45 Tm (per-period. | Is contract income always monthly? Or does the system need to) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 705.92 Tm (support weekly/annual/custom periods? [ASSUMPTION: monthly for V1]) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 683.90 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 684.40 Tm (A-08 | Meter serial number uniqueness scope | Global uniqueness \(across all) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 668.88 Tm (users\) vs. per-user uniqueness vs. per-property uniqueness has different) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 653.35 Tm (implementation and UX consequences. | What is the scope of meter serial number) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 637.83 Tm (uniqueness?) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 615.80 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 616.30 Tm (A-09 | Property deletion with active tenants/meters | No rule specified for) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 600.77 Tm (what happens to dependent records. | Should property deletion be blocked if) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 585.25 Tm (active tenants or active meters exist? Or should deletion auto-close them?) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 563.23 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 563.73 Tm (A-10 | ADMIN write access | Requirements state ADMIN can access all) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 548.20 Tm (properties, but "access" is ambiguous ? read-only vs. full CRUD. | Can ADMIN) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 532.67 Tm (modify or delete data on any property, or is ADMIN read-only?) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 510.65 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 511.15 Tm (A-11 | Multi-currency support | Requirements mention "contract financial) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 495.63 Tm (amounts" and "tariff prices" without specifying if a single property can mix) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 480.10 Tm (currencies. | Is a single currency enforced per property? Per user? Or is) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 464.58 Tm (multi-currency mixing allowed within one property's calculations?) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 442.55 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 443.05 Tm (A-12 | Linear interpolation for consumption in tariff sub-periods | BR-014) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 427.53 Tm (assumes linear interpolation of consumption between readings when a tariff) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 412.00 Tm (change falls between readings. This is standard but may not match actual) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 396.48 Tm (metered consumption. | Confirm linear interpolation is acceptable.) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 380.95 Tm (Alternative: require reading on tariff change date.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 358.93 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 359.43 Tm (A-13 | Equipment role in profitability | Requirements list Equipment as a) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 343.90 Tm (capability but do not connect it to profitability \(e.g., depreciation\). |) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 328.38 Tm (Should equipment purchase price contribute to property cost calculations,) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 312.85 Tm (either as a one-time cost or depreciation?) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 290.83 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 291.33 Tm (A-14 | Notification/email system scope | Verification email and password reset) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 275.80 Tm (email are required. No other notifications specified. | Are there other email) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 260.28 Tm (notifications required \(e.g., contract expiry reminder, meter reading due\)?) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 238.25 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 238.75 Tm (A-15 | File deletion policy for contract documents | When a contract is) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 223.23 Tm (updated or deleted, is the associated uploaded document deleted from storage?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 207.70 Tm (| Define the document retention policy for contract files.) Tj ET
+0.840 0.870 0.910 RG 1.00 w 54.00 191.67 m 541.00 191.67 l S
+BT /F2 16.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 139.67 Tm (Missing Requirements) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 54.00 116.97 Tm (The following items are not specified in the requirements and must be decided) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 54.00 101.45 Tm (before implementation begins.) Tj ET
+endstream
+endobj
+23 0 obj
+<< /Length 6034 >>
+stream
+0.080 0.140 0.240 rg 0.00 804.00 595.00 38.00 re f
+BT /F2 10.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.00 806.00 Tm (Client Prospectus) Tj ET
+BT /F2 20.00 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 766.00 Tm (Business Requirements Prospectus) Tj ET
+BT /F1 9.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 425.00 774.50 Tm (Prepared on 2026-03-12) Tj ET
+0.840 0.870 0.910 RG 0.80 w 54.00 28.00 m 541.00 28.00 l S
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 54.00 14.50 Tm (Prepared for client review) Tj ET
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 500.00 14.50 Tm (Page 18) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 752.00 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 752.50 Tm (Storage quota per USER. No limit specified for total photo or document) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 736.98 Tm (storage. A quota must be defined or costs will be unbounded.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 714.95 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 715.45 Tm (Pagination defaults and maximums. List endpoints need default page size) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 699.92 Tm (\(recommended: 20\) and maximum page size \(recommended: 100\).) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 677.90 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 678.40 Tm (Supported currencies. Is the system single-currency \(one currency) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 662.88 Tm (system-wide\), per-user, or fully multi-currency with mixing?) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 640.85 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 641.35 Tm (Tax / VAT handling. Are contract income amounts and utility costs inclusive or) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 625.83 Tm (exclusive of tax? Is tax calculated or just stored?) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 603.80 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 604.30 Tm (Email sending infrastructure. No email provider specified. Required for) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 588.77 Tm (verification and password reset.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 566.75 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 567.25 Tm (Object storage provider. No provider specified \(S3, GCS, Azure Blob, etc.\).) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 551.73 Tm (Required for photos and documents.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 529.70 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 530.20 Tm (Contract income periodicity. Monthly assumed but not stated.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 508.17 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 508.67 Tm (Meter reading reminder or scheduling. No requirement for prompting users to) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 493.15 Tm (submit readings.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 471.12 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 471.62 Tm (Report export format. Can users export profitability reports to PDF/CSV? Not) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 456.10 Tm (specified.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 434.07 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 434.57 Tm (User account deletion. No requirement for USER self-deletion or) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 419.05 Tm (ADMIN-initiated user deletion. Must be designed for GDPR compliance.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 397.02 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 397.52 Tm (GDPR / data privacy compliance. Personal data \(tenant names, emails, phone) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 382.00 Tm (numbers\) must have a defined retention and deletion policy.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 359.97 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 360.47 Tm (Audit log access. Who can read the audit log? ADMIN only? The property USER?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 344.95 Tm (Not specified.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 322.92 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 323.42 Tm (Concurrency control. If two sessions submit a meter reading for the same meter) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 307.90 Tm (simultaneously, which wins? Optimistic locking strategy not defined.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 285.88 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 286.38 Tm (Timezone handling. Are reading dates stored as UTC or local time? Do reports) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 270.85 Tm (respect the user's timezone?) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 248.83 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 249.33 Tm (Maximum readings per meter / meters per property. No cardinality limits) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 233.80 Tm (defined. Required for NFR-001 performance guarantees.) Tj ET
+0.840 0.870 0.910 RG 1.00 w 54.00 223.78 m 541.00 223.78 l S
+BT /F2 16.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 171.78 Tm (MVP Scope \(V1 ? Target: 3 months, 2 senior developers\)) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 54.00 149.08 Tm (The following functional requirements ship in V1. Everything else is deferred.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 125.05 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 125.55 Tm ([x] FR-001 ? User registration) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 103.53 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 104.03 Tm ([x] FR-002 ? Email verification) Tj ET
+endstream
+endobj
+24 0 obj
+<< /Length 5995 >>
+stream
+0.080 0.140 0.240 rg 0.00 804.00 595.00 38.00 re f
+BT /F2 10.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.00 806.00 Tm (Client Prospectus) Tj ET
+BT /F2 20.00 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 766.00 Tm (Business Requirements Prospectus) Tj ET
+BT /F1 9.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 425.00 774.50 Tm (Prepared on 2026-03-12) Tj ET
+0.840 0.870 0.910 RG 0.80 w 54.00 28.00 m 541.00 28.00 l S
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 54.00 14.50 Tm (Prepared for client review) Tj ET
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 500.00 14.50 Tm (Page 19) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 752.00 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 752.50 Tm ([x] FR-003 ? User login with JWT) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 730.48 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 730.98 Tm ([x] FR-004 ? JWT refresh) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 708.95 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 709.45 Tm ([x] FR-005 ? Forgot password) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 687.42 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 687.92 Tm ([x] FR-006 ? Password reset) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 665.90 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 666.40 Tm ([x] FR-008 ? Create property) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 644.38 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 644.88 Tm ([x] FR-009 ? Update property details) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 622.85 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 623.35 Tm ([x] FR-010 ? Soft-delete property) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 601.32 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 601.82 Tm ([x] FR-011 ? List user's properties) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 579.80 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 580.30 Tm ([x] FR-013 ? Add meter to property) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 558.27 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 558.77 Tm ([x] FR-014 ? View meters for property) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 536.75 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 537.25 Tm ([x] FR-015 ? Replace meter) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 515.23 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 515.73 Tm ([x] FR-016 ? Record meter reading) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 493.70 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 494.20 Tm ([x] FR-017 ? Attach photo to reading) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 472.18 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 472.68 Tm ([x] FR-018 ? Consumption calculation) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 450.65 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 451.15 Tm ([x] FR-019 ? Create tariff) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 429.13 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 429.63 Tm ([x] FR-020 ? Time-correct tariff application) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 407.60 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 408.10 Tm ([x] FR-021 ? Tariff history view) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 386.08 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 386.58 Tm ([x] FR-022 ? Add fixed cost) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 364.55 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 365.05 Tm ([x] FR-023 ? Update fixed cost \(new period\)) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 343.03 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 343.53 Tm ([x] FR-024 ? Deactivate fixed cost) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 321.50 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 322.00 Tm ([x] FR-025 ? Fixed cost history view) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 299.98 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 300.48 Tm ([x] FR-026 ? Create tenant) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 278.45 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 278.95 Tm ([x] FR-027 ? Assign tenant to property) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 256.93 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 257.43 Tm ([x] FR-028 ? Record tenant departure) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 235.40 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 235.90 Tm ([x] FR-029 ? Occupancy history view) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 213.88 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 214.38 Tm ([x] FR-030 ? Create contract) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 192.35 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 192.85 Tm ([x] FR-031 ? Upload contract document) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 170.83 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 171.33 Tm ([x] FR-032 ? View contracts for property) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 149.30 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 149.80 Tm ([x] FR-034 ? Profitability report) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 127.78 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 128.28 Tm ([x] FR-035 ? Time-weighted tariff in profitability) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 106.25 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 106.75 Tm ([x] FR-036 ? Historical fixed costs in profitability) Tj ET
+endstream
+endobj
+25 0 obj
+<< /Length 5589 >>
+stream
+0.080 0.140 0.240 rg 0.00 804.00 595.00 38.00 re f
+BT /F2 10.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.00 806.00 Tm (Client Prospectus) Tj ET
+BT /F2 20.00 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 766.00 Tm (Business Requirements Prospectus) Tj ET
+BT /F1 9.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 425.00 774.50 Tm (Prepared on 2026-03-12) Tj ET
+0.840 0.870 0.910 RG 0.80 w 54.00 28.00 m 541.00 28.00 l S
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 54.00 14.50 Tm (Prepared for client review) Tj ET
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 500.00 14.50 Tm (Page 20) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 752.00 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 752.50 Tm ([x] FR-037 ? Pro-rated contract income in profitability) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 730.48 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 730.98 Tm ([x] FR-038 ? Add equipment) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 708.95 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 709.45 Tm ([x] FR-039 ? Update equipment) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 687.42 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 687.92 Tm ([x] FR-040 ? Soft-delete equipment) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 665.90 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 666.40 Tm ([x] FR-041 ? USER access control \(ownership filter\)) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 644.38 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 644.88 Tm ([x] FR-042 ? ADMIN access to all properties) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 54.00 623.35 Tm (Deferred from MVP:) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 599.32 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 599.82 Tm (FR-007 \(ADMIN user list\) ? low priority; ADMIN can use DB access initially) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 577.80 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 578.30 Tm (FR-012 \(ADMIN property list endpoint\) ? deferred; ADMIN scope may come after) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 562.77 Tm (user-facing features stable) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 540.75 Tm (?) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 541.25 Tm (FR-033 \(Contract amendment\) ? deferred; contracts can be recreated if needed) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 525.72 Tm (in V1) Tj ET
+0.840 0.870 0.910 RG 1.00 w 54.00 515.70 m 541.00 515.70 l S
+BT /F2 16.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 463.70 Tm (Post-MVP Scope) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 54.00 441.00 Tm (Items below are explicitly out of V1 scope, ranked by estimated business value.) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 416.97 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 417.47 Tm (Contract amendment / update \(FR-033\) ? high value, straightforward to add in) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 401.95 Tm (V2) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 379.92 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 380.42 Tm (ADMIN management UI \(FR-007, FR-012\) ? needed for operational support) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 358.40 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 358.90 Tm (Report export to PDF/CSV ? commonly requested by landlords for accounting) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 336.88 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 337.38 Tm (Email notifications ? contract expiry reminders, reading due dates) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 315.35 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 315.85 Tm (Equipment depreciation in profitability ? connects Equipment module to) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 300.33 Tm (financial calculations) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 278.30 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 278.80 Tm (Multi-currency support within a property ? required for international) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 263.28 Tm (landlords) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 241.25 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 241.75 Tm (Shared property ownership / delegation ? enabling property managers distinct) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 226.23 Tm (from owners) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 204.20 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 204.70 Tm (Bulk meter reading import \(CSV/IoT\) ? reduces manual data entry at scale) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 182.68 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 183.18 Tm (Mobile application ? field-use for meter reading photo capture) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 161.15 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 161.65 Tm (Automated meter reading via API / smart meters ? IoT integration) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 139.63 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 140.13 Tm (GDPR data export and deletion workflow ? compliance requirement before EU) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 124.60 Tm (public launch) Tj ET
+endstream
+endobj
+26 0 obj
+<< /Length 1583 >>
+stream
+0.080 0.140 0.240 rg 0.00 804.00 595.00 38.00 re f
+BT /F2 10.00 Tf 1.000 1.000 1.000 rg 1 0 0 1 54.00 806.00 Tm (Client Prospectus) Tj ET
+BT /F2 20.00 Tf 0.080 0.140 0.240 rg 1 0 0 1 54.00 766.00 Tm (Business Requirements Prospectus) Tj ET
+BT /F1 9.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 425.00 774.50 Tm (Prepared on 2026-03-12) Tj ET
+0.840 0.870 0.910 RG 0.80 w 54.00 28.00 m 541.00 28.00 l S
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 54.00 14.50 Tm (Prepared for client review) Tj ET
+BT /F1 8.50 Tf 0.320 0.380 0.470 rg 1 0 0 1 500.00 14.50 Tm (Page 21) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 752.00 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 752.50 Tm (Retroactive reading insertion ? data correction capability \(depends on) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 736.98 Tm (resolution of A-04\)) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 714.95 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 715.45 Tm (Storage quota management and billing ? required before public SaaS launch) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 693.42 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 693.92 Tm (Timezone-aware reporting ? important for users across multiple timezones) Tj ET
+BT /F2 12.00 Tf 0.000 0.460 0.620 rg 1 0 0 1 54.00 671.90 Tm (-) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 672.40 Tm (Concurrency control / optimistic locking ? needed at scale before high-traffic) Tj ET
+BT /F1 11.50 Tf 0.140 0.160 0.200 rg 1 0 0 1 72.00 656.88 Tm (usage) Tj ET
+endstream
+endobj
+27 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 5 0 R >>
+endobj
+28 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
+endobj
+29 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 7 0 R >>
+endobj
+30 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
+endobj
+31 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 9 0 R >>
+endobj
+32 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
+endobj
+33 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 11 0 R >>
+endobj
+34 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
+endobj
+35 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 13 0 R >>
+endobj
+36 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
+endobj
+37 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 15 0 R >>
+endobj
+38 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
+endobj
+39 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 17 0 R >>
+endobj
+40 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 18 0 R >>
+endobj
+41 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 19 0 R >>
+endobj
+42 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 20 0 R >>
+endobj
+43 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 21 0 R >>
+endobj
+44 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 22 0 R >>
+endobj
+45 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 23 0 R >>
+endobj
+46 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 24 0 R >>
+endobj
+47 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 25 0 R >>
+endobj
+48 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 26 0 R >>
+endobj
+xref
+0 49
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000270 00000 n 
+0000000345 00000 n 
+0000000423 00000 n 
+0000002247 00000 n 
+0000007417 00000 n 
+0000013692 00000 n 
+0000018258 00000 n 
+0000023241 00000 n 
+0000028896 00000 n 
+0000034057 00000 n 
+0000039352 00000 n 
+0000045878 00000 n 
+0000052191 00000 n 
+0000058152 00000 n 
+0000063812 00000 n 
+0000070459 00000 n 
+0000076891 00000 n 
+0000083065 00000 n 
+0000089446 00000 n 
+0000095287 00000 n 
+0000101520 00000 n 
+0000107607 00000 n 
+0000113655 00000 n 
+0000119297 00000 n 
+0000120933 00000 n 
+0000121080 00000 n 
+0000121227 00000 n 
+0000121374 00000 n 
+0000121521 00000 n 
+0000121668 00000 n 
+0000121816 00000 n 
+0000121964 00000 n 
+0000122112 00000 n 
+0000122260 00000 n 
+0000122408 00000 n 
+0000122556 00000 n 
+0000122704 00000 n 
+0000122852 00000 n 
+0000123000 00000 n 
+0000123148 00000 n 
+0000123296 00000 n 
+0000123444 00000 n 
+0000123592 00000 n 
+0000123740 00000 n 
+0000123888 00000 n 
+0000124036 00000 n 
+trailer
+<< /Size 49 /Root 1 0 R >>
+startxref
+124184
+%%EOF

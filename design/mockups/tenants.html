@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LokalManager — Najemcy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary-50:  #EFF6FF;
+      --color-primary-100: #DBEAFE;
+      --color-primary-500: #3B82F6;
+      --color-primary-600: #2563EB;
+      --color-primary-700: #1D4ED8;
+      --color-success-500: #22C55E;
+      --color-success-600: #16A34A;
+      --color-warning-500: #F59E0B;
+      --color-warning-600: #D97706;
+      --color-error-500:   #EF4444;
+      --color-error-600:   #DC2626;
+      --color-info-500:    #06B6D4;
+
+      --color-bg-canvas:          #F8FAFC;
+      --color-bg-surface:         #FFFFFF;
+      --color-bg-sidebar:         #0F172A;
+      --color-bg-sidebar-hover:   #1E293B;
+      --color-bg-sidebar-active:  #2563EB;
+      --color-text-primary:       #0F172A;
+      --color-text-secondary:     #475569;
+      --color-text-muted:         #94A3B8;
+      --color-text-sidebar:       #94A3B8;
+      --color-text-sidebar-active:#FFFFFF;
+      --color-border-default:     #E2E8F0;
+      --color-border-input:       #CBD5E1;
+      --color-interactive-primary:#2563EB;
+      --color-status-profit:      #16A34A;
+      --color-status-profit-bg:   #F0FDF4;
+      --color-status-loss:        #DC2626;
+      --color-status-warning:     #D97706;
+      --color-status-warning-bg:  #FFFBEB;
+
+      --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-family-mono: 'Roboto Mono', monospace;
+      --font-size-xs:   0.75rem;
+      --font-size-sm:   0.875rem;
+      --font-size-base: 1rem;
+      --font-size-lg:   1.25rem;
+      --font-size-xl:   1.5rem;
+      --font-size-2xl:  1.875rem;
+
+      --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+      --space-5: 20px; --space-6: 24px; --space-8: 32px;
+
+      --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px;
+      --radius-xl: 12px; --radius-full: 9999px;
+
+      --shadow-sm: 0px 1px 3px 0px rgba(15,23,42,0.10), 0px 1px 2px -1px rgba(15,23,42,0.10);
+      --shadow-md: 0px 4px 6px -1px rgba(15,23,42,0.10), 0px 2px 4px -2px rgba(15,23,42,0.10);
+      --shadow-lg: 0px 10px 15px -3px rgba(15,23,42,0.10), 0px 4px 6px -4px rgba(15,23,42,0.10);
+
+      --sidebar-width: 240px;
+      --header-height: 64px;
+      --transition-normal: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --color-bg-canvas:          #0F172A;
+      --color-bg-surface:         #1E293B;
+      --color-bg-sidebar:         #0A0F1A;
+      --color-bg-sidebar-hover:   #1E293B;
+      --color-text-primary:       #F1F5F9;
+      --color-text-secondary:     #94A3B8;
+      --color-text-muted:         #64748B;
+      --color-border-default:     #334155;
+      --color-border-input:       #475569;
+      --color-status-profit:      #22C55E;
+      --color-status-profit-bg:   #052E16;
+      --color-status-warning-bg:  #2D1F00;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font-family-base);
+      font-size: 16px;
+      background: var(--color-bg-canvas);
+      color: var(--color-text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell { display: flex; height: 100vh; overflow: hidden; }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: var(--sidebar-width); min-width: var(--sidebar-width);
+      height: 100vh; background: var(--color-bg-sidebar);
+      display: flex; flex-direction: column;
+      position: relative; z-index: 200;
+      transition: width var(--transition-normal), min-width var(--transition-normal);
+      overflow: hidden;
+    }
+    .sidebar.collapsed { width: 64px; min-width: 64px; }
+    .sidebar-logo {
+      display: flex; align-items: center; gap: var(--space-3);
+      padding: var(--space-5) var(--space-4); height: var(--header-height);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      text-decoration: none; white-space: nowrap; overflow: hidden;
+    }
+    .sidebar-logo-icon {
+      width: 32px; height: 32px; min-width: 32px;
+      background: var(--color-interactive-primary);
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .sidebar-logo-icon .material-icons { color: #fff; font-size: 18px; }
+    .sidebar-logo-text { font-size: var(--font-size-base); font-weight: 700; color: #FFF; letter-spacing: -0.01em; line-height: 1; }
+    .sidebar-logo-text span { display: block; font-size: var(--font-size-xs); font-weight: 400; color: var(--color-text-sidebar); letter-spacing: 0.05em; margin-top: 2px; }
+    .sidebar-nav { flex: 1; padding: var(--space-3) var(--space-2); overflow-y: auto; overflow-x: hidden; }
+    .sidebar-nav::-webkit-scrollbar { width: 4px; }
+    .sidebar-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+    .nav-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(148,163,184,0.5); padding: var(--space-4) var(--space-3) var(--space-2); white-space: nowrap; overflow: hidden; }
+    .sidebar.collapsed .nav-label { opacity: 0; }
+    .nav-item {
+      display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--space-3);
+      height: 44px; border-radius: var(--radius-md); text-decoration: none;
+      color: var(--color-text-sidebar); font-size: var(--font-size-sm); font-weight: 500;
+      margin-bottom: var(--space-1); cursor: pointer;
+      transition: background var(--transition-normal), color var(--transition-normal);
+      white-space: nowrap; overflow: hidden;
+    }
+    .nav-item:hover { background: var(--color-bg-sidebar-hover); color: var(--color-text-sidebar-active); }
+    .nav-item.active { background: var(--color-bg-sidebar-active); color: var(--color-text-sidebar-active); }
+    .nav-item .material-icons { font-size: 20px; min-width: 20px; opacity: 0.85; }
+    .nav-item.active .material-icons, .nav-item:hover .material-icons { opacity: 1; }
+    .sidebar.collapsed .nav-item { justify-content: center; padding: 0; }
+    .sidebar.collapsed .nav-item-label { display: none; }
+    .sidebar-toggle {
+      display: flex; align-items: center; justify-content: center; gap: var(--space-3);
+      padding: var(--space-4); border-top: 1px solid rgba(255,255,255,0.08);
+      cursor: pointer; color: var(--color-text-sidebar); font-size: var(--font-size-sm);
+      font-weight: 500; transition: color var(--transition-normal); white-space: nowrap; overflow: hidden;
+    }
+    .sidebar-toggle:hover { color: var(--color-text-sidebar-active); }
+    .sidebar-toggle .material-icons { font-size: 20px; min-width: 20px; transition: transform var(--transition-normal); }
+    .sidebar.collapsed .sidebar-toggle .material-icons { transform: rotate(180deg); }
+    .sidebar.collapsed .sidebar-toggle-label { display: none; }
+    .sidebar-user { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4); border-top: 1px solid rgba(255,255,255,0.08); white-space: nowrap; overflow: hidden; }
+    .user-avatar { width: 32px; height: 32px; min-width: 32px; border-radius: var(--radius-full); background: var(--color-interactive-primary); display: flex; align-items: center; justify-content: center; font-size: var(--font-size-xs); font-weight: 700; color: #fff; }
+    .user-info { overflow: hidden; }
+    .user-name { font-size: var(--font-size-sm); font-weight: 600; color: #FFF; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-role { font-size: var(--font-size-xs); color: var(--color-text-sidebar); }
+    .sidebar.collapsed .user-info { display: none; }
+
+    /* MAIN */
+    .main-area { flex: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
+
+    /* HEADER */
+    .header {
+      height: var(--header-height); min-height: var(--header-height);
+      background: var(--color-bg-surface); border-bottom: 1px solid var(--color-border-default);
+      display: flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-6);
+      box-shadow: var(--shadow-sm); z-index: 100; flex-shrink: 0;
+    }
+    .header-hamburger { display: none; width: 40px; height: 40px; border-radius: var(--radius-md); border: none; background: transparent; cursor: pointer; align-items: center; justify-content: center; color: var(--color-text-secondary); }
+    .header-title { font-size: var(--font-size-lg); font-weight: 700; color: var(--color-text-primary); letter-spacing: -0.01em; }
+    .header-spacer { flex: 1; }
+    .header-actions { display: flex; align-items: center; gap: var(--space-2); }
+    .header-btn { width: 40px; height: 40px; border-radius: var(--radius-md); border: none; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--color-text-secondary); position: relative; transition: background var(--transition-normal), color var(--transition-normal); }
+    .header-btn:hover { background: var(--color-bg-canvas); color: var(--color-text-primary); }
+    .header-btn .material-icons { font-size: 20px; }
+    .notif-badge { position: absolute; top: 6px; right: 6px; width: 16px; height: 16px; border-radius: var(--radius-full); background: var(--color-error-500); color: #fff; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid var(--color-bg-surface); }
+    .lang-switcher { display: flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-3); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); background: transparent; cursor: pointer; font-size: var(--font-size-sm); font-weight: 500; color: var(--color-text-secondary); transition: border-color var(--transition-normal); }
+    .lang-switcher:hover { border-color: var(--color-border-input); color: var(--color-text-primary); }
+    .user-menu-btn { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-3); border: 1px solid var(--color-border-default); border-radius: var(--radius-full); background: transparent; cursor: pointer; transition: border-color var(--transition-normal), background var(--transition-normal); }
+    .user-menu-btn:hover { border-color: var(--color-border-input); background: var(--color-bg-canvas); }
+    .user-menu-avatar { width: 28px; height: 28px; border-radius: var(--radius-full); background: var(--color-interactive-primary); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; }
+    .user-menu-name { font-size: var(--font-size-sm); font-weight: 500; color: var(--color-text-primary); }
+    .user-menu-btn .material-icons { font-size: 16px; color: var(--color-text-muted); }
+    .theme-toggle { width: 40px; height: 40px; border-radius: var(--radius-md); border: 1px solid var(--color-border-default); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--color-text-secondary); transition: background var(--transition-normal), color var(--transition-normal), border-color var(--transition-normal); }
+    .theme-toggle:hover { background: var(--color-bg-canvas); color: var(--color-text-primary); border-color: var(--color-border-input); }
+    .theme-toggle .material-icons { font-size: 18px; }
+
+    /* CONTENT */
+    .content { flex: 1; overflow-y: auto; overflow-x: hidden; padding: var(--space-6); background: var(--color-bg-canvas); }
+    .content::-webkit-scrollbar { width: 6px; }
+    .content::-webkit-scrollbar-thumb { background: var(--color-border-default); border-radius: 3px; }
+
+    /* PAGE HEADER */
+    .page-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: var(--space-6); gap: var(--space-4); }
+    .page-title { font-size: var(--font-size-2xl); font-weight: 700; color: var(--color-text-primary); letter-spacing: -0.025em; line-height: 1.2; }
+    .page-subtitle { font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-top: var(--space-1); }
+
+    /* BUTTONS */
+    .btn { display: inline-flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-4); height: 40px; border-radius: var(--radius-md); border: none; font-size: var(--font-size-sm); font-weight: 600; cursor: pointer; transition: background var(--transition-normal), box-shadow var(--transition-normal), transform var(--transition-normal); font-family: var(--font-family-base); white-space: nowrap; }
+    .btn-primary { background: var(--color-interactive-primary); color: #fff; }
+    .btn-primary:hover { background: var(--color-primary-700); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: var(--color-text-secondary); border: 1px solid var(--color-border-default); }
+    .btn-outline:hover { border-color: var(--color-border-input); color: var(--color-text-primary); background: var(--color-bg-canvas); }
+    .btn-danger { background: var(--color-error-600); color: #fff; }
+    .btn-danger:hover { background: #B91C1C; }
+    .btn-icon { width: 32px; height: 32px; padding: 0; border-radius: var(--radius-md); border: 1px solid var(--color-border-default); background: var(--color-bg-surface); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: var(--color-text-secondary); transition: background var(--transition-normal); font-size: 14px; }
+    .btn-icon:hover { background: var(--color-bg-canvas); color: var(--color-text-primary); }
+
+    /* TOOLBAR */
+    .toolbar { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-5); flex-wrap: wrap; }
+    .search-wrap { position: relative; flex: 1; min-width: 200px; }
+    .search-wrap .material-icons { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 18px; color: var(--color-text-muted); pointer-events: none; }
+    .search-input { width: 100%; height: 40px; padding: 0 var(--space-4) 0 40px; border: 1px solid var(--color-border-default); border-radius: var(--radius-md); background: var(--color-bg-surface); color: var(--color-text-primary); font-size: var(--font-size-sm); font-family: var(--font-family-base); outline: none; transition: border-color var(--transition-normal), box-shadow var(--transition-normal); }
+    .search-input::placeholder { color: var(--color-text-muted); }
+    .search-input:focus { border-color: var(--color-primary-500); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+    .filter-select { height: 40px; padding: 0 var(--space-3); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); background: var(--color-bg-surface); color: var(--color-text-secondary); font-size: var(--font-size-sm); font-family: var(--font-family-base); outline: none; cursor: pointer; }
+
+    /* DATA TABLE */
+    .table-card { background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); overflow: hidden; opacity: 0; animation: fadeSlideUp 400ms cubic-bezier(0,0,0.2,1) 100ms forwards; }
+
+    .data-table { width: 100%; border-collapse: collapse; }
+    .data-table thead tr { background: var(--color-bg-canvas); }
+    .data-table th { padding: var(--space-3) var(--space-4); text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-secondary); border-bottom: 1px solid var(--color-border-default); white-space: nowrap; }
+    .data-table td { padding: var(--space-4); font-size: var(--font-size-sm); color: var(--color-text-primary); border-bottom: 1px solid var(--color-border-default); vertical-align: middle; }
+    .data-table tbody tr { transition: background var(--transition-normal); cursor: pointer; }
+    .data-table tbody tr:hover { background: var(--color-bg-canvas); }
+    .data-table tbody tr:last-child td { border-bottom: none; }
+
+    .tenant-name { font-weight: 600; color: var(--color-text-primary); margin-bottom: 2px; }
+    .tenant-contact { font-size: var(--font-size-xs); color: var(--color-text-secondary); display: flex; flex-direction: column; gap: 2px; }
+    .tenant-contact a { color: var(--color-text-secondary); text-decoration: none; }
+    .tenant-contact a:hover { color: var(--color-interactive-primary); }
+
+    .status-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: var(--radius-full); font-size: 11px; font-weight: 600; letter-spacing: 0.02em; }
+    .status-badge.green { background: #DCFCE7; color: #15803D; }
+    .status-badge.red { background: #FEE2E2; color: #B91C1C; }
+    .status-badge.neutral { background: #F1F5F9; color: #475569; }
+    .status-badge.amber { background: #FEF3C7; color: #B45309; }
+
+    .table-actions { display: flex; align-items: center; gap: var(--space-2); }
+
+    /* PAGINATION */
+    .pagination { display: flex; align-items: center; justify-content: space-between; padding: var(--space-4) var(--space-6); border-top: 1px solid var(--color-border-default); background: var(--color-bg-canvas); }
+    .pagination-info { font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+    .pagination-controls { display: flex; align-items: center; gap: var(--space-1); }
+    .page-btn { min-width: 32px; height: 32px; padding: 0 var(--space-2); border-radius: var(--radius-md); border: 1px solid var(--color-border-default); background: var(--color-bg-surface); cursor: pointer; font-size: var(--font-size-sm); font-weight: 500; color: var(--color-text-secondary); display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-family-base); transition: background var(--transition-normal), border-color var(--transition-normal); }
+    .page-btn:hover:not(:disabled) { background: var(--color-bg-canvas); border-color: var(--color-border-input); color: var(--color-text-primary); }
+    .page-btn.active { background: var(--color-interactive-primary); color: #fff; border-color: var(--color-interactive-primary); }
+    .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* DRAWER */
+    .drawer-overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.5); z-index: 300; }
+    .drawer-overlay.visible { display: block; }
+    .drawer { position: fixed; top: 0; right: -420px; width: 400px; max-width: 100vw; height: 100vh; background: var(--color-bg-surface); box-shadow: var(--shadow-lg); z-index: 400; display: flex; flex-direction: column; transition: right 300ms cubic-bezier(0,0,0.2,1); }
+    .drawer.open { right: 0; }
+    .drawer-header { padding: var(--space-5) var(--space-6); border-bottom: 1px solid var(--color-border-default); display: flex; align-items: flex-start; gap: var(--space-4); flex-shrink: 0; }
+    .drawer-avatar { width: 56px; height: 56px; min-width: 56px; border-radius: var(--radius-full); background: var(--color-interactive-primary); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; color: #fff; }
+    .drawer-header-info { flex: 1; }
+    .drawer-name { font-size: var(--font-size-base); font-weight: 700; color: var(--color-text-primary); margin-bottom: 2px; }
+    .drawer-email { font-size: var(--font-size-sm); color: var(--color-text-secondary); }
+    .drawer-close { width: 32px; height: 32px; border-radius: var(--radius-md); border: 1px solid var(--color-border-default); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--color-text-secondary); flex-shrink: 0; }
+    .drawer-close:hover { background: var(--color-bg-canvas); }
+    .drawer-close .material-icons { font-size: 18px; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: var(--space-6); }
+    .drawer-body::-webkit-scrollbar { width: 4px; }
+    .drawer-body::-webkit-scrollbar-thumb { background: var(--color-border-default); border-radius: 2px; }
+    .drawer-section-label { font-size: var(--font-size-xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted); margin-bottom: var(--space-4); display: flex; align-items: center; gap: var(--space-3); }
+    .drawer-section-label::before, .drawer-section-label::after { content: ''; flex: 1; height: 1px; background: var(--color-border-default); }
+    .contact-row { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; font-size: var(--font-size-sm); border-bottom: 1px solid var(--color-border-default); }
+    .contact-row:last-child { border-bottom: none; }
+    .contact-label { color: var(--color-text-secondary); min-width: 80px; }
+    .contact-value { color: var(--color-text-primary); font-weight: 500; }
+    .contact-block { margin-bottom: var(--space-6); }
+
+    /* Timeline */
+    .timeline { position: relative; margin-bottom: var(--space-6); }
+    .timeline-item { display: flex; gap: var(--space-4); position: relative; padding-bottom: var(--space-5); }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-dot { width: 12px; height: 12px; min-width: 12px; border-radius: var(--radius-full); border: 2px solid var(--color-interactive-primary); background: var(--color-bg-surface); margin-top: 4px; position: relative; z-index: 1; }
+    .timeline-dot.current { background: var(--color-interactive-primary); }
+    .timeline-line { position: absolute; left: 5px; top: 16px; bottom: 0; width: 2px; background: var(--color-border-default); }
+    .timeline-item:last-child .timeline-line { display: none; }
+    .timeline-content { flex: 1; }
+    .timeline-title { font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text-primary); }
+    .timeline-sub { font-size: var(--font-size-xs); color: var(--color-text-secondary); margin-top: 2px; }
+    .timeline-badge { display: inline-block; font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: var(--radius-full); background: var(--color-primary-50); color: var(--color-primary-700); margin-bottom: 4px; }
+
+    /* Docs */
+    .doc-item { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border-default); }
+    .doc-item:last-child { border-bottom: none; }
+    .doc-icon { font-size: 20px; flex-shrink: 0; }
+    .doc-name { flex: 1; font-size: var(--font-size-sm); font-weight: 500; color: var(--color-text-primary); }
+    .doc-actions { display: flex; gap: var(--space-2); }
+    .doc-link { font-size: var(--font-size-xs); font-weight: 600; color: var(--color-interactive-primary); cursor: pointer; text-decoration: none; }
+    .doc-link:hover { text-decoration: underline; }
+    .docs-block { margin-bottom: var(--space-6); }
+    .drawer-actions { display: flex; gap: var(--space-3); }
+
+    /* ANIMATIONS */
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .mobile-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.5); z-index: 300; }
+    .mobile-backdrop.visible { display: block; }
+
+    @media (max-width: 1100px) {
+      .data-table th:nth-child(3), .data-table td:nth-child(3) { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar { position: fixed; left: -240px; top: 0; z-index: 400; transition: left var(--transition-normal); }
+      .sidebar.mobile-open { left: 0; }
+      .header-hamburger { display: flex; }
+      .content { padding: var(--space-4); }
+      .user-menu-name { display: none; }
+      .drawer { width: 100vw; }
+      .page-header { flex-direction: column; align-items: flex-start; }
+      .data-table th:nth-child(4), .data-table td:nth-child(4) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="mobile-backdrop" id="backdrop" onclick="closeMobileSidebar()"></div>
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+
+<!-- Tenant Detail Drawer -->
+<div class="drawer" id="tenantDrawer">
+  <div class="drawer-header">
+    <div class="drawer-avatar">JK</div>
+    <div class="drawer-header-info">
+      <div class="drawer-name">Jan Kowalski</div>
+      <div class="drawer-email">jan.kowalski@email.pl</div>
+    </div>
+    <button class="drawer-close" onclick="closeDrawer()">
+      <span class="material-icons">close</span>
+    </button>
+  </div>
+
+  <div class="drawer-body">
+    <div class="drawer-section-label">Dane kontaktowe</div>
+    <div class="contact-block">
+      <div class="contact-row">
+        <span class="contact-label">Email</span>
+        <span class="contact-value">jan.kowalski@email.pl</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">Telefon</span>
+        <span class="contact-value">+48 601 234 567</span>
+      </div>
+    </div>
+
+    <div class="drawer-section-label">Historia najmu</div>
+    <div class="timeline" style="margin-bottom:var(--space-6)">
+      <div class="timeline-item">
+        <div style="position:relative;display:flex;flex-direction:column;align-items:center">
+          <div class="timeline-dot current"></div>
+          <div class="timeline-line"></div>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-badge">obecna</div>
+          <div class="timeline-title">Marszałkowska 12/4</div>
+          <div class="timeline-sub">01.04.2024 → 31.03.2025 · 2 500 zł/mies.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div style="position:relative;display:flex;flex-direction:column;align-items:center">
+          <div class="timeline-dot"></div>
+          <div class="timeline-line"></div>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-badge" style="background:#F1F5F9;color:#475569">poprzednia</div>
+          <div class="timeline-title">Piotrkowska 88/3</div>
+          <div class="timeline-sub">01.01.2023 → 31.03.2024 · 1 800 zł/mies.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-section-label">Dokumenty</div>
+    <div class="docs-block">
+      <div class="doc-item">
+        <span class="doc-icon">📄</span>
+        <span class="doc-name">Umowa_Kowalski_2024.pdf</span>
+        <div class="doc-actions">
+          <a class="doc-link" href="#">Pobierz</a>
+          <a class="doc-link" href="#">Podgląd</a>
+        </div>
+      </div>
+      <div class="doc-item">
+        <span class="doc-icon">📄</span>
+        <span class="doc-name">Umowa_Kowalski_2023.pdf</span>
+        <div class="doc-actions">
+          <a class="doc-link" href="#">Pobierz</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-actions">
+      <button class="btn btn-outline" style="gap:6px;font-size:var(--font-size-xs)">
+        <span class="material-icons" style="font-size:15px">edit</span> Edytuj najemcę
+      </button>
+      <button class="btn btn-danger" style="gap:6px;font-size:var(--font-size-xs)">
+        <span class="material-icons" style="font-size:15px">delete</span> Usuń najemcę
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Główna nawigacja">
+    <a href="dashboard.html" class="sidebar-logo">
+      <div class="sidebar-logo-icon"><span class="material-icons">apartment</span></div>
+      <div class="sidebar-logo-text">LokalManager<span>Wersja 1.0</span></div>
+    </a>
+    <nav class="sidebar-nav">
+      <div class="nav-label">Główne</div>
+      <a href="dashboard.html" class="nav-item"><span class="material-icons">dashboard</span><span class="nav-item-label">Pulpit</span></a>
+      <a href="properties.html" class="nav-item"><span class="material-icons">apartment</span><span class="nav-item-label">Nieruchomości</span></a>
+      <a href="tenants.html" class="nav-item active" aria-current="page"><span class="material-icons">group</span><span class="nav-item-label">Najemcy</span></a>
+      <div class="nav-label">Dane</div>
+      <a href="meters.html" class="nav-item"><span class="material-icons">electric_meter</span><span class="nav-item-label">Liczniki</span></a>
+      <a href="reports.html" class="nav-item"><span class="material-icons">bar_chart</span><span class="nav-item-label">Raporty</span></a>
+      <div class="nav-label">System</div>
+      <a href="settings.html" class="nav-item"><span class="material-icons">settings</span><span class="nav-item-label">Ustawienia</span></a>
+    </nav>
+    <div class="sidebar-user">
+      <div class="user-avatar">WK</div>
+      <div class="user-info">
+        <div class="user-name">Wojtek Kowalski</div>
+        <div class="user-role">Właściciel</div>
+      </div>
+    </div>
+    <div class="sidebar-toggle" onclick="toggleSidebar()" role="button" tabindex="0" aria-label="Zwiń menu">
+      <span class="material-icons">chevron_left</span>
+      <span class="sidebar-toggle-label">Zwiń menu</span>
+    </div>
+  </aside>
+
+  <div class="main-area">
+
+    <header class="header" role="banner">
+      <button class="header-hamburger" id="hamburger" onclick="openMobileSidebar()" aria-label="Otwórz menu">
+        <span class="material-icons">menu</span>
+      </button>
+      <div class="header-title">Najemcy</div>
+      <div class="header-spacer"></div>
+      <div class="header-actions">
+        <button class="theme-toggle" onclick="toggleDarkMode()" aria-label="Przełącz tryb ciemny">
+          <span class="material-icons" id="themeIcon">dark_mode</span>
+        </button>
+        <button class="lang-switcher" aria-label="Zmień język">
+          <span>🇵🇱</span><span>PL</span>
+          <span class="material-icons" style="font-size:14px;color:var(--color-text-muted)">expand_more</span>
+        </button>
+        <button class="header-btn" aria-label="Powiadomienia">
+          <span class="material-icons">notifications</span>
+          <span class="notif-badge">2</span>
+        </button>
+        <button class="user-menu-btn" aria-label="Menu użytkownika">
+          <div class="user-menu-avatar">WK</div>
+          <span class="user-menu-name">Wojtek K.</span>
+          <span class="material-icons">expand_more</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content" id="main-content">
+
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Najemcy</h1>
+          <p class="page-subtitle">Lista wszystkich najemców</p>
+        </div>
+        <button class="btn btn-primary" style="gap:6px">
+          <span class="material-icons" style="font-size:18px">person_add</span>
+          Dodaj najemcę
+        </button>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span class="material-icons">search</span>
+          <input type="text" class="search-input" placeholder="Szukaj najemcy..." aria-label="Szukaj najemcy">
+        </div>
+        <select class="filter-select" aria-label="Status">
+          <option>Status: Wszyscy</option>
+          <option>Aktywny</option>
+          <option>Wygasła</option>
+          <option>Zakończony</option>
+        </select>
+        <select class="filter-select" aria-label="Nieruchomość">
+          <option>Nieruchomość: Wszystkie</option>
+          <option>Marszałkowska 12/4</option>
+          <option>Floriańska 8</option>
+          <option>Świdnicka 34/2</option>
+        </select>
+      </div>
+
+      <!-- Table -->
+      <div class="table-card">
+        <table class="data-table" aria-label="Lista najemców">
+          <thead>
+            <tr>
+              <th>Najemca</th>
+              <th>Kontakt</th>
+              <th>Nieruchomość</th>
+              <th>Okres najmu</th>
+              <th>Status</th>
+              <th style="text-align:right">Akcje</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr onclick="openDrawer()">
+              <td><div class="tenant-name">Jan Kowalski</div></td>
+              <td><div class="tenant-contact"><a href="mailto:jan.kowalski@email.pl">jan.kowalski@email.pl</a><span>+48 601 234 567</span></div></td>
+              <td>Marszałkowska 12/4</td>
+              <td style="white-space:nowrap;font-size:var(--font-size-xs)">01.04.2024 – 31.03.2025</td>
+              <td><span class="status-badge green">AKTYWNY</span></td>
+              <td style="text-align:right">
+                <div class="table-actions" style="justify-content:flex-end">
+                  <button class="btn-icon" title="Szczegóły">👁</button>
+                  <button class="btn-icon" title="Wyślij email">✉️</button>
+                  <button class="btn-icon" title="Więcej opcji">⋮</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><div class="tenant-name">Anna Wiśniewska</div></td>
+              <td><div class="tenant-contact"><a href="mailto:anna.w@gmail.com">anna.w@gmail.com</a><span>+48 512 888 123</span></div></td>
+              <td>Floriańska 8</td>
+              <td style="white-space:nowrap;font-size:var(--font-size-xs)">01.01.2024 – 31.12.2024</td>
+              <td><span class="status-badge red">WYGASŁA</span></td>
+              <td style="text-align:right">
+                <div class="table-actions" style="justify-content:flex-end">
+                  <button class="btn-icon">👁</button>
+                  <button class="btn-icon">✉️</button>
+                  <button class="btn-icon">⋮</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><div class="tenant-name">Piotr Nowak</div></td>
+              <td><div class="tenant-contact"><a href="mailto:pnowak@firma.pl">pnowak@firma.pl</a><span>+48 698 456 789</span></div></td>
+              <td>Świdnicka 34/2</td>
+              <td style="white-space:nowrap;font-size:var(--font-size-xs)">15.11.2024 – 14.11.2025</td>
+              <td><span class="status-badge green">AKTYWNY</span></td>
+              <td style="text-align:right">
+                <div class="table-actions" style="justify-content:flex-end">
+                  <button class="btn-icon">👁</button>
+                  <button class="btn-icon">✉️</button>
+                  <button class="btn-icon">⋮</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><div class="tenant-name">Maria Zielińska</div></td>
+              <td><div class="tenant-contact"><a href="mailto:m.zielinska@wp.pl">m.zielinska@wp.pl</a><span>+48 733 111 222</span></div></td>
+              <td>Długa 15</td>
+              <td style="white-space:nowrap;font-size:var(--font-size-xs)">01.06.2023 – 31.05.2024</td>
+              <td><span class="status-badge neutral">ZAKOŃCZONY</span></td>
+              <td style="text-align:right">
+                <div class="table-actions" style="justify-content:flex-end">
+                  <button class="btn-icon">👁</button>
+                  <button class="btn-icon">✉️</button>
+                  <button class="btn-icon">⋮</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><div class="tenant-name">Tomasz Kaczmarek</div></td>
+              <td><div class="tenant-contact"><a href="mailto:t.kaczmarek@onet.pl">t.kaczmarek@onet.pl</a><span>+48 504 333 444</span></div></td>
+              <td>Piotrkowska 88/3</td>
+              <td style="white-space:nowrap;font-size:var(--font-size-xs)">01.03.2024 – 28.02.2025</td>
+              <td><span class="status-badge green">AKTYWNY</span></td>
+              <td style="text-align:right">
+                <div class="table-actions" style="justify-content:flex-end">
+                  <button class="btn-icon">👁</button>
+                  <button class="btn-icon">✉️</button>
+                  <button class="btn-icon">⋮</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><div class="tenant-name">Katarzyna Lewandowska</div></td>
+              <td><div class="tenant-contact"><a href="mailto:k.lewandowska@gmail.com">k.lewandowska@gmail.com</a><span>+48 661 777 888</span></div></td>
+              <td>Półwiejska 22</td>
+              <td style="white-space:nowrap;font-size:var(--font-size-xs)">01.07.2024 – 30.06.2025</td>
+              <td><span class="status-badge green">AKTYWNY</span></td>
+              <td style="text-align:right">
+                <div class="table-actions" style="justify-content:flex-end">
+                  <button class="btn-icon">👁</button>
+                  <button class="btn-icon">✉️</button>
+                  <button class="btn-icon">⋮</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><div class="tenant-name">Michał Wójcik</div></td>
+              <td><div class="tenant-contact"><a href="mailto:m.wojcik@email.pl">m.wojcik@email.pl</a><span>+48 722 444 555</span></div></td>
+              <td>Floriańska 8</td>
+              <td style="white-space:nowrap;font-size:var(--font-size-xs)">01.01.2023 – 31.12.2023</td>
+              <td><span class="status-badge neutral">ZAKOŃCZONY</span></td>
+              <td style="text-align:right">
+                <div class="table-actions" style="justify-content:flex-end">
+                  <button class="btn-icon">👁</button>
+                  <button class="btn-icon">✉️</button>
+                  <button class="btn-icon">⋮</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="pagination">
+          <span class="pagination-info">Wyświetlanie 1–7 z 12 najemców</span>
+          <div class="pagination-controls">
+            <button class="page-btn" disabled>← Poprzednia</button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">Następna →</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+  function toggleSidebar() {
+    const s = document.getElementById('sidebar');
+    s.classList.toggle('collapsed');
+    localStorage.setItem('pms_sidebar_collapsed', s.classList.contains('collapsed'));
+  }
+  function openMobileSidebar() {
+    document.getElementById('sidebar').classList.add('mobile-open');
+    document.getElementById('backdrop').classList.add('visible');
+  }
+  function closeMobileSidebar() {
+    document.getElementById('sidebar').classList.remove('mobile-open');
+    document.getElementById('backdrop').classList.remove('visible');
+  }
+  if (localStorage.getItem('pms_sidebar_collapsed') === 'true') {
+    document.getElementById('sidebar').classList.add('collapsed');
+  }
+
+  function toggleDarkMode() {
+    const html = document.documentElement;
+    const icon = document.getElementById('themeIcon');
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    icon.textContent = isDark ? 'dark_mode' : 'light_mode';
+    localStorage.setItem('pms_theme', isDark ? 'light' : 'dark');
+  }
+  if (localStorage.getItem('pms_theme') === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    document.getElementById('themeIcon').textContent = 'light_mode';
+  }
+
+  function openDrawer() {
+    document.getElementById('tenantDrawer').classList.add('open');
+    document.getElementById('drawerOverlay').classList.add('visible');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer() {
+    document.getElementById('tenantDrawer').classList.remove('open');
+    document.getElementById('drawerOverlay').classList.remove('visible');
+    document.body.style.overflow = '';
+  }
+</script>
+</body>
+</html>
