@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LokalManager — Ustawienia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary-50:  #EFF6FF;
+      --color-primary-100: #DBEAFE;
+      --color-primary-500: #3B82F6;
+      --color-primary-600: #2563EB;
+      --color-primary-700: #1D4ED8;
+      --color-success-500: #22C55E;
+      --color-success-600: #16A34A;
+      --color-warning-500: #F59E0B;
+      --color-warning-600: #D97706;
+      --color-error-500:   #EF4444;
+      --color-error-600:   #DC2626;
+      --color-info-500:    #06B6D4;
+
+      --color-bg-canvas:          #F8FAFC;
+      --color-bg-surface:         #FFFFFF;
+      --color-bg-sidebar:         #0F172A;
+      --color-bg-sidebar-hover:   #1E293B;
+      --color-bg-sidebar-active:  #2563EB;
+      --color-text-primary:       #0F172A;
+      --color-text-secondary:     #475569;
+      --color-text-muted:         #94A3B8;
+      --color-text-sidebar:       #94A3B8;
+      --color-text-sidebar-active:#FFFFFF;
+      --color-border-default:     #E2E8F0;
+      --color-border-input:       #CBD5E1;
+      --color-interactive-primary:#2563EB;
+      --color-status-profit:      #16A34A;
+      --color-status-profit-bg:   #F0FDF4;
+      --color-status-loss:        #DC2626;
+      --color-status-warning:     #D97706;
+      --color-status-warning-bg:  #FFFBEB;
+
+      --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-size-xs:   0.75rem;
+      --font-size-sm:   0.875rem;
+      --font-size-base: 1rem;
+      --font-size-lg:   1.25rem;
+      --font-size-xl:   1.5rem;
+      --font-size-2xl:  1.875rem;
+
+      --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+      --space-5: 20px; --space-6: 24px; --space-8: 32px;
+
+      --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px;
+      --radius-xl: 12px; --radius-full: 9999px;
+
+      --shadow-sm: 0px 1px 3px 0px rgba(15,23,42,0.10), 0px 1px 2px -1px rgba(15,23,42,0.10);
+      --shadow-md: 0px 4px 6px -1px rgba(15,23,42,0.10), 0px 2px 4px -2px rgba(15,23,42,0.10);
+
+      --sidebar-width: 240px;
+      --header-height: 64px;
+      --transition-normal: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --color-bg-canvas:          #0F172A;
+      --color-bg-surface:         #1E293B;
+      --color-bg-sidebar:         #0A0F1A;
+      --color-bg-sidebar-hover:   #1E293B;
+      --color-text-primary:       #F1F5F9;
+      --color-text-secondary:     #94A3B8;
+      --color-text-muted:         #64748B;
+      --color-border-default:     #334155;
+      --color-border-input:       #475569;
+      --color-status-profit:      #22C55E;
+      --color-status-profit-bg:   #052E16;
+      --color-status-warning-bg:  #2D1F00;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; font-family: var(--font-family-base); font-size: 16px; background: var(--color-bg-canvas); color: var(--color-text-primary); -webkit-font-smoothing: antialiased; }
+    .app-shell { display: flex; height: 100vh; overflow: hidden; }
+
+    /* SIDEBAR */
+    .sidebar { width: var(--sidebar-width); min-width: var(--sidebar-width); height: 100vh; background: var(--color-bg-sidebar); display: flex; flex-direction: column; position: relative; z-index: 200; transition: width var(--transition-normal), min-width var(--transition-normal); overflow: hidden; }
+    .sidebar.collapsed { width: 64px; min-width: 64px; }
+    .sidebar-logo { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-5) var(--space-4); height: var(--header-height); border-bottom: 1px solid rgba(255,255,255,0.08); text-decoration: none; white-space: nowrap; overflow: hidden; }
+    .sidebar-logo-icon { width: 32px; height: 32px; min-width: 32px; background: var(--color-interactive-primary); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; }
+    .sidebar-logo-icon .material-icons { color: #fff; font-size: 18px; }
+    .sidebar-logo-text { font-size: var(--font-size-base); font-weight: 700; color: #FFF; letter-spacing: -0.01em; line-height: 1; }
+    .sidebar-logo-text span { display: block; font-size: var(--font-size-xs); font-weight: 400; color: var(--color-text-sidebar); letter-spacing: 0.05em; margin-top: 2px; }
+    .sidebar-nav { flex: 1; padding: var(--space-3) var(--space-2); overflow-y: auto; overflow-x: hidden; }
+    .sidebar-nav::-webkit-scrollbar { width: 4px; }
+    .sidebar-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+    .nav-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(148,163,184,0.5); padding: var(--space-4) var(--space-3) var(--space-2); white-space: nowrap; overflow: hidden; }
+    .sidebar.collapsed .nav-label { opacity: 0; }
+    .nav-item { display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--space-3); height: 44px; border-radius: var(--radius-md); text-decoration: none; color: var(--color-text-sidebar); font-size: var(--font-size-sm); font-weight: 500; margin-bottom: var(--space-1); cursor: pointer; transition: background var(--transition-normal), color var(--transition-normal); white-space: nowrap; overflow: hidden; }
+    .nav-item:hover { background: var(--color-bg-sidebar-hover); color: var(--color-text-sidebar-active); }
+    .nav-item.active { background: var(--color-bg-sidebar-active); color: var(--color-text-sidebar-active); }
+    .nav-item .material-icons { font-size: 20px; min-width: 20px; opacity: 0.85; }
+    .nav-item.active .material-icons, .nav-item:hover .material-icons { opacity: 1; }
+    .sidebar.collapsed .nav-item { justify-content: center; padding: 0; }
+    .sidebar.collapsed .nav-item-label { display: none; }
+    .sidebar-toggle { display: flex; align-items: center; justify-content: center; gap: var(--space-3); padding: var(--space-4); border-top: 1px solid rgba(255,255,255,0.08); cursor: pointer; color: var(--color-text-sidebar); font-size: var(--font-size-sm); font-weight: 500; transition: color var(--transition-normal); white-space: nowrap; overflow: hidden; }
+    .sidebar-toggle:hover { color: var(--color-text-sidebar-active); }
+    .sidebar-toggle .material-icons { font-size: 20px; min-width: 20px; transition: transform var(--transition-normal); }
+    .sidebar.collapsed .sidebar-toggle .material-icons { transform: rotate(180deg); }
+    .sidebar.collapsed .sidebar-toggle-label { display: none; }
+    .sidebar-user { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4); border-top: 1px solid rgba(255,255,255,0.08); white-space: nowrap; overflow: hidden; }
+    .user-avatar { width: 32px; height: 32px; min-width: 32px; border-radius: var(--radius-full); background: var(--color-interactive-primary); display: flex; align-items: center; justify-content: center; font-size: var(--font-size-xs); font-weight: 700; color: #fff; }
+    .user-info { overflow: hidden; }
+    .user-name { font-size: var(--font-size-sm); font-weight: 600; color: #FFF; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-role { font-size: var(--font-size-xs); color: var(--color-text-sidebar); }
+    .sidebar.collapsed .user-info { display: none; }
+
+    .main-area { flex: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
+
+    .header { height: var(--header-height); min-height: var(--header-height); background: var(--color-bg-surface); border-bottom: 1px solid var(--color-border-default); display: flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-6); box-shadow: var(--shadow-sm); z-index: 100; flex-shrink: 0; }
+    .header-hamburger { display: none; width: 40px; height: 40px; border-radius: var(--radius-md); border: none; background: transparent; cursor: pointer; align-items: center; justify-content: center; color: var(--color-text-secondary); }
+    .header-title { font-size: var(--font-size-lg); font-weight: 700; color: var(--color-text-primary); letter-spacing: -0.01em; }
+    .header-spacer { flex: 1; }
+    .header-actions { display: flex; align-items: center; gap: var(--space-2); }
+    .header-btn { width: 40px; height: 40px; border-radius: var(--radius-md); border: none; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--color-text-secondary); position: relative; transition: background var(--transition-normal); }
+    .header-btn:hover { background: var(--color-bg-canvas); color: var(--color-text-primary); }
+    .header-btn .material-icons { font-size: 20px; }
+    .notif-badge { position: absolute; top: 6px; right: 6px; width: 16px; height: 16px; border-radius: var(--radius-full); background: var(--color-error-500); color: #fff; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid var(--color-bg-surface); }
+    .lang-switcher { display: flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-3); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); background: transparent; cursor: pointer; font-size: var(--font-size-sm); font-weight: 500; color: var(--color-text-secondary); }
+    .user-menu-btn { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-3); border: 1px solid var(--color-border-default); border-radius: var(--radius-full); background: transparent; cursor: pointer; }
+    .user-menu-btn:hover { background: var(--color-bg-canvas); }
+    .user-menu-avatar { width: 28px; height: 28px; border-radius: var(--radius-full); background: var(--color-interactive-primary); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; }
+    .user-menu-name { font-size: var(--font-size-sm); font-weight: 500; color: var(--color-text-primary); }
+    .user-menu-btn .material-icons { font-size: 16px; color: var(--color-text-muted); }
+    .theme-toggle { width: 40px; height: 40px; border-radius: var(--radius-md); border: 1px solid var(--color-border-default); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--color-text-secondary); transition: background var(--transition-normal); }
+    .theme-toggle:hover { background: var(--color-bg-canvas); color: var(--color-text-primary); }
+    .theme-toggle .material-icons { font-size: 18px; }
+
+    .content { flex: 1; overflow-y: auto; overflow-x: hidden; padding: var(--space-6); background: var(--color-bg-canvas); }
+    .content::-webkit-scrollbar { width: 6px; }
+    .content::-webkit-scrollbar-thumb { background: var(--color-border-default); border-radius: 3px; }
+
+    .page-header { margin-bottom: var(--space-6); }
+    .page-title { font-size: var(--font-size-2xl); font-weight: 700; color: var(--color-text-primary); letter-spacing: -0.025em; line-height: 1.2; }
+    .page-subtitle { font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-top: var(--space-1); }
+
+    /* BUTTONS */
+    .btn { display: inline-flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-4); height: 40px; border-radius: var(--radius-md); border: none; font-size: var(--font-size-sm); font-weight: 600; cursor: pointer; transition: background var(--transition-normal), box-shadow var(--transition-normal); font-family: var(--font-family-base); white-space: nowrap; }
+    .btn-primary { background: var(--color-interactive-primary); color: #fff; }
+    .btn-primary:hover { background: var(--color-primary-700); box-shadow: var(--shadow-md); }
+    .btn-outline { background: transparent; color: var(--color-text-secondary); border: 1px solid var(--color-border-default); }
+    .btn-outline:hover { border-color: var(--color-border-input); color: var(--color-text-primary); }
+    .btn-danger { background: var(--color-error-600); color: #fff; }
+    .btn-danger:hover { background: #B91C1C; }
+
+    /* SETTINGS LAYOUT */
+    .settings-layout { display: grid; grid-template-columns: 200px 1fr; gap: var(--space-6); align-items: start; opacity: 0; animation: fadeSlideUp 400ms cubic-bezier(0,0,0.2,1) 50ms forwards; }
+
+    /* LEFT NAV */
+    .settings-nav { background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); padding: var(--space-2); position: sticky; top: 0; }
+    .settings-nav-item { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); cursor: pointer; font-size: var(--font-size-sm); font-weight: 500; color: var(--color-text-secondary); transition: background var(--transition-normal), color var(--transition-normal); background: none; border: none; width: 100%; text-align: left; font-family: var(--font-family-base); }
+    .settings-nav-item:hover { background: var(--color-bg-canvas); color: var(--color-text-primary); }
+    .settings-nav-item.active { background: var(--color-primary-50); color: var(--color-interactive-primary); font-weight: 600; }
+    .settings-nav-item .nav-icon { font-size: 16px; }
+    .settings-nav-badge { margin-left: auto; font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: var(--radius-full); background: var(--color-border-default); color: var(--color-text-muted); }
+
+    /* RIGHT CONTENT */
+    .settings-content { }
+    .settings-panel { display: none; }
+    .settings-panel.active { display: block; }
+
+    /* SECTION */
+    .settings-section { background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); padding: var(--space-6); margin-bottom: var(--space-5); }
+    .settings-section-title { font-size: var(--font-size-base); font-weight: 700; color: var(--color-text-primary); margin-bottom: var(--space-5); padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-border-default); }
+
+    /* AVATAR */
+    .avatar-row { display: flex; align-items: center; gap: var(--space-5); margin-bottom: var(--space-6); }
+    .big-avatar { width: 80px; height: 80px; border-radius: var(--radius-full); background: var(--color-interactive-primary); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; color: #fff; flex-shrink: 0; }
+    .avatar-change-link { font-size: var(--font-size-sm); font-weight: 600; color: var(--color-interactive-primary); cursor: pointer; text-decoration: none; display: block; margin-top: var(--space-2); }
+    .avatar-change-link:hover { text-decoration: underline; }
+
+    /* FORM */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+    .form-group { display: flex; flex-direction: column; gap: var(--space-2); }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-label { font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text-secondary); }
+    .form-input { height: 40px; padding: 0 var(--space-3); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); background: var(--color-bg-surface); color: var(--color-text-primary); font-size: var(--font-size-sm); font-family: var(--font-family-base); outline: none; transition: border-color var(--transition-normal), box-shadow var(--transition-normal); }
+    .form-input:focus { border-color: var(--color-primary-500); box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+    .form-select { height: 40px; padding: 0 var(--space-3); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); background: var(--color-bg-surface); color: var(--color-text-primary); font-size: var(--font-size-sm); font-family: var(--font-family-base); outline: none; cursor: pointer; }
+    .form-input.type-password { font-family: monospace; letter-spacing: 2px; }
+    .verified-text { font-size: var(--font-size-xs); color: var(--color-status-profit); display: flex; align-items: center; gap: 4px; margin-top: 4px; }
+
+    /* PROFIL 2-COL */
+    .profile-grid { display: grid; grid-template-columns: 1fr 320px; gap: var(--space-5); align-items: start; }
+
+    /* INFO CARDS (right panel) */
+    .info-card { background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm); padding: var(--space-5); margin-bottom: var(--space-4); }
+    .info-card-title { font-size: var(--font-size-sm); font-weight: 700; color: var(--color-text-primary); margin-bottom: var(--space-4); }
+    .info-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3); font-size: var(--font-size-sm); }
+    .info-row:last-child { margin-bottom: 0; }
+    .info-row-label { color: var(--color-text-secondary); }
+    .info-row-value { font-weight: 600; color: var(--color-text-primary); }
+
+    /* PROGRESS BAR */
+    .progress-track { height: 6px; background: var(--color-border-default); border-radius: var(--radius-full); margin-top: var(--space-2); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: var(--radius-full); background: var(--color-interactive-primary); }
+
+    .upgrade-link { font-size: var(--font-size-sm); font-weight: 600; color: var(--color-interactive-primary); text-decoration: none; display: block; margin-top: var(--space-4); }
+    .upgrade-link:hover { text-decoration: underline; }
+
+    /* SESSIONS TABLE */
+    .sessions-table { width: 100%; border-collapse: collapse; }
+    .sessions-table th { padding: var(--space-2) var(--space-3); text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-secondary); border-bottom: 1px solid var(--color-border-default); }
+    .sessions-table td { padding: var(--space-3); font-size: var(--font-size-sm); color: var(--color-text-primary); border-bottom: 1px solid var(--color-border-default); vertical-align: middle; }
+    .sessions-table tbody tr:last-child td { border-bottom: none; }
+    .current-session-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: var(--radius-full); font-size: 11px; font-weight: 600; background: #DCFCE7; color: #15803D; }
+    .logout-btn { font-size: var(--font-size-xs); font-weight: 600; color: var(--color-error-600); cursor: pointer; background: none; border: none; font-family: var(--font-family-base); }
+    .logout-btn:hover { text-decoration: underline; }
+
+    /* LANGUAGE CARDS */
+    .lang-cards { display: flex; gap: var(--space-4); flex-wrap: wrap; }
+    .lang-card { flex: 1; min-width: 140px; max-width: 200px; border: 2px solid var(--color-border-default); border-radius: var(--radius-xl); padding: var(--space-5); display: flex; flex-direction: column; align-items: center; gap: var(--space-3); cursor: pointer; transition: border-color var(--transition-normal), background var(--transition-normal); background: var(--color-bg-surface); }
+    .lang-card:hover:not(.selected) { border-color: var(--color-border-input); background: var(--color-bg-canvas); }
+    .lang-card.selected { border-color: var(--color-interactive-primary); background: var(--color-primary-50); }
+    .lang-flag { font-size: 32px; line-height: 1; }
+    .lang-name { font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text-primary); }
+    .lang-radio { width: 16px; height: 16px; border-radius: var(--radius-full); border: 2px solid var(--color-border-default); background: var(--color-bg-surface); display: flex; align-items: center; justify-content: center; }
+    .lang-card.selected .lang-radio { border-color: var(--color-interactive-primary); background: var(--color-interactive-primary); }
+    .lang-card.selected .lang-radio::after { content: ''; width: 6px; height: 6px; border-radius: var(--radius-full); background: #fff; }
+
+    /* TOGGLE SWITCHES */
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: var(--space-4) 0; border-bottom: 1px solid var(--color-border-default); }
+    .toggle-row:last-of-type { border-bottom: none; }
+    .toggle-left { display: flex; align-items: center; gap: var(--space-3); }
+    .toggle-icon { font-size: 18px; width: 24px; text-align: center; flex-shrink: 0; }
+    .toggle-label { font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text-primary); }
+    .toggle-sub { font-size: var(--font-size-xs); color: var(--color-text-secondary); margin-top: 2px; }
+    .toggle-right { display: flex; align-items: center; gap: var(--space-3); }
+
+    /* CSS toggle switch */
+    .toggle-switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .toggle-track { position: absolute; inset: 0; background: var(--color-border-default); border-radius: var(--radius-full); cursor: pointer; transition: background var(--transition-normal); }
+    .toggle-switch input:checked + .toggle-track { background: var(--color-interactive-primary); }
+    .toggle-thumb { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: var(--radius-full); background: #fff; box-shadow: var(--shadow-sm); transition: transform var(--transition-normal); pointer-events: none; }
+    .toggle-switch input:checked ~ .toggle-thumb { transform: translateX(20px); }
+
+    .inline-select { height: 32px; padding: 0 var(--space-3); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); background: var(--color-bg-surface); color: var(--color-text-primary); font-size: var(--font-size-sm); font-family: var(--font-family-base); outline: none; cursor: pointer; }
+
+    /* ANIMATIONS */
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .mobile-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.5); z-index: 300; }
+    .mobile-backdrop.visible { display: block; }
+
+    @media (max-width: 1100px) { .settings-layout { grid-template-columns: 1fr; } .settings-nav { position: static; display: flex; flex-wrap: wrap; gap: var(--space-1); } .profile-grid { grid-template-columns: 1fr; } .form-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) {
+      .sidebar { position: fixed; left: -240px; top: 0; z-index: 400; transition: left var(--transition-normal); }
+      .sidebar.mobile-open { left: 0; }
+      .header-hamburger { display: flex; }
+      .content { padding: var(--space-4); }
+      .user-menu-name { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { .settings-layout { animation: none; opacity: 1; } }
+  </style>
+</head>
+<body>
+
+<div class="mobile-backdrop" id="backdrop" onclick="closeMobileSidebar()"></div>
+
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Główna nawigacja">
+    <a href="dashboard.html" class="sidebar-logo">
+      <div class="sidebar-logo-icon"><span class="material-icons">apartment</span></div>
+      <div class="sidebar-logo-text">LokalManager<span>Wersja 1.0</span></div>
+    </a>
+    <nav class="sidebar-nav">
+      <div class="nav-label">Główne</div>
+      <a href="dashboard.html" class="nav-item"><span class="material-icons">dashboard</span><span class="nav-item-label">Pulpit</span></a>
+      <a href="properties.html" class="nav-item"><span class="material-icons">apartment</span><span class="nav-item-label">Nieruchomości</span></a>
+      <a href="tenants.html" class="nav-item"><span class="material-icons">group</span><span class="nav-item-label">Najemcy</span></a>
+      <div class="nav-label">Dane</div>
+      <a href="meters.html" class="nav-item"><span class="material-icons">electric_meter</span><span class="nav-item-label">Liczniki</span></a>
+      <a href="reports.html" class="nav-item"><span class="material-icons">bar_chart</span><span class="nav-item-label">Raporty</span></a>
+      <div class="nav-label">System</div>
+      <a href="settings.html" class="nav-item active" aria-current="page"><span class="material-icons">settings</span><span class="nav-item-label">Ustawienia</span></a>
+    </nav>
+    <div class="sidebar-user">
+      <div class="user-avatar">WK</div>
+      <div class="user-info">
+        <div class="user-name">Wojtek Kowalski</div>
+        <div class="user-role">Właściciel</div>
+      </div>
+    </div>
+    <div class="sidebar-toggle" onclick="toggleSidebar()" role="button" tabindex="0" aria-label="Zwiń menu">
+      <span class="material-icons">chevron_left</span>
+      <span class="sidebar-toggle-label">Zwiń menu</span>
+    </div>
+  </aside>
+
+  <div class="main-area">
+
+    <header class="header" role="banner">
+      <button class="header-hamburger" id="hamburger" onclick="openMobileSidebar()" aria-label="Otwórz menu">
+        <span class="material-icons">menu</span>
+      </button>
+      <div class="header-title">Ustawienia</div>
+      <div class="header-spacer"></div>
+      <div class="header-actions">
+        <button class="theme-toggle" onclick="toggleDarkMode()" aria-label="Przełącz tryb ciemny">
+          <span class="material-icons" id="themeIcon">dark_mode</span>
+        </button>
+        <button class="lang-switcher" aria-label="Zmień język">
+          <span>🇵🇱</span><span>PL</span>
+          <span class="material-icons" style="font-size:14px;color:var(--color-text-muted)">expand_more</span>
+        </button>
+        <button class="header-btn" aria-label="Powiadomienia">
+          <span class="material-icons">notifications</span>
+          <span class="notif-badge">2</span>
+        </button>
+        <button class="user-menu-btn" aria-label="Menu użytkownika">
+          <div class="user-menu-avatar">WK</div>
+          <span class="user-menu-name">Wojtek K.</span>
+          <span class="material-icons">expand_more</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content" id="main-content">
+
+      <div class="page-header">
+        <h1 class="page-title">Ustawienia</h1>
+        <p class="page-subtitle">Zarządzaj swoim kontem i preferencjami</p>
+      </div>
+
+      <div class="settings-layout">
+
+        <!-- LEFT: Tab navigation -->
+        <div class="settings-nav" role="tablist" aria-label="Zakładki ustawień">
+          <button class="settings-nav-item active" onclick="switchSettingsTab(this, 'panel-profile')" role="tab">
+            <span class="nav-icon">👤</span> Profil
+          </button>
+          <button class="settings-nav-item" onclick="switchSettingsTab(this, 'panel-security')" role="tab">
+            <span class="nav-icon">🔒</span> Bezpieczeństwo
+          </button>
+          <button class="settings-nav-item" onclick="switchSettingsTab(this, 'panel-lang')" role="tab">
+            <span class="nav-icon">🌍</span> Język i region
+          </button>
+          <button class="settings-nav-item" onclick="switchSettingsTab(this, 'panel-notif')" role="tab">
+            <span class="nav-icon">🔔</span> Powiadomienia
+          </button>
+          <button class="settings-nav-item" onclick="switchSettingsTab(this, 'panel-billing')" role="tab" style="opacity:0.5;cursor:default" disabled>
+            <span class="nav-icon">💳</span> Plan i rozliczenia
+            <span class="settings-nav-badge">Wkrótce</span>
+          </button>
+        </div>
+
+        <!-- RIGHT: Content -->
+        <div class="settings-content">
+
+          <!-- PANEL: Profil -->
+          <div class="settings-panel active" id="panel-profile" role="tabpanel">
+            <div class="profile-grid">
+
+              <!-- LEFT: Form -->
+              <div>
+                <!-- Personal data -->
+                <div class="settings-section">
+                  <div class="settings-section-title">Dane osobowe</div>
+
+                  <div class="avatar-row">
+                    <div class="big-avatar">WK</div>
+                    <div>
+                      <div style="font-size:var(--font-size-sm);font-weight:600;color:var(--color-text-primary)">Wojciech Kowalski</div>
+                      <div style="font-size:var(--font-size-xs);color:var(--color-text-secondary);margin-top:2px">Zmień swoje zdjęcie profilowe</div>
+                      <a href="#" class="avatar-change-link">
+                        <span class="material-icons" style="font-size:14px;vertical-align:middle">photo_camera</span>
+                        Zmień zdjęcie
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label class="form-label" for="fname">Imię i nazwisko</label>
+                      <input type="text" id="fname" class="form-input" value="Wojciech Kowalski">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="phone">Numer telefonu</label>
+                      <input type="tel" id="phone" class="form-input" value="+48 601 234 567">
+                    </div>
+                    <div class="form-group full">
+                      <label class="form-label" for="email">Adres email</label>
+                      <input type="email" id="email" class="form-input" value="w.kowalski@email.pl">
+                      <div class="verified-text">
+                        <span class="material-icons" style="font-size:14px">verified</span>
+                        Adres email zweryfikowany
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Preferences -->
+                <div class="settings-section">
+                  <div class="settings-section-title">Preferencje</div>
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label class="form-label" for="currency">Waluta</label>
+                      <select id="currency" class="form-select">
+                        <option selected>PLN — Polski złoty</option>
+                        <option>EUR — Euro</option>
+                        <option>USD — Dolar amerykański</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="dateformat">Format daty</label>
+                      <select id="dateformat" class="form-select">
+                        <option selected>DD.MM.RRRR</option>
+                        <option>RRRR-MM-DD</option>
+                        <option>MM/DD/RRRR</option>
+                      </select>
+                    </div>
+                    <div class="form-group full">
+                      <label class="form-label" for="timezone">Strefa czasowa</label>
+                      <select id="timezone" class="form-select">
+                        <option selected>Europa/Warszawa (UTC+1)</option>
+                        <option>Europa/Londyn (UTC+0)</option>
+                        <option>Europa/Berlin (UTC+1)</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <button class="btn btn-primary" style="gap:6px">
+                  <span class="material-icons" style="font-size:16px">save</span>
+                  Zapisz zmiany
+                </button>
+              </div>
+
+              <!-- RIGHT: Account status -->
+              <div>
+                <div class="info-card">
+                  <div class="info-card-title">Stan konta</div>
+                  <div class="info-row">
+                    <span class="info-row-label">Plan</span>
+                    <span class="info-row-value">Darmowy</span>
+                  </div>
+                  <div style="margin-bottom:var(--space-3)">
+                    <div style="display:flex;justify-content:space-between;font-size:var(--font-size-xs);margin-bottom:var(--space-1)">
+                      <span style="color:var(--color-text-secondary)">Nieruchomości</span>
+                      <span style="font-weight:600;color:var(--color-text-primary)">3 z 5</span>
+                    </div>
+                    <div class="progress-track">
+                      <div class="progress-fill" style="width:60%"></div>
+                    </div>
+                  </div>
+                  <div style="margin-bottom:var(--space-3)">
+                    <div style="display:flex;justify-content:space-between;font-size:var(--font-size-xs);margin-bottom:var(--space-1)">
+                      <span style="color:var(--color-text-secondary)">Przechowywanie</span>
+                      <span style="font-weight:600;color:var(--color-text-primary)">2,3 GB z 10 GB</span>
+                    </div>
+                    <div class="progress-track">
+                      <div class="progress-fill" style="width:23%;background:var(--color-success-600)"></div>
+                    </div>
+                  </div>
+                  <a href="#" class="upgrade-link">
+                    <span class="material-icons" style="font-size:14px;vertical-align:middle">upgrade</span>
+                    Ulepsz plan
+                  </a>
+                </div>
+
+                <div class="info-card">
+                  <div class="info-card-title">Aktywność</div>
+                  <div class="info-row">
+                    <span class="info-row-label">Ostatnie logowanie</span>
+                    <span class="info-row-value" style="font-size:var(--font-size-xs)">12.11.2024, 09:23</span>
+                  </div>
+                  <div class="info-row">
+                    <span class="info-row-label">Adres IP</span>
+                    <span class="info-row-value" style="font-size:var(--font-size-xs);font-family:monospace">89.64.12.xxx</span>
+                  </div>
+                  <div class="info-row">
+                    <span class="info-row-label">Urządzenie</span>
+                    <span class="info-row-value" style="font-size:var(--font-size-xs)">Chrome / Windows</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- PANEL: Bezpieczeństwo -->
+          <div class="settings-panel" id="panel-security" role="tabpanel">
+            <!-- Change password -->
+            <div class="settings-section">
+              <div class="settings-section-title">Zmiana hasła</div>
+              <div class="form-grid" style="max-width:480px">
+                <div class="form-group full">
+                  <label class="form-label" for="current-pass">Aktualne hasło</label>
+                  <input type="password" id="current-pass" class="form-input type-password" placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="new-pass">Nowe hasło</label>
+                  <input type="password" id="new-pass" class="form-input type-password" placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="confirm-pass">Potwierdź nowe hasło</label>
+                  <input type="password" id="confirm-pass" class="form-input type-password" placeholder="••••••••">
+                </div>
+              </div>
+              <button class="btn btn-primary" style="margin-top:var(--space-4);gap:6px">
+                <span class="material-icons" style="font-size:16px">lock_reset</span>
+                Zmień hasło
+              </button>
+            </div>
+
+            <!-- Active sessions -->
+            <div class="settings-section">
+              <div class="settings-section-title">Aktywne sesje</div>
+              <table class="sessions-table" aria-label="Aktywne sesje">
+                <thead>
+                  <tr>
+                    <th>Urządzenie</th>
+                    <th>Adres IP</th>
+                    <th>Ostatnia aktywność</th>
+                    <th style="text-align:right">Akcja</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div style="font-weight:600">Chrome / Windows</div>
+                      <div style="font-size:var(--font-size-xs);color:var(--color-text-secondary)">Bieżące urządzenie</div>
+                    </td>
+                    <td style="font-family:monospace;font-size:var(--font-size-xs)">89.64.12.xxx</td>
+                    <td style="color:var(--color-success-600);font-weight:500;font-size:var(--font-size-xs)">Teraz</td>
+                    <td style="text-align:right"><span class="current-session-badge">Aktywna</span></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div style="font-weight:600">Safari / iPhone</div>
+                    </td>
+                    <td style="font-family:monospace;font-size:var(--font-size-xs)">176.112.44.xxx</td>
+                    <td style="color:var(--color-text-secondary);font-size:var(--font-size-xs)">10.11.2024</td>
+                    <td style="text-align:right"><button class="logout-btn">Wyloguj</button></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div style="font-weight:600">Firefox / Mac</div>
+                    </td>
+                    <td style="font-family:monospace;font-size:var(--font-size-xs)">83.22.156.xxx</td>
+                    <td style="color:var(--color-text-secondary);font-size:var(--font-size-xs)">05.11.2024</td>
+                    <td style="text-align:right"><button class="logout-btn">Wyloguj</button></td>
+                  </tr>
+                </tbody>
+              </table>
+              <button class="btn btn-danger" style="margin-top:var(--space-5);gap:6px">
+                <span class="material-icons" style="font-size:16px">logout</span>
+                Wyloguj ze wszystkich urządzeń
+              </button>
+            </div>
+          </div>
+
+          <!-- PANEL: Język i region -->
+          <div class="settings-panel" id="panel-lang" role="tabpanel">
+            <div class="settings-section">
+              <div class="settings-section-title">Wybierz język interfejsu</div>
+
+              <div class="lang-cards">
+                <div class="lang-card selected" onclick="selectLang(this)">
+                  <span class="lang-flag">🇵🇱</span>
+                  <span class="lang-name">Polski</span>
+                  <div class="lang-radio"></div>
+                </div>
+                <div class="lang-card" onclick="selectLang(this)">
+                  <span class="lang-flag">🇬🇧</span>
+                  <span class="lang-name">English</span>
+                  <div class="lang-radio"></div>
+                </div>
+              </div>
+
+              <p style="font-size:var(--font-size-sm);color:var(--color-text-secondary);margin-top:var(--space-5)">
+                <span class="material-icons" style="font-size:16px;vertical-align:middle;margin-right:4px">info</span>
+                Zmiana języka dotyczy całej aplikacji.
+              </p>
+            </div>
+          </div>
+
+          <!-- PANEL: Powiadomienia -->
+          <div class="settings-panel" id="panel-notif" role="tabpanel">
+            <div class="settings-section">
+              <div class="settings-section-title">Preferencje powiadomień</div>
+
+              <div class="toggle-row">
+                <div class="toggle-left">
+                  <span class="toggle-icon">✉️</span>
+                  <div>
+                    <div class="toggle-label">Powiadomienia email</div>
+                    <div class="toggle-sub">Otrzymuj powiadomienia na adres email</div>
+                  </div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked onchange="syncToggle(this)">
+                  <div class="toggle-track"></div>
+                  <div class="toggle-thumb"></div>
+                </label>
+              </div>
+
+              <div class="toggle-row">
+                <div class="toggle-left">
+                  <span class="toggle-icon">📅</span>
+                  <div>
+                    <div class="toggle-label">Ostrzeżenie o wygaśnięciu umów</div>
+                    <div class="toggle-sub">Na ile dni przed:</div>
+                  </div>
+                </div>
+                <div class="toggle-right">
+                  <select class="inline-select" aria-label="Liczba dni przed wygaśnięciem">
+                    <option>30 dni</option>
+                    <option>14 dni</option>
+                    <option>7 dni</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="toggle-row">
+                <div class="toggle-left">
+                  <span class="toggle-icon">📊</span>
+                  <div>
+                    <div class="toggle-label">Przypomnienie o odczycie</div>
+                    <div class="toggle-sub">Dzień miesiąca:</div>
+                  </div>
+                </div>
+                <div class="toggle-right">
+                  <select class="inline-select" aria-label="Dzień miesiąca przypomnienia">
+                    <option>25</option>
+                    <option>1</option>
+                    <option>5</option>
+                    <option>10</option>
+                    <option>15</option>
+                    <option>20</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="toggle-row">
+                <div class="toggle-left">
+                  <span class="toggle-icon">📈</span>
+                  <div>
+                    <div class="toggle-label">Miesięczny raport rentowności</div>
+                    <div class="toggle-sub">Automatycznie wysyłany na email</div>
+                  </div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" onchange="syncToggle(this)">
+                  <div class="toggle-track"></div>
+                  <div class="toggle-thumb"></div>
+                </label>
+              </div>
+
+              <button class="btn btn-primary" style="margin-top:var(--space-5);gap:6px">
+                <span class="material-icons" style="font-size:16px">save</span>
+                Zapisz preferencje
+              </button>
+            </div>
+          </div>
+
+          <!-- PANEL: Plan i rozliczenia (placeholder) -->
+          <div class="settings-panel" id="panel-billing" role="tabpanel">
+            <div class="settings-section" style="text-align:center;padding:var(--space-8)">
+              <div style="font-size:48px;margin-bottom:var(--space-4)">🚀</div>
+              <div style="font-size:var(--font-size-xl);font-weight:700;color:var(--color-text-primary);margin-bottom:var(--space-3)">Wkrótce</div>
+              <p style="font-size:var(--font-size-sm);color:var(--color-text-secondary);max-width:320px;margin:0 auto">Zarządzanie planem i rozliczeniami będzie dostępne wkrótce.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+  function toggleSidebar() {
+    const s = document.getElementById('sidebar');
+    s.classList.toggle('collapsed');
+    localStorage.setItem('pms_sidebar_collapsed', s.classList.contains('collapsed'));
+  }
+  function openMobileSidebar() {
+    document.getElementById('sidebar').classList.add('mobile-open');
+    document.getElementById('backdrop').classList.add('visible');
+  }
+  function closeMobileSidebar() {
+    document.getElementById('sidebar').classList.remove('mobile-open');
+    document.getElementById('backdrop').classList.remove('visible');
+  }
+  if (localStorage.getItem('pms_sidebar_collapsed') === 'true') {
+    document.getElementById('sidebar').classList.add('collapsed');
+  }
+
+  function toggleDarkMode() {
+    const html = document.documentElement;
+    const icon = document.getElementById('themeIcon');
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    icon.textContent = isDark ? 'dark_mode' : 'light_mode';
+    localStorage.setItem('pms_theme', isDark ? 'light' : 'dark');
+  }
+  if (localStorage.getItem('pms_theme') === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    document.getElementById('themeIcon').textContent = 'light_mode';
+  }
+
+  function switchSettingsTab(btn, panelId) {
+    document.querySelectorAll('.settings-nav-item').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.settings-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(panelId).classList.add('active');
+  }
+
+  function selectLang(card) {
+    document.querySelectorAll('.lang-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+  }
+
+  function syncToggle(input) {
+    // Toggle switches are purely visual — no extra logic needed for mockup
+  }
+</script>
+</body>
+</html>

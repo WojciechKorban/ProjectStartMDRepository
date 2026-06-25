@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>LokalManager — Nowy odczyt</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    /* =========================================================
+       DESIGN TOKENS
+       ========================================================= */
+    :root {
+      --color-primary-50:  #EFF6FF;
+      --color-primary-100: #DBEAFE;
+      --color-primary-500: #3B82F6;
+      --color-primary-600: #2563EB;
+      --color-primary-700: #1D4ED8;
+      --color-success-50:  #F0FDF4;
+      --color-success-100: #DCFCE7;
+      --color-success-500: #22C55E;
+      --color-success-600: #16A34A;
+      --color-success-700: #15803D;
+      --color-error-500:   #EF4444;
+      --color-warning-500: #F59E0B;
+
+      --color-utility-electricity: #F59E0B;
+
+      --color-bg-canvas:         #F8FAFC;
+      --color-bg-surface:        #FFFFFF;
+      --color-text-primary:      #0F172A;
+      --color-text-secondary:    #475569;
+      --color-text-muted:        #94A3B8;
+      --color-border-default:    #E2E8F0;
+      --color-border-input:      #CBD5E1;
+      --color-border-focus:      #3B82F6;
+      --color-interactive-primary: #2563EB;
+      --color-status-profit:     #16A34A;
+      --color-status-loss:       #DC2626;
+
+      --font-family-base: 'Inter', -apple-system, sans-serif;
+      --font-family-mono: 'Roboto Mono', 'Courier New', monospace;
+
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+
+      --radius-md:   6px;
+      --radius-lg:   8px;
+      --radius-xl:   12px;
+      --radius-2xl:  16px;
+      --radius-full: 9999px;
+
+      --shadow-sm:
+        0px 1px 3px 0px rgba(15,23,42,0.10),
+        0px 1px 2px -1px rgba(15,23,42,0.10);
+      --shadow-md:
+        0px 4px 6px -1px rgba(15,23,42,0.10),
+        0px 2px 4px -2px rgba(15,23,42,0.10);
+      --shadow-focus-primary: 0px 0px 0px 3px rgba(59,130,246,0.40);
+
+      --transition-normal: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* =========================================================
+       RESET & BASE
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      font-size: 16px;
+      background: var(--color-bg-canvas);
+      height: 100%;
+    }
+
+    body {
+      font-family: var(--font-family-base);
+      color: var(--color-text-primary);
+      min-height: 100vh;
+      background: var(--color-bg-canvas);
+      -webkit-font-smoothing: antialiased;
+      /* Mobile viewport simulation */
+      max-width: 430px;
+      margin: 0 auto;
+    }
+
+    /* =========================================================
+       TOP BAR
+       ========================================================= */
+    .top-bar {
+      background: var(--color-bg-surface);
+      border-bottom: 1px solid var(--color-border-default);
+      padding: var(--space-4) var(--space-5);
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .back-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border-default);
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-secondary);
+      flex-shrink: 0;
+      transition: background var(--transition-normal);
+    }
+
+    .back-btn:hover { background: var(--color-bg-canvas); }
+    .back-btn .material-icons { font-size: 20px; }
+
+    .top-bar-info { flex: 1; min-width: 0; }
+
+    .top-bar-title {
+      font-size: var(--font-size-sm, 0.875rem);
+      font-weight: 600;
+      color: var(--color-text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-bar-subtitle {
+      font-size: 0.75rem;
+      color: var(--color-text-secondary);
+      margin-top: 1px;
+    }
+
+    /* =========================================================
+       MAIN CONTENT
+       ========================================================= */
+    .main {
+      padding: var(--space-5) var(--space-5) 120px;
+    }
+
+    /* =========================================================
+       METER HEADER CARD
+       ========================================================= */
+    .meter-header-card {
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-xl);
+      padding: var(--space-5);
+      margin-bottom: var(--space-5);
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .meter-type-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-xl);
+      background: #FEF3C7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .meter-type-icon .material-icons { font-size: 26px; color: var(--color-utility-electricity); }
+
+    .meter-header-info { flex: 1; min-width: 0; }
+
+    .meter-type-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-utility-electricity);
+      margin-bottom: 2px;
+    }
+
+    .meter-serial {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      font-family: var(--font-family-mono);
+    }
+
+    .meter-install-date { font-size: 0.75rem; color: var(--color-text-secondary); margin-top: 2px; }
+
+    /* =========================================================
+       PREVIOUS READING REFERENCE
+       ========================================================= */
+    .prev-reading-block {
+      background: var(--color-primary-50);
+      border: 1px solid var(--color-primary-100);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      margin-bottom: var(--space-5);
+    }
+
+    .prev-reading-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-primary-600);
+      margin-bottom: var(--space-2);
+    }
+
+    .prev-reading-value {
+      font-size: 1.375rem;
+      font-weight: 700;
+      font-family: var(--font-family-mono);
+      color: var(--color-text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .prev-reading-date {
+      font-size: 0.75rem;
+      color: var(--color-text-secondary);
+      margin-top: var(--space-1);
+    }
+
+    /* =========================================================
+       READING INPUT SECTION
+       ========================================================= */
+    .reading-input-section {
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-xl);
+      padding: var(--space-5);
+      margin-bottom: var(--space-5);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-4);
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: var(--space-4);
+    }
+
+    .input-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      letter-spacing: 0.04em;
+      margin-bottom: var(--space-2);
+    }
+
+    .reading-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .reading-input-icon {
+      position: absolute;
+      left: var(--space-4);
+      color: var(--color-utility-electricity);
+      display: flex;
+      align-items: center;
+      z-index: 1;
+    }
+
+    .reading-input-icon .material-icons { font-size: 22px; }
+
+    .reading-input {
+      width: 100%;
+      height: 64px;
+      padding: 0 72px 0 52px;
+      font-family: var(--font-family-mono);
+      font-size: 1.625rem;
+      font-weight: 700;
+      color: var(--color-text-primary);
+      text-align: center;
+      background: var(--color-bg-surface);
+      border: 2px solid var(--color-border-input);
+      border-radius: var(--radius-lg);
+      outline: none;
+      transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+      letter-spacing: 0.02em;
+    }
+
+    .reading-input:focus {
+      border-color: var(--color-border-focus);
+      box-shadow: var(--shadow-focus-primary);
+    }
+
+    .reading-input::placeholder { color: var(--color-text-muted); font-weight: 400; font-size: 1rem; }
+
+    .reading-input-unit {
+      position: absolute;
+      right: var(--space-4);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      pointer-events: none;
+    }
+
+    /* Live delta */
+    .reading-delta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+      padding: var(--space-3);
+      border-radius: var(--radius-lg);
+      background: var(--color-bg-canvas);
+      border: 1px solid var(--color-border-default);
+      min-height: 44px;
+      transition: background var(--transition-normal);
+    }
+
+    .reading-delta.positive { background: var(--color-success-50); border-color: rgba(22,163,74,0.2); }
+    .reading-delta.negative { background: #FEF2F2; border-color: rgba(220,38,38,0.2); }
+
+    .delta-icon .material-icons { font-size: 18px; }
+    .delta-icon.positive .material-icons { color: var(--color-status-profit); }
+    .delta-icon.negative .material-icons { color: var(--color-status-loss); }
+
+    .delta-text {
+      font-size: 0.875rem;
+      font-weight: 600;
+      font-family: var(--font-family-mono);
+      color: var(--color-text-muted);
+    }
+
+    .delta-text.positive { color: var(--color-status-profit); }
+    .delta-text.negative { color: var(--color-status-loss); }
+
+    .delta-label {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+    }
+
+    /* =========================================================
+       DATE INPUT
+       ========================================================= */
+    .date-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .date-input {
+      width: 100%;
+      height: 52px;
+      padding: 0 var(--space-12, 48px) 0 var(--space-4);
+      font-family: var(--font-family-base);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--color-text-primary);
+      background: var(--color-bg-surface);
+      border: 2px solid var(--color-border-input);
+      border-radius: var(--radius-lg);
+      outline: none;
+      cursor: pointer;
+      transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .date-input:focus {
+      border-color: var(--color-border-focus);
+      box-shadow: var(--shadow-focus-primary);
+    }
+
+    .date-input-icon {
+      position: absolute;
+      right: var(--space-4);
+      color: var(--color-text-secondary);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .date-input-icon .material-icons { font-size: 20px; }
+
+    /* =========================================================
+       PHOTO UPLOAD
+       ========================================================= */
+    .photo-upload {
+      border: 2px dashed var(--color-border-input);
+      border-radius: var(--radius-xl);
+      padding: var(--space-8) var(--space-5);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color var(--transition-normal), background var(--transition-normal);
+      position: relative;
+    }
+
+    .photo-upload:hover,
+    .photo-upload.drag-over {
+      border-color: var(--color-interactive-primary);
+      background: var(--color-primary-50);
+    }
+
+    .photo-upload input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .photo-upload-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-xl);
+      background: var(--color-primary-50);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--space-3);
+    }
+
+    .photo-upload-icon .material-icons { font-size: 28px; color: var(--color-interactive-primary); }
+
+    .photo-upload-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-1);
+    }
+
+    .photo-upload-subtitle {
+      font-size: 0.75rem;
+      color: var(--color-text-secondary);
+    }
+
+    .photo-upload-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+    }
+
+    .photo-upload-secondary .material-icons { font-size: 14px; }
+
+    /* Photo preview */
+    .photo-preview {
+      display: none;
+      position: relative;
+    }
+
+    .photo-preview img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border-default);
+    }
+
+    .photo-preview-remove {
+      position: absolute;
+      top: var(--space-2);
+      right: var(--space-2);
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-full);
+      background: rgba(15,23,42,0.7);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .photo-preview-remove .material-icons { font-size: 14px; }
+
+    /* =========================================================
+       SUBMIT BUTTON AREA (sticky)
+       ========================================================= */
+    .submit-area {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      padding: var(--space-4) var(--space-5);
+      background: var(--color-bg-surface);
+      border-top: 1px solid var(--color-border-default);
+      z-index: 100;
+    }
+
+    .submit-btn {
+      width: 100%;
+      height: 56px;
+      border: none;
+      border-radius: var(--radius-lg);
+      background: var(--color-interactive-primary);
+      color: #FFFFFF;
+      font-family: var(--font-family-base);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.025em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      transition: background var(--transition-normal), transform 0.1s ease, box-shadow var(--transition-normal);
+      box-shadow: 0 2px 8px rgba(37,99,235,0.35);
+    }
+
+    .submit-btn:hover {
+      background: var(--color-primary-700);
+      box-shadow: 0 4px 12px rgba(37,99,235,0.45);
+    }
+
+    /* Submit button press animation — scale to 0.98 on active, smooth release */
+    .submit-btn:active {
+      transform: scale(0.98);
+      box-shadow: 0 1px 4px rgba(37,99,235,0.25);
+    }
+
+    /* JS-driven press class for programmatic feedback */
+    .submit-btn.pressing {
+      transform: scale(0.98);
+      transition: transform 0.08s ease-in;
+    }
+
+    .submit-btn .material-icons { font-size: 20px; }
+
+    /* =========================================================
+       SUCCESS STATE
+       ========================================================= */
+    .success-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--color-bg-canvas);
+      z-index: 500;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-8);
+      text-align: center;
+      max-width: 430px;
+      margin: 0 auto;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .success-overlay.visible { display: flex; }
+
+    .success-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: var(--radius-full);
+      background: var(--color-success-50);
+      border: 3px solid var(--color-success-500);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-6);
+      animation: scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    .success-circle .material-icons { font-size: 48px; color: var(--color-success-600); }
+
+    .success-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-text-primary);
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-2);
+      animation: fadeSlideUp 0.4s cubic-bezier(0,0,0.2,1) 0.2s both;
+    }
+
+    .success-subtitle {
+      font-size: 0.875rem;
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-6);
+      animation: fadeSlideUp 0.4s cubic-bezier(0,0,0.2,1) 0.3s both;
+    }
+
+    .success-delta-card {
+      background: var(--color-success-50);
+      border: 1px solid rgba(22,163,74,0.25);
+      border-radius: var(--radius-xl);
+      padding: var(--space-5) var(--space-8);
+      margin-bottom: var(--space-8);
+      animation: fadeSlideUp 0.4s cubic-bezier(0,0,0.2,1) 0.4s both;
+    }
+
+    .success-delta-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-success-700);
+      margin-bottom: var(--space-2);
+    }
+
+    .success-delta-value {
+      font-size: 2rem;
+      font-weight: 700;
+      font-family: var(--font-family-mono);
+      color: var(--color-success-600);
+      letter-spacing: -0.02em;
+    }
+
+    /* Consumption delta counter — value counts up from 0 */
+    .success-delta-value {
+      transition: color 200ms ease;
+    }
+
+    .success-actions { display: flex; flex-direction: column; gap: var(--space-3); width: 100%; animation: fadeSlideUp 0.4s cubic-bezier(0,0,0.2,1) 0.5s both; }
+
+    .success-btn-primary {
+      height: 52px;
+      border: none;
+      border-radius: var(--radius-lg);
+      background: var(--color-interactive-primary);
+      color: #fff;
+      font-family: var(--font-family-base);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transition-normal);
+    }
+
+    .success-btn-primary:hover { background: var(--color-primary-700); }
+
+    .success-btn-secondary {
+      height: 52px;
+      border: 2px solid var(--color-border-default);
+      border-radius: var(--radius-lg);
+      background: transparent;
+      color: var(--color-text-secondary);
+      font-family: var(--font-family-base);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color var(--transition-normal), color var(--transition-normal);
+    }
+
+    .success-btn-secondary:hover { border-color: var(--color-border-input); color: var(--color-text-primary); }
+
+    /* =========================================================
+       ANIMATIONS
+       ========================================================= */
+    @keyframes scaleIn {
+      from { transform: scale(0.4); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Entrance animations for main form */
+    .top-bar { animation: fadeSlideDown 0.3s cubic-bezier(0,0,0.2,1) both; }
+    .meter-header-card { animation: fadeSlideUp 0.35s cubic-bezier(0,0,0.2,1) 0.05s both; }
+    .prev-reading-block { animation: fadeSlideUp 0.35s cubic-bezier(0,0,0.2,1) 0.1s both; }
+    .reading-input-section { animation: fadeSlideUp 0.35s cubic-bezier(0,0,0.2,1) 0.15s both; }
+    .photo-section { animation: fadeSlideUp 0.35s cubic-bezier(0,0,0.2,1) 0.2s both; }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ======================================================
+     TOP BAR
+     ====================================================== -->
+<div class="top-bar">
+  <button class="back-btn" aria-label="Powrót">
+    <span class="material-icons">arrow_back</span>
+  </button>
+  <div class="top-bar-info">
+    <div class="top-bar-title">ul. Marszałkowska 15, m. 3</div>
+    <div class="top-bar-subtitle">Nowy odczyt licznika</div>
+  </div>
+  <button class="back-btn" aria-label="Więcej opcji" style="border: none; background: transparent;">
+    <span class="material-icons" style="color: var(--color-text-muted)">more_vert</span>
+  </button>
+</div>
+
+<!-- ======================================================
+     MAIN CONTENT
+     ====================================================== -->
+<main class="main">
+
+  <!-- Meter header -->
+  <div class="meter-header-card">
+    <div class="meter-type-icon">
+      <span class="material-icons">bolt</span>
+    </div>
+    <div class="meter-header-info">
+      <div class="meter-type-label">Energia elektryczna</div>
+      <div class="meter-serial">Licznik 123456789</div>
+      <div class="meter-install-date">Data instalacji: 15.01.2024</div>
+    </div>
+  </div>
+
+  <!-- Previous reading reference -->
+  <div class="prev-reading-block" id="prevReadingBlock" aria-live="polite">
+    <div class="prev-reading-label">Poprzedni odczyt</div>
+    <div class="prev-reading-value">12 450,50 kWh</div>
+    <div class="prev-reading-date">Zarejestrowano: 01.02.2026 · 50 dni temu</div>
+  </div>
+
+  <!-- Reading input section -->
+  <div class="reading-input-section">
+    <div class="section-title">Bieżący odczyt</div>
+
+    <!-- Main reading input -->
+    <div class="input-group">
+      <label class="input-label" for="readingValue">Wartość odczytu</label>
+      <div class="reading-input-wrapper">
+        <div class="reading-input-icon">
+          <span class="material-icons">bolt</span>
+        </div>
+        <input
+          type="number"
+          id="readingValue"
+          class="reading-input"
+          inputmode="decimal"
+          pattern="[0-9]*[.,]?[0-9]*"
+          placeholder="12 450,50"
+          step="0.01"
+          min="12450.50"
+          aria-label="Wartość odczytu w kWh"
+          aria-describedby="prevReadingBlock deltaDisplay"
+          autocomplete="off"
+          oninput="updateDelta(this.value)"
+        >
+        <div class="reading-input-unit">kWh</div>
+      </div>
+
+      <!-- Live delta display -->
+      <div class="reading-delta" id="deltaDisplay">
+        <div class="delta-label">Wpisz wartość, aby zobaczyć zużycie</div>
+      </div>
+    </div>
+
+    <!-- Date input -->
+    <div class="input-group" style="margin-bottom: 0">
+      <label class="input-label" for="readingDate">Data odczytu</label>
+      <div class="date-input-wrapper">
+        <input
+          type="date"
+          id="readingDate"
+          class="date-input"
+          aria-label="Data odczytu"
+        >
+        <div class="date-input-icon">
+          <span class="material-icons">calendar_today</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Photo upload section -->
+  <div class="photo-section">
+    <div class="section-title" style="font-size:0.75rem;font-weight:600;color:var(--color-text-secondary);letter-spacing:0.04em;text-transform:uppercase;margin-bottom:var(--space-3)">Zdjęcie licznika (opcjonalne)</div>
+
+    <div class="photo-upload" id="photoUpload" role="button" tabindex="0" aria-label="Prześlij zdjęcie licznika">
+      <input
+        type="file"
+        accept="image/*"
+        capture="environment"
+        aria-hidden="true"
+        onchange="handlePhotoUpload(this)"
+      >
+      <div class="photo-upload-icon">
+        <span class="material-icons">photo_camera</span>
+      </div>
+      <div class="photo-upload-title">Dodaj zdjęcie licznika</div>
+      <div class="photo-upload-subtitle">Dotknij, aby zrobić zdjęcie lub wybrać z galerii</div>
+      <div class="photo-upload-secondary">
+        <span class="material-icons">photo_library</span>
+        <span>Maksymalny rozmiar: 10 MB · JPEG, PNG, HEIC</span>
+      </div>
+    </div>
+
+    <div class="photo-preview" id="photoPreview">
+      <img id="photoPreviewImg" src="" alt="Podgląd zdjęcia licznika">
+      <button class="photo-preview-remove" onclick="removePhoto()" aria-label="Usuń zdjęcie">
+        <span class="material-icons">close</span>
+      </button>
+    </div>
+  </div>
+
+</main>
+
+<!-- ======================================================
+     SUBMIT AREA (sticky bottom)
+     ====================================================== -->
+<div class="submit-area">
+  <button class="submit-btn" onclick="submitReading()" aria-label="Zapisz odczyt">
+    <span class="material-icons">save</span>
+    Zapisz odczyt
+  </button>
+</div>
+
+<!-- ======================================================
+     SUCCESS STATE OVERLAY
+     ====================================================== -->
+<div class="success-overlay" id="successOverlay" role="status" aria-live="assertive">
+  <div class="success-circle">
+    <span class="material-icons">check</span>
+  </div>
+  <div class="success-title">Odczyt zapisany!</div>
+  <div class="success-subtitle" id="successSubtitle">
+    Odczyt z dnia 22.03.2026 został pomyślnie zarejestrowany
+  </div>
+  <div class="success-delta-card">
+    <div class="success-delta-label">Zużycie</div>
+    <div class="success-delta-value" id="successDelta">+0,00 kWh</div>
+  </div>
+  <div class="success-actions">
+    <button class="success-btn-primary" onclick="addAnotherReading()">
+      Dodaj kolejny odczyt
+    </button>
+    <button class="success-btn-secondary" onclick="goToDashboard()">
+      Wróć do pulpitu
+    </button>
+  </div>
+</div>
+
+<script>
+  const PREV_VALUE = 12450.50;
+
+  // Pre-fill today's date
+  const today = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  const todayStr = `${today.getFullYear()}-${pad(today.getMonth()+1)}-${pad(today.getDate())}`;
+  document.getElementById('readingDate').value = todayStr;
+
+  // Live delta update
+  function updateDelta(rawValue) {
+    const deltaEl = document.getElementById('deltaDisplay');
+    const numStr = rawValue.replace(',', '.');
+    const val = parseFloat(numStr);
+
+    if (isNaN(val) || rawValue === '') {
+      deltaEl.className = 'reading-delta';
+      deltaEl.innerHTML = '<div class="delta-label">Wpisz wartość, aby zobaczyć zużycie</div>';
+      return;
+    }
+
+    const delta = val - PREV_VALUE;
+    const absDelta = Math.abs(delta).toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    if (delta > 0) {
+      deltaEl.className = 'reading-delta positive';
+      deltaEl.innerHTML = `
+        <div class="delta-icon positive"><span class="material-icons">arrow_upward</span></div>
+        <div class="delta-text positive">Zużycie: +${absDelta} kWh</div>
+      `;
+    } else if (delta < 0) {
+      deltaEl.className = 'reading-delta negative';
+      deltaEl.innerHTML = `
+        <div class="delta-icon negative"><span class="material-icons">arrow_downward</span></div>
+        <div class="delta-text negative">Uwaga: -${absDelta} kWh (wartość niższa niż poprzedni odczyt)</div>
+      `;
+    } else {
+      deltaEl.className = 'reading-delta';
+      deltaEl.innerHTML = `
+        <div class="delta-text" style="color:var(--color-text-muted)">Brak zużycia (wartość bez zmian)</div>
+      `;
+    }
+  }
+
+  // Photo upload handler — shows preview thumbnail with fade-in animation
+  function handlePhotoUpload(input) {
+    if (input.files && input.files[0]) {
+      // Validate size (10MB limit)
+      if (input.files[0].size > 10 * 1024 * 1024) {
+        alert('Plik jest zbyt duży. Maksymalny rozmiar to 10 MB.');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const uploadArea = document.getElementById('photoUpload');
+        const preview = document.getElementById('photoPreview');
+        const img = document.getElementById('photoPreviewImg');
+
+        // Fade out upload area, fade in preview
+        uploadArea.style.transition = 'opacity 150ms ease';
+        uploadArea.style.opacity = '0';
+
+        setTimeout(() => {
+          uploadArea.style.display = 'none';
+          uploadArea.style.opacity = '';
+          uploadArea.style.transition = '';
+
+          img.src = e.target.result;
+          preview.style.display = 'block';
+          // Thumbnail fade-in
+          preview.style.opacity = '0';
+          preview.style.transition = 'opacity 200ms ease';
+          requestAnimationFrame(() => { preview.style.opacity = '1'; });
+        }, 150);
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+
+  function removePhoto() {
+    const preview = document.getElementById('photoPreview');
+    const uploadArea = document.getElementById('photoUpload');
+
+    // Fade out preview
+    preview.style.transition = 'opacity 150ms ease';
+    preview.style.opacity = '0';
+
+    setTimeout(() => {
+      preview.style.display = 'none';
+      preview.style.opacity = '';
+      preview.style.transition = '';
+      uploadArea.style.display = 'block';
+      document.querySelector('#photoUpload input[type="file"]').value = '';
+    }, 150);
+  }
+
+  // =========================================================
+  // COUNTER ANIMATION — counts numeric value from 0 to target
+  // =========================================================
+  function animateCounter(el, targetValue, duration, prefix, suffix) {
+    const start = performance.now();
+    const absTarget = Math.abs(targetValue);
+
+    function step(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      // ease-out cubic — decelerates into final value
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = eased * absTarget;
+      el.textContent = prefix + current.toLocaleString('pl-PL', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }) + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  // Submit handler
+  function submitReading() {
+    const btn = document.querySelector('.submit-btn');
+    const rawValue = document.getElementById('readingValue').value;
+    const numStr = rawValue.replace(',', '.');
+    const val = parseFloat(numStr);
+
+    if (isNaN(val) || rawValue === '') {
+      const input = document.getElementById('readingValue');
+      input.style.borderColor = 'var(--color-error-500)';
+      input.focus();
+      setTimeout(() => { input.style.borderColor = ''; }, 2000);
+      return;
+    }
+
+    // Press feedback on button before transitioning
+    btn.classList.add('pressing');
+    setTimeout(() => btn.classList.remove('pressing'), 120);
+
+    const delta = val - PREV_VALUE;
+    const absDelta = Math.abs(delta);
+    const sign = delta >= 0 ? '+' : '-';
+
+    const readingDate = document.getElementById('readingDate').value;
+    const parts = readingDate.split('-');
+    const formattedDate = parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0]}` : readingDate;
+
+    // Set subtitle
+    document.getElementById('successSubtitle').textContent =
+      `Odczyt z dnia ${formattedDate} został pomyślnie zarejestrowany`;
+
+    // Show overlay first, then animate counter
+    const overlay = document.getElementById('successOverlay');
+    overlay.classList.add('visible');
+
+    // Start counter animation after a small delay — lets the overlay enter first
+    const deltaEl = document.getElementById('successDelta');
+    deltaEl.textContent = sign + '0,00 kWh'; // reset to zero before animating
+
+    // Delay counter start until delta card animates in (400ms delay in CSS)
+    setTimeout(() => {
+      animateCounter(deltaEl, absDelta, 300, sign, ' kWh');
+    }, 420);
+  }
+
+  function addAnotherReading() {
+    document.getElementById('successOverlay').classList.remove('visible');
+    document.getElementById('readingValue').value = '';
+    document.getElementById('deltaDisplay').className = 'reading-delta';
+    document.getElementById('deltaDisplay').innerHTML = '<div class="delta-label">Wpisz wartość, aby zobaczyć zużycie</div>';
+    document.getElementById('readingValue').focus();
+  }
+
+  function goToDashboard() {
+    // In real app: router.navigate(['/dashboard'])
+    document.getElementById('successOverlay').classList.remove('visible');
+  }
+</script>
+</body>
+</html>
